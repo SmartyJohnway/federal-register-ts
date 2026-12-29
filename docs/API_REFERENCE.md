@@ -160,7 +160,8 @@ Export metadata of specified documents as raw CSV text.
 
 - **Wire Route:** `GET /documents/{document_numbers}.csv`
 - **Parameters:** `DocumentFindCsvParams`
-  - `documentNumbers: readonly [string, ...string[]]` —Non-empty array of document numbers.
+  - `documentNumbers: readonly [string, ...string[]]` — Non-empty array of individual document identifiers. Each identifier is URL-encoded before the SDK inserts comma separators. Embedded commas, exact `.` / `..` identifiers, and malformed Unicode are rejected before dispatch.
+  - `fields?: readonly DocumentField[]` — Optional field projection.
 - **Returns:** `Promise<DocumentCsvText>` (string containing raw CSV data)
 
 ### `client.documents.searchCsv(params?)`
