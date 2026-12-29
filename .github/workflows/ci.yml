@@ -226,12 +226,25 @@ jobs:
           const doc = new FR.Document();
           EOF
 
-          if npx -y --package typescript@7.0.2 tsc negative-should-fail.ts --noEmit 2>/dev/null; then
+          # TS 7 rejects file arguments in a directory with tsconfig.json
+          # (TS5112). Use exact project files and require the intended diagnostic.
+          cat << 'EOF' > tsconfig.negative-expect.json
+          {"extends":"./tsconfig.json","files":["negative.ts"],"include":[]}
+          EOF
+          cat << 'EOF' > tsconfig.negative.json
+          {"extends":"./tsconfig.json","files":["negative-should-fail.ts"],"include":[]}
+          EOF
+          npx -y --package typescript@7.0.2 tsc --noEmit --project tsconfig.negative-expect.json
+          if npx -y --package typescript@7.0.2 tsc --noEmit --project tsconfig.negative.json > negative.log 2>&1; then
             echo "ERROR: new FR.Document() compiled when it should have failed!"
             exit 1
-          else
-            echo "Negative probe PASS: new FR.Document() correctly rejected by TypeScript 7.0.2 compiler"
           fi
+          cat negative.log
+          if ! grep -Eq 'negative-should-fail\.ts\([^)]*\): error TS(2339|2693):.*Document' negative.log || [ "$(grep -c 'error TS' negative.log || true)" -ne 1 ]; then
+            echo "ERROR: negative probe failed for an unexpected reason"
+            exit 1
+          fi
+          echo "Negative probe PASS: new FR.Document() correctly rejected by TypeScript 7.0.2 compiler"
 
   typescript-matrix:
     name: TypeScript Matrix (${{ matrix.ts-version }})
