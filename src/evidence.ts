@@ -21,7 +21,7 @@ const bounded=(v:unknown,min:number,max:number,name:string)=>{if(typeof v!=='num
 
 function freezeList<T>(values:readonly T[]):readonly T[]{return freeze(Array.from(values));}
 const sensitiveKey=/(?:token|secret|password|authorization|signature|session|jwt|api.?key|access.?key|credential|cookie)/i;
-const safeKey=/^(?:conditions(?:\[[A-Za-z0-9_.-]*\])*|fields(?:\[\])?|page|per_page|order|callback|start_date|end_date|cursor)$/;
+const safeKey=/^(?:conditions(?:\[[A-Za-z0-9_.-]*\])*|fields(?:\[\])?|page|per_page|order|callback|format|start_date|end_date|cursor)$/;
 const knownPublicOrigin='https://www.federalregister.gov';
 const unavailable=(reason:Extract<EvidenceBody,{kind:'unavailable'}>['reason']):EvidenceBody=>freeze({kind:'unavailable',reason});
 

@@ -1,3 +1,4 @@
+import { PUBLIC_SDK_INSTALL, PUBLIC_SDK_BASELINE, INSTALLED_SDK_VERSION } from '../data/sdkVersion';
 import { useState, useId } from 'react';
 import {
   Terminal,
@@ -79,7 +80,7 @@ export function DeveloperView({ initialOperationId = 'DOC-001' }: DeveloperViewP
   };
 
   const handleCopyInstall = () => {
-    navigator.clipboard.writeText('npm install federal-register-ts@1.1.0');
+    navigator.clipboard.writeText(PUBLIC_SDK_INSTALL);
     setCopiedInstall(true);
     setTimeout(() => setCopiedInstall(false), 2000);
   };
@@ -246,7 +247,7 @@ console.log(result);`;
         </CardHeader>
         <div className="space-y-4">
           <div className="flex items-center justify-between p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-sm">
-            <span className="text-emerald-400">npm install federal-register-ts@1.1.0</span>
+            <span className="text-emerald-400">{PUBLIC_SDK_INSTALL}</span>
             <button
               onClick={handleCopyInstall}
               className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
@@ -255,6 +256,7 @@ console.log(result);`;
               {copiedInstall ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </button>
           </div>
+          <p className="text-xs text-slate-400 leading-relaxed">Install command pins the declared public baseline {PUBLIC_SDK_BASELINE}; this build uses SDK {INSTALLED_SDK_VERSION}.</p>
           <p className="text-xs text-slate-400 leading-relaxed">
             Execute any of the <span className="text-emerald-300 font-semibold">42 runnable SDK operations</span> directly
             through the Node.js 24 runtime sandbox with static allowlist dispatch.

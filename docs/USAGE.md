@@ -224,3 +224,7 @@ async function safeSearch() {
   }
 }
 ```
+
+
+## Optional 1.2 candidate interfaces
+Existing clients continue with the original runtime and explicit generic type contract. For new source-traceable work, use [observed projections](OBSERVED_PROJECTIONS.md), [structural validation](RESPONSE_VALIDATION.md), [transport reliability](TRANSPORT_RELIABILITY.md), and [Evidence/Research](EVIDENCE_RESEARCH.md). These interfaces are opt-in deep entrypoints; absent projected fields are optional, not invented nulls. 404 classification does not establish semantic absence; automatically retry only explicit 429/503 budgets. For reproducibility install the exact candidate tarball; no claim that the candidate is already in npm.

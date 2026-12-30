@@ -271,3 +271,7 @@ The following capability gaps have been identified and formally documented as fu
 - **Scope:** Support for Elasticsearch `search_after_cursor` parameter on document search to bypass the 10,000-result window limit.
 - **Disposition:** `FUTURE_COVERAGE` (deferred to a future capability release).
 - **Status:** Open. Not implemented in `1.1.0-rc.3`.
+
+
+## 1.2 Candidate compatibility extension boundary
+54 canonical operations, 44 JSONP companions and 10 exclusions remain. The optional projection/structural/reliability/evidence/research interfaces wrap existing operations and response records, not new upstream endpoint inventory. E-CAP-001 additional provider fields and E-CAP-002 explicit deep-pagination request support remain deferred. Bounded Research traversal uses returned links only and does not claim arbitrary deep-page Core capability.

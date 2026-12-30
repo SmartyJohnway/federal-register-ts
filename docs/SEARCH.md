@@ -126,7 +126,7 @@ The SDK implements RFC 3986 compliant query serialization matching upstream Rail
 
 The FederalRegister.gov API enforces strict pagination limits:
 
-- **Results Per Page (`perPage`):** Valid range is `2..2000` (default: 20).
+- **Results Per Page (`perPage`):** SDK validation range is `1..2000` (upstream default is provider-controlled; ordinary archived `per_page=1` HTTP 200 verified). OpenAPI declared max 1000 for some routes; high-bound live acceptance is not established. The SDK preserves its historical accepted upper bound, not a provider guarantee.
   - *Exception:* Executive Order CSV export allows up to `10000` (`ExecutiveOrderCsvSearchParams`).
 - **Maximum Page Number (`page`):** Hard ceiling of `50`. Requesting `page > 50` is rejected by SDK client-side validation.
 - **Deep Pagination:** Beyond 50 pages or 10,000 documents, consumers should partition queries using date range windows (`conditions.publication_date.gte` / `lte`) rather than attempting deep page offsets.
@@ -154,3 +154,7 @@ FederalRegister.gov supports multiple internal search strategies via `conditions
 
 ### Search Semantics & Neural Retrieval Caveats
 The API supports experimental search modes (e.g. `searchTypeId: 3`). Note that classical set-relation guarantees for lexical retrieval (such as `A AND B` returning a strict subset of `A`) do not necessarily hold under neural KNN scoring where dense embedding distances alter candidate recall. Furthermore, the presence of `is_neural: true` in response metadata indicates server-side contextual behavior rather than a static engine classifier.
+
+
+## Search scope, pagination and research evidence
+Provider full-text matching is not the same as a local title/abstract post-filter. In the historical bounded investigation of `steel + emissions`, three separately described semantics produced 91 unique full-text documents, 7 combined title/abstract matches and 5 requiring both title and abstract independently; these are observed historical results, not fixed current counts or a ranking guarantee. Do not silently reinterpret the query or hardcode expected counts. The count may be capped at 10,000; even an exhausted result set is not proof of more available records. `dist/research` follows only provider-supplied guarded links within declared page/item/time limits; it reports a stop reason and evidence, not a new `search_after_cursor` Core capability. See [Evidence/Research](EVIDENCE_RESEARCH.md).

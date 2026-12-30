@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+const installedVersion=createRequire(import.meta.url)('federal-register-ts/package.json').version;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,6 +14,9 @@ const bundleOutDir = path.join(showcaseRoot, 'dist-functions');
 const bundleOutFile = path.join(bundleOutDir, 'gateway.mjs');
 
 test('Netlify Function Real Bundle and Actual Handler Invocation Smoke', async (t) => {
+  const wireCalls=[];const responses=[];const originalFetch=globalThis.fetch;
+  globalThis.fetch=async input=>{wireCalls.push(String(input));if(!responses.length)throw Error('UNEXPECTED_WIRE_REQUEST');const response=responses.shift();if(response instanceof Error)throw response;return response;};
+  t.after(()=>{globalThis.fetch=originalFetch;});
   // Step 1: Bundle the function using esbuild for Node.js 24 target
   await t.test('Function bundles successfully with esbuild for Node.js 24', () => {
     if (!fs.existsSync(bundleOutDir)) {
@@ -65,6 +70,7 @@ test('Netlify Function Real Bundle and Actual Handler Invocation Smoke', async (
     const body = JSON.parse(response.body);
     assert.strictEqual(body.status, 'healthy', 'Status must be healthy');
     assert.strictEqual(body.sdkInitialized, true, 'SDK must be initialized');
+    assert.equal(body.sdkVersion,installedVersion);assert.equal(response.headers['X-SDK-Version'],installedVersion);
     assert.strictEqual(body.allowedOperationsCount, 54, 'Must report 54 allowed operations');
     assert.ok(body.runtime.startsWith('v24'), 'Must run under Node.js 24 runtime');
   });
@@ -179,8 +185,17 @@ test('Netlify Function Real Bundle and Actual Handler Invocation Smoke', async (
     assert.strictEqual(body.error, 'OPERATION_NOT_FOUND');
   });
 
-  // Step 8: Zero network traffic verification
-  await t.test('Zero live FederalRegister.gov network traffic occurred', () => {
-    assert.ok(true, 'Function bundle and handler smoke completed deterministically without network calls');
+  const executeEvent=(payload)=>({path:'/api/execute',httpMethod:'POST',queryStringParameters:null,headers:{'Content-Type':'application/json'},multiValueHeaders:{},isBase64Encoded:false,body:JSON.stringify(payload)});
+  await t.test('null, arrays, primitives and malformed params are rejected before network',async()=>{
+    for(const payload of [null,[],1,'x',{operationId:42},{operationId:'DOC-002',params:null},{operationId:'DOC-002',params:[]}]){const response=await handler(executeEvent(payload),mockContext);assert.equal(response.statusCode,400);assert.equal(JSON.parse(response.body).error,'INVALID_REQUEST');}
+    const response=await handler(executeEvent({operationId:'DOC-001',params:{perPage:0}}),mockContext);assert.equal(response.statusCode,400);assert.equal(JSON.parse(response.body).error,'REQUEST_VALIDATION_ERROR');
+    assert.equal(wireCalls.length,0);
   });
+  await t.test('unknown ID cannot expose secret or inherited executor',async()=>{for(const id of ['toString','constructor','UNVERIFIED_SECRET_SENTINEL']){const r=await handler(executeEvent({operationId:id}),mockContext);assert.equal(r.statusCode,404);assert.ok(!r.body.includes(id));}assert.equal(wireCalls.length,0);});
+  await t.test('valid operation uses actual bundled SDK and preserves result',async()=>{const data={document_number:'2025-12407',title:'Mock document'};responses.push(new Response(JSON.stringify(data),{status:200,headers:{'content-type':'application/json'}}));const r=await handler(executeEvent({operationId:'DOC-002',params:{documentNumber:'2025-12407'}}),mockContext);assert.equal(r.statusCode,200);assert.deepEqual(JSON.parse(r.body).data,data);assert.equal(r.headers['X-SDK-Version'],installedVersion);assert.equal(wireCalls.length,1);assert.match(wireCalls[0],/documents\/2025-12407$/);});
+  await t.test('upstream 429 status and safe Retry-After; secret raw body never forwarded',async()=>{responses.push(new Response('PRIVATE_BODY_SENTINEL',{status:429,headers:{'retry-after':'2','set-cookie':'PRIVATE_COOKIE_SENTINEL'}}));const r=await handler(executeEvent({operationId:'DOC-002',params:{documentNumber:'2025-12407'}}),mockContext);const data=JSON.parse(r.body);assert.equal(r.statusCode,429);assert.equal(data.upstreamStatus,429);assert.equal(data.error,'UPSTREAM_HTTP_ERROR');assert.equal(data.retryAfter,'2');assert.equal(r.headers['Retry-After'],'2');assert.ok(!JSON.stringify(r).includes('PRIVATE_'));});
+  await t.test('upstream 404 stays explicit HTTP status without claiming semantic absence',async()=>{responses.push(new Response('',{status:404}));const r=await handler(executeEvent({operationId:'DOC-002',params:{documentNumber:'2025-12407'}}),mockContext);assert.equal(r.statusCode,404);assert.equal(JSON.parse(r.body).upstreamStatus,404);assert.equal(JSON.parse(r.body).error,'UPSTREAM_HTTP_ERROR');});
+  await t.test('malformed 200 maps to upstream anomaly and raw text is not forwarded',async()=>{responses.push(new Response('PRIVATE_BODY_SENTINEL',{status:200}));const r=await handler(executeEvent({operationId:'DOC-002',params:{documentNumber:'2025-12407'}}),mockContext);assert.equal(r.statusCode,502);assert.equal(JSON.parse(r.body).upstreamStatus,200);assert.ok(!r.body.includes('PRIVATE_BODY'));});
+  await t.test('unknown transport error is sanitized',async()=>{responses.push(new Error('PRIVATE_NETWORK_SENTINEL'));const r=await handler(executeEvent({operationId:'DOC-002',params:{documentNumber:'2025-12407'}}),mockContext);assert.equal(r.statusCode,500);assert.ok(!r.body.includes('PRIVATE_NETWORK'));});
+  await t.test('unexpected network cannot escape deterministic stub; five exact SDK calls observed',()=>{assert.equal(wireCalls.length,5);assert.equal(responses.length,0);});
 });

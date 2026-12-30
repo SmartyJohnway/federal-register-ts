@@ -42,3 +42,6 @@ The following files represent historical research, legacy porting plans, or pre-
 | Directory / File | Description |
 |---|---|
 | `schema/` | Upstream JSON schema extracts used during initial type scaffolding. |
+
+
+1.2 optional module contracts: [Observed projections](OBSERVED_PROJECTIONS.md), [Response validation](RESPONSE_VALIDATION.md), [Transport reliability](TRANSPORT_RELIABILITY.md), [Evidence and research](EVIDENCE_RESEARCH.md).

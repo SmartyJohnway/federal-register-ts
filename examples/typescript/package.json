@@ -2,5 +2,9 @@
   "name": "example-typescript-consumer",
   "version": "1.0.0",
   "private": true,
-  "description": "TypeScript typed consumer example for federal-register-ts"
+  "description": "TypeScript typed consumer example for federal-register-ts",
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.10.2"
+  }
 }

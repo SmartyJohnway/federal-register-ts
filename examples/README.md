@@ -21,7 +21,7 @@ Using `federal-register-ts` from native Node.js ECMAScript Modules (`"type": "mo
 - **`public-inspection.mjs`**: Querying pre-publication Public Inspection documents and aggregation facets.
 
 ### 3. TypeScript Consumer (`examples/typescript/`)
-End-to-end type safety with precise field projections:
+Legacy explicit field generics and additive observed projection inference, plus offline bounded research with exact installed SDK version. TypeScript prerequisites are explicitly pinned in `examples/typescript/package.json` (compiler 5.9.3 and Node types 22.10.2); the runner supports the seven exact compiler checkpoints. All five examples execute, including emitted TS output.
 - **`typed-queries.ts`**: Strongly typed search conditions, generic field projection narrowing (`fields: ['title', 'document_number']`), and type-safe envelope handling (`SearchResultEnvelope<T>`).
 
 ---
@@ -44,7 +44,9 @@ To run all examples in an isolated consumer workspace using the built SDK tarbal
 
 ```bash
 # Build the SDK and run the automated example test runner
-node examples/run-all-examples.js
+npm run examples
+# Or verify an already frozen exact candidate tarball:
+npm run examples -- --tarball /path/to/federal-register-ts-1.2.0-rc.1.tgz --typescript 5.9.3
 ```
 
 ### In an External Application

@@ -85,7 +85,7 @@ export const STATIC_EXECUTOR_MAP: Readonly<Record<string, OperationExecutorFn>> 
 export const RUNNABLE_OPERATION_COUNT = Object.keys(STATIC_EXECUTOR_MAP).length; // Exactly 42
 
 export function isRunnable(operationId: string): boolean {
-  return Boolean(STATIC_EXECUTOR_MAP[operationId]);
+  return Object.prototype.hasOwnProperty.call(STATIC_EXECUTOR_MAP,operationId);
 }
 
 export function getRunnableOperationIds(): string[] {
@@ -97,7 +97,7 @@ export async function executeOperation(
   operationId: string,
   params?: any
 ): Promise<any> {
-  const executor = STATIC_EXECUTOR_MAP[operationId];
+  const executor = isRunnable(operationId)?STATIC_EXECUTOR_MAP[operationId]:undefined;
   if (!executor) {
     throw new Error(
       `Operation '${operationId}' is not runnable. Only Tier A (9) and Tier B (33) operations are supported in the Developer Workbench.`

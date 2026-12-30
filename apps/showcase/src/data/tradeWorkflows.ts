@@ -210,7 +210,7 @@ export const TRADE_WORKFLOWS: Record<TradeWorkflowId, TradeWorkflowDefinition> =
 export const R4_RESPONSIBILITY_BREAKDOWN = [
   {
     category: 'Canonical SDK Core (federal-register-ts@1.1.0)',
-    role: 'Owns all 54 canonical endpoints, serialization, validation, rate limiting, error taxonomy, and exact TypeScript models.',
+    role: 'Owns all 54 canonical operations, serialization, request validation, error taxonomy and TypeScript models; transport reliability is opt-in only in SDK versions that support it.',
     scope: 'Single source of truth for FederalRegister.gov API communication.',
   },
   {

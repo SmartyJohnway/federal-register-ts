@@ -67,7 +67,7 @@ export async function executeWithPolicy<T>(
       const useSignal=policy.signal!==undefined||policy.timeoutMs!==undefined||remaining!==undefined;
       const limit=remaining===undefined?policy.timeoutMs:policy.timeoutMs===undefined?remaining:Math.min(remaining,policy.timeoutMs);
       const kind:TimeoutKind=remaining!==undefined&&(policy.timeoutMs===undefined||remaining<=policy.timeoutMs)?'budget':'timeout';
-      const work=async(signal?:AbortSignal):Promise<Captured>=>{const response=signal?await fetchFn(url,{signal}):await fetchFn(url);if(signal?.aborted){try{void response.body?.cancel().catch(()=>{});}catch{/* best effort */}throw abortError();}const data=await decodeResponseCaptured(response);return {...data,headers:response.headers};};
+      const work=async(signal?:AbortSignal):Promise<Captured>=>{const init:RequestInit|undefined=policy.headers?.length?{...(signal?{signal}:{}),headers:new Headers(policy.headers.map(x=>[x[0],x[1]] as [string,string])),redirect:"error"}:signal?{signal}:undefined;const response=init?await fetchFn(url,init):await fetchFn(url);if(signal?.aborted){try{void response.body?.cancel().catch(()=>{});}catch{/* best effort */}throw abortError();}const data=await decodeResponseCaptured(response);return {...data,headers:response.headers};};
       final=undefined;
       try{final=useSignal?await bounded(work,policy.signal,limit,kind):await work();}
       catch(error){const outcome=error instanceof FederalRegisterTransportError?error.kind:'transport_failure';attempts.push(Object.freeze({attempt,elapsedMs:elapsed(attemptStart),outcome}));stopReason=outcome;throw error;}
@@ -78,7 +78,7 @@ export async function executeWithPolicy<T>(
       const rawRetryAfter=final.headers?.get('retry-after')??null;const retryAfter=parseRetryAfter(rawRetryAfter,Date.now());
       if(rawRetryAfter!==null&&retryAfter===undefined){attempts.push(Object.freeze(row));stopReason='retry_after_invalid';break;}
       if(retryAfter!==undefined&&retryAfter>retry.maxDelayMs){attempts.push(Object.freeze(row));stopReason='retry_after_exceeds_cap';break;}
-      const wait=Math.max(retryAfter??0,Math.min(retry.maxDelayMs,retry.baseDelayMs*2**(attempt-1)));
+      const exponential=Math.min(retry.maxDelayMs,retry.baseDelayMs*2**(attempt-1));const jittered=retry.jitter==="full"?Math.floor(Math.random()*(exponential+1)):exponential;const wait=Math.max(retryAfter??0,jittered);
       if(deadline!==undefined&&deadline-now()<=wait){attempts.push(Object.freeze(row));stopReason='budget';break;}
       attempts.push(Object.freeze({...row,retryDelayMs:wait}));
       try{await delay(wait,policy.signal);checkAbort(policy.signal);}catch(error){final=undefined;stopReason=error instanceof FederalRegisterTransportError?error.kind:'transport_failure';throw error;}

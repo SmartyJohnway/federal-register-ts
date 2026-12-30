@@ -1,4 +1,5 @@
 import { assertCanonicalOperationPath } from "../../request/path";
+import {RequestValidationError} from "../../request/validation";
 import type { OperationId } from "./response-contracts";
 import { validateResponseShape } from "./validate-response-shape";
 import {executeWithPolicy} from "./policy-execution";
@@ -120,6 +121,7 @@ export function initializeClientRuntime(
       absoluteUrl: string,
       decoder?: OperationScopedDecoder
     ): Promise<T> {
+      if(transport?.headers?.length){let origin:string;try{origin=new URL(absoluteUrl).origin;}catch{throw new RequestValidationError("Invalid absolute URL for explicit public header policy","url",undefined); }if(origin!==new URL(baseUrl).origin)throw new RequestValidationError("Explicit public header policy requires same-origin navigation","url",undefined);}
       const finish=(decoded:Awaited<ReturnType<typeof decodeResponse>>):T=>decoder?decoder(decoded):decodeJsonResponse(decoded);
       return transport?executeWithPolicy(fetchFn,absoluteUrl,transport,finish):finish(await decodeResponse(await fetchFn(absoluteUrl)));
     },

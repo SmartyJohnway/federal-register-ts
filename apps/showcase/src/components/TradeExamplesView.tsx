@@ -1,3 +1,4 @@
+import { INSTALLED_SDK_VERSION } from '../data/sdkVersion';
 import { useState, useId } from 'react';
 import {
   Scale,
@@ -245,7 +246,7 @@ export function TradeExamplesView({
             </CardTitle>
             <div className="flex items-center gap-2">
               <Badge variant="trade">R3-10E Reference Surface</Badge>
-              <Badge variant="default">federal-register-ts@1.1.0</Badge>
+              <Badge variant="default">federal-register-ts@{INSTALLED_SDK_VERSION}</Badge>
             </div>
           </div>
         </CardHeader>

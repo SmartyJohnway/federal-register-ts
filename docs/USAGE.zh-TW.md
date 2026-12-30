@@ -186,3 +186,7 @@ async function safeSearch() {
   }
 }
 ```
+
+
+## 1.2 候選版選用能力
+現有 `FederalRegisterClient` 預設行為、既有泛型及錯誤類型維持相容；新增能力須明確選用。參考 [欄位投影](OBSERVED_PROJECTIONS.md)、[結構驗證](RESPONSE_VALIDATION.md)、[傳輸韌性](TRANSPORT_RELIABILITY.md)、[Evidence V1／Research](EVIDENCE_RESEARCH.md)。缺少欄位與 `null` 不同，HTTP 404 不等於文件語意不存在，研究結果僅限實際觀察範圍，不能當成政府已核定的結論。候選版必須使用確切驗證 tarball，不代表已正式上架 npm。

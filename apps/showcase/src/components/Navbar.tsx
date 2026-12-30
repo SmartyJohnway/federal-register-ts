@@ -1,5 +1,6 @@
 import { LayoutDashboard, Code, Sparkles, Layers, Terminal } from 'lucide-react';
 import { Badge } from './Badge';
+import { INSTALLED_SDK_VERSION } from '../data/sdkVersion';
 
 export type NavTab = 'explore' | 'developer' | 'trade' | 'capabilities';
 
@@ -26,7 +27,7 @@ export function Navbar({ activeTab, onSelectTab }: NavbarProps) {
           <div>
             <div className="flex items-center gap-2">
               <span className="font-semibold text-slate-100 text-base tracking-tight">federal-register-ts</span>
-              <Badge variant="success">v1.1.0</Badge>
+              <Badge variant="success">v{INSTALLED_SDK_VERSION}</Badge>
             </div>
             <p className="text-xs text-slate-400 hidden sm:block">Canonical TypeScript SDK Showcase</p>
           </div>

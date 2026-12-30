@@ -12,6 +12,9 @@ import {
   DocumentSearchItem,
   DocumentShow
 } from 'federal-register-ts';
+import {observedProjections} from 'federal-register-ts/dist/projections';
+import {researchDocuments} from 'federal-register-ts/dist/research';
+import sdkMetadata from 'federal-register-ts/package.json';
 
 // Reusable mock fetch wrapper for offline execution
 const mockFetch: typeof globalThis.fetch = async (input: RequestInfo | URL) => {
@@ -76,6 +79,11 @@ async function runTypedQueries(): Promise<void> {
 
   console.log(`Title: ${doc.title}`);
   console.log(`Abstract: ${doc.abstract}`);
+  const observed = await observedProjections(client).documents.find({documentNumber: '2024-00201', fields: ['title','abstract']});
+  console.log(observed.title ?? '(omitted)');
+  const result = await researchDocuments({search:{conditions:{term:'clean water'},perPage:5},maxPages:2,maxItems:10,maxElapsedMs:1000},{sdkVersion:sdkMetadata.version,fetch:mockFetch,runId:'cookbook-mock'});
+  if (!result.complete || result.documents.length !== 1 || result.observations.length !== 1) throw new Error('Unexpected offline research result');
+  console.log(result.stopReason,result.documents.length);
 }
 
 runTypedQueries().catch((err: unknown) => {

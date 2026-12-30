@@ -1,3 +1,4 @@
+import { INSTALLED_SDK_VERSION } from '../data/sdkVersion';
 import { useState, useMemo } from 'react';
 import {
   Layers,
@@ -379,7 +380,7 @@ export function CapabilitiesView({ onOpenInWorkbench }: CapabilitiesViewProps) {
             <li>Showcase production runtime target: Node.js 24.</li>
             <li>TypeScript 7.0.2 strict compilation baseline.</li>
             <li>Strict Zero-External-Dependency core SDK footprint.</li>
-            <li>Independent npm package resolution in Showcase (<code className="text-emerald-300 font-mono">federal-register-ts@1.1.0</code>).</li>
+            <li>Independent npm package resolution in Showcase (<code className="text-emerald-300 font-mono">federal-register-ts@{INSTALLED_SDK_VERSION}</code>).</li>
           </ul>
         </Card>
       </div>

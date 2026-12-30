@@ -2,7 +2,7 @@
 
 This document defines the normative compatibility profile for `federal-register-ts`.
 
-All compatibility claims are backed by reproducible execution evidence verified during R3-01 and R3-02 test matrices.
+Historical compatibility evidence comes from R3-01/R3-02 and the qualified 1.1.1 source. The 1.2 candidate has separate local Node22/24 and exact compiler evidence; remote Linux qualification for the 1.2 candidate is a separate release gate, not implied by historical CI.
 
 ---
 
@@ -57,5 +57,9 @@ The SDK has been verified against exact TypeScript compiler versions to ensure s
 
 ## 4. Platform Matrix
 
-- **Blocking CI Verification:** Verified on Ubuntu Linux (`ubuntu-latest`) across Node 22 and 24.
+- **Blocking CI Verification:** Ubuntu Linux (`ubuntu-latest`) Node 22 and 24 is the configured blocking matrix. Actual 1.1.1 qualification completed in GitHub Actions; 1.2 candidate remote qualification remains separate.
 - **Local Development Environments:** Local development and testing have occurred in developer environments (including Windows), but formal blocking CI evidence is currently established on `ubuntu-latest`. Windows and macOS are not part of the formal blocking automated CI matrix.
+
+
+## 5. Additive and legacy package boundaries
+The original 12 root runtime values and 14 client namespaces remain frozen. Type-only additions do not introduce root runtime values. Legacy deep imports from `dist/` remain present; no restrictive exports map or legacy deletion in 1.2. Documented optional entrypoints `dist/projections`, `dist/validation`, `dist/reliability`, `dist/evidence` and `dist/research` are CommonJS modules with matching declarations; native Node ESM use default import/destructure (including optional module `.js` extension if needed by Node resolution). The package still has zero mandatory runtime dependencies. Source compatibility and package consumer compatibility are separately checked. No 2.0 migration or Handy deployment is authorized.

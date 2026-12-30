@@ -27,6 +27,12 @@ const customClient = new FederalRegisterClient({
 |---|---|---|---|
 | `baseUrl` | `string` | `"https://www.federalregister.gov/api/v1"` | Base URL for API requests. Trailing slashes are automatically normalized. |
 | `fetch` | `typeof globalThis.fetch` | `globalThis.fetch` | Custom Fetch API implementation for environments requiring specialized HTTP transport. |
+| `responseValidation` | `'structural'` | omitted | Opt-in operation-aware, bounded structural response checks. |
+| `transport` | `FederalRegisterTransportPolicy` | omitted | Opt-in timeout, cancellation, explicit retry budget, response evidence and diagnostic preview. |
+| `strictOptions` | `boolean` | `false` | Reject unknown or inherited client options only when explicitly enabled. |
+| `jsonpCallbackValidation` | `'safe'` | omitted | Opt-in conservative callback grammar; the SDK never executes callbacks. |
+
+For the exact defaults, constraints and error fidelity, see [transport reliability](TRANSPORT_RELIABILITY.md), [response validation](RESPONSE_VALIDATION.md), [observed projections](OBSERVED_PROJECTIONS.md), and [Evidence/Research](EVIDENCE_RESEARCH.md). Optional module entrypoints do not expand the 54 canonical operation inventory.
 
 ---
 
@@ -67,7 +73,7 @@ Search published Federal Register documents with structured conditions and full-
 - **Parameters:** `DocumentSearchParams` (optional)
   - `conditions?: DocumentSearchConditions` —Structured filters (e.g. `conditions.term` for full-text search, `conditions.agencies`, `conditions.publicationDate`, etc.).
   - `fields?: readonly DocumentField[]` —Requested response fields.
-  - `perPage?: number` —Results per page (2..2000).
+  - `perPage?: number` —Results per page (1..2000 SDK validation; upstream range/acceptance is separate).
   - `page?: number` —Page number (1..50).
   - `order?: DocumentOrderInput` —Sort order (`"newest"`, `"oldest"`, `"relevance"`, `"executive_order_number"`, `"proclamation_number"`, `"id"`, `"date"`).
 - **Returns:** `Promise<SearchResultEnvelope<DocumentSearchItem<K>>>`
@@ -217,7 +223,7 @@ Search current and historical public inspection documents.
 - **Wire Route:** `GET /public-inspection-documents`
 - **Parameters:** `PublicInspectionSearchParams` (optional)
   - `page?: number` —Page number (1..50).
-  - `perPage?: number` —Results per page (2..2000).
+  - `perPage?: number` —Results per page (1..2000 SDK validation; upstream range/acceptance is separate).
   - `fields?: readonly PublicInspectionField[]` —Requested response fields.
   - `conditions?: PublicInspectionSearchConditions` —Structured filter conditions.
 - **Returns:** `Promise<SearchResultEnvelope<PublicInspectionSearchItem<K>>>`
@@ -480,3 +486,7 @@ const jsonpResult = await client.documents.searchJsonp({
 > - **Upstream Error (4 endpoints):** Certain endpoints return HTTP 405 or non-JSON errors under JSONP requests.
 >
 > The SDK preserves raw server response text via `JsonpText` (`string`) without fabricating artificial client-side wrapper layers.
+
+
+## Optional 1.2 modules and compatibility boundary
+The root exports and legacy explicit generic projection behavior remain unchanged. `federal-register-ts/dist/projections` adds `observedProjections(client)` on the 15 field-selecting operations, with requested-key inference and optional presence. The provider can omit a requested field (`explanation` not guaranteed); `null` differs from missing. Observed CFR part supports string/number/null without coercion (two archived official samples returned strings). `dist/validation` exports the optional structural response error; `dist/reliability` exports transport diagnostics/classification, not a unified breaking error hierarchy. `dist/evidence` and `dist/research` provide independently versioned, bounded opt-in research/provenance. These are separately documented interfaces, not mandatory dependencies of Core. No new canonical upstream operations or `search_after_cursor` request support in this candidate. Batch IDs reject ambiguous comma and exact dot segments before wire; provider maximum batch size is not asserted. Executive Order CSV SDK perPage range 1..10000, ordinary 1..2000; source observations support ordinary min=1 only. Year filter selector 1700..2200; ISO calendar date validation separate.

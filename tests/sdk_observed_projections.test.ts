@@ -60,3 +60,5 @@ describe('all 15 observed projection methods retain the original wire contract',
     expect(observed).toEqual(legacy);
   });
 });
+
+it.each([null,'provider explanation',{value:1}])('keeps observed explanation present without pretending provider guarantees it %#',async explanation=>{const body={document_number:'2025-12407',explanation};const c=new FederalRegisterClient({responseValidation:'structural',fetch:async()=>new Response(JSON.stringify(body),{status:200})});const r=await observedProjections(c).documents.find({documentNumber:'2025-12407',fields:['explanation']});expect(Object.prototype.hasOwnProperty.call(r,'explanation')).toBe(true);expect(r.explanation).toEqual(explanation);});

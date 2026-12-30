@@ -1,98 +1,25 @@
-/**
- * Test runner script to execute and verify all cookbook examples.
- *
- * Implements isolated consumer verification semantics:
- * 1. Packs a candidate tarball to OS temp directory.
- * 2. Creates a standalone temporary consumer workspace outside the repository.
- * 3. Installs the exact candidate tarball via `npm install <tarball>`.
- * 4. Executes CJS and ESM examples against the installed package.
- * 5. Cleans up temporary artifacts and reports summary.
- */
+/** Execute all five documented offline examples against an exact installed tarball. */
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
+const {spawnSync}=require('node:child_process');const root=path.resolve(__dirname,'..');
+const args=process.argv.slice(2),opts={typescript:'5.9.3'};
+for(let i=0;i<args.length;i+=2){const k=args[i];if(!['--tarball','--typescript'].includes(k)||!args[i+1]||(k==='--tarball'&&opts.tarball)||(k==='--typescript'&&opts.explicitCompiler))throw Error('Usage: npm run examples -- [--tarball PATH] [--typescript VERSION]');if(k==='--tarball')opts.tarball=path.resolve(args[i+1]);else{opts.typescript=args[i+1];opts.explicitCompiler=true;}}
+const supported=['5.0.4','5.2.2','5.4.5','5.6.3','5.9.3','6.0.3','7.0.2'];if(!supported.includes(opts.typescript))throw Error('Use a supported exact compiler version');
+const cli=[process.env.npm_execpath,process.env.NPM_CLI_PATH,path.join(path.dirname(process.execPath),'node_modules/npm/bin/npm-cli.js'),path.resolve(path.dirname(process.execPath),'../lib/node_modules/npm/bin/npm-cli.js'),'/usr/share/nodejs/npm/bin/npm-cli.js'].find(x=>x&&fs.existsSync(x)&&path.basename(x)==='npm-cli.js');
+if(!cli)throw Error('Run via npm run examples, or set NPM_CLI_PATH to npm-cli.js');
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'fr-ts-cookbook-'));
+function run(cmd,argv,cwd){const p=spawnSync(cmd,argv,{cwd,encoding:'utf8',maxBuffer:8*1024*1024,env:{...process.env,npm_config_audit:'false',npm_config_fund:'false'}});if(p.status!==0)throw Error(`${cmd} ${argv.join(' ')} exit ${p.status}\n${p.stdout||''}\n${p.stderr||''}`);return p.stdout||'';}
+const npm=(argv,cwd)=>run(process.execPath,[cli,...argv],cwd);
+let passed=0;try{
+ let tar=opts.tarball;
+ if(!tar){npm(['run','build'],root);const packed=JSON.parse(npm(['pack','--json','--ignore-scripts','--pack-destination',temp],root));const meta=Array.isArray(packed)?packed[0]:packed['federal-register-ts']??packed;if(meta.name!=='federal-register-ts'||path.basename(meta.filename)!==meta.filename)throw Error('Unexpected pack metadata');tar=path.join(temp,meta.filename);}
+ if(!fs.statSync(tar).isFile())throw Error('Expected tarball file');
+ const digest=crypto.createHash('sha256').update(fs.readFileSync(tar)).digest('hex');console.log('Artifact SHA256: '+digest);
+ fs.writeFileSync(path.join(temp,'package.json'),JSON.stringify({name:'isolated-cookbook-consumer',version:'1.0.0',private:true}));
+ for(const f of ['mock-transport.js','commonjs/search-documents.js','commonjs/error-handling.js','esm-interop/search-documents.mjs','esm-interop/public-inspection.mjs','typescript/typed-queries.ts','typescript/tsconfig.json']){const dest=path.join(temp,f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(__dirname,f),dest);}
+ npm(['install','--ignore-scripts','--no-audit','--no-fund','--save-exact',tar,`typescript@${opts.typescript}`,'@types/node@22.10.2'],temp);
+ const installed=JSON.parse(fs.readFileSync(path.join(temp,'node_modules/federal-register-ts/package.json'),'utf8'));console.log(`Installed SDK ${installed.version}; TypeScript ${opts.typescript}; Node ${process.version}`);
 
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
-const { execSync } = require('child_process');
-
-const repoRoot = path.resolve(__dirname, '..');
-const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fr-ts-cookbook-'));
-let passed = 0;
-let failed = 0;
-
-console.log('=== Running Cookbook Examples in Isolated Consumer Workspace ===\n');
-
-try {
-  // 1. Build if dist is missing
-  if (!fs.existsSync(path.join(repoRoot, 'dist', 'index.js'))) {
-    console.log('Building SDK dist assets...');
-    execSync('npm run build', { cwd: repoRoot, stdio: 'pipe' });
-  }
-
-  // 2. Pack tarball into temp directory
-  console.log('Packing candidate tarball...');
-  const packJson = execSync('npm pack --json', { cwd: repoRoot, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
-  const packData = JSON.parse(packJson);
-  const tarballName = packData[0].filename;
-  const tarballSrc = path.join(repoRoot, tarballName);
-  const tarballDest = path.join(tempDir, tarballName);
-  fs.copyFileSync(tarballSrc, tarballDest);
-  try { fs.unlinkSync(tarballSrc); } catch (_) {}
-
-  // 3. Setup temporary consumer project
-  console.log(`Setting up temporary consumer workspace...`);
-  fs.writeFileSync(
-    path.join(tempDir, 'package.json'),
-    JSON.stringify({ name: 'isolated-cookbook-consumer', version: '1.0.0', private: true }, null, 2),
-    'utf8'
-  );
-
-  // Copy mock transport & examples to temp workspace
-  fs.copyFileSync(path.join(__dirname, 'mock-transport.js'), path.join(tempDir, 'mock-transport.js'));
-
-  // Copy commonjs
-  fs.mkdirSync(path.join(tempDir, 'commonjs'), { recursive: true });
-  fs.copyFileSync(path.join(__dirname, 'commonjs', 'search-documents.js'), path.join(tempDir, 'commonjs', 'search-documents.js'));
-  fs.copyFileSync(path.join(__dirname, 'commonjs', 'error-handling.js'), path.join(tempDir, 'commonjs', 'error-handling.js'));
-
-  // Copy esm
-  fs.mkdirSync(path.join(tempDir, 'esm-interop'), { recursive: true });
-  fs.copyFileSync(path.join(__dirname, 'esm-interop', 'search-documents.mjs'), path.join(tempDir, 'esm-interop', 'search-documents.mjs'));
-  fs.copyFileSync(path.join(__dirname, 'esm-interop', 'public-inspection.mjs'), path.join(tempDir, 'esm-interop', 'public-inspection.mjs'));
-
-  // Install candidate tarball
-  console.log('Installing candidate tarball in isolated consumer...');
-  execSync(`npm install "${tarballDest}" --no-audit --no-fund`, { cwd: tempDir, stdio: 'pipe' });
-
-  // 4. Run verification matrix
-  const tests = [
-    { name: 'CommonJS Search Documents', cmd: 'node commonjs/search-documents.js', cwd: tempDir },
-    { name: 'CommonJS Error Handling', cmd: 'node commonjs/error-handling.js', cwd: tempDir },
-    { name: 'Node.js ESM Search Documents', cmd: 'node esm-interop/search-documents.mjs', cwd: tempDir },
-    { name: 'Node.js ESM Public Inspection', cmd: 'node esm-interop/public-inspection.mjs', cwd: tempDir }
-  ];
-
-  for (const t of tests) {
-    process.stdout.write(`Running: ${t.name}... `);
-    try {
-      execSync(t.cmd, { cwd: t.cwd, stdio: 'pipe', encoding: 'utf8' });
-      console.log('PASS');
-      passed++;
-    } catch (err) {
-      console.log('FAIL');
-      console.error(err.stdout || err.stderr || err.message);
-      failed++;
-    }
-  }
-
-} catch (setupErr) {
-  console.error('Cookbook execution setup error:', setupErr.message);
-  failed++;
-} finally {
-  // Cleanup temp consumer workspace
-  try {
-    fs.rmSync(tempDir, { recursive: true, force: true });
-  } catch (_) {}
-}
-
-console.log(`\nCookbook Verification: ${passed} passed, ${failed} failed.`);
-if (failed > 0) process.exit(1);
+ for(const f of ['commonjs/search-documents.js','commonjs/error-handling.js','esm-interop/search-documents.mjs','esm-interop/public-inspection.mjs']){console.log(run(process.execPath,[f],temp));console.log(`PASS ${f}`);passed++;}
+ npm(['exec','--','tsc','--project','typescript/tsconfig.json','--noEmit','false','--outDir','typescript/dist'],temp);console.log(run(process.execPath,['typescript/dist/typed-queries.js'],temp));console.log('PASS typescript/typed-queries.ts');passed++;
+ console.log(`Cookbook Verification: ${passed} passed, 0 failed.`);
+}catch(error){console.error(error.message);console.log(`Cookbook Verification: ${passed} passed, 1 failed.`);process.exitCode=1;}finally{fs.rmSync(temp,{recursive:true,force:true});}
