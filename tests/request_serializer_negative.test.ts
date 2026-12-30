@@ -64,8 +64,8 @@ describe("R0-07C / R2-02 P0 Request Serializer - Negative & Rejection Contract T
     expect(() => QuerySerializer.serializeDocumentSearchParams({ page: 2.5 } as any)).toThrow(RequestValidationError);
   });
 
-  test("R-09: Rejection of invalid perPage (< 2, > 2000, float)", () => {
-    expect(() => QuerySerializer.serializeDocumentSearchParams({ perPage: 1 } as any)).toThrow(
+  test("R-09: Rejection of invalid perPage (< 1, > 2000, float)", () => {
+    expect(() => QuerySerializer.serializeDocumentSearchParams({ perPage: 0 } as any)).toThrow(
       RequestValidationError
     );
     expect(() => QuerySerializer.serializeDocumentSearchParams({ perPage: 2001 } as any)).toThrow(
@@ -76,7 +76,7 @@ describe("R0-07C / R2-02 P0 Request Serializer - Negative & Rejection Contract T
     );
   });
 
-  test("R-10: Rejection of invalid ExecutiveOrderCsvSearchParams perPage (> 10000 or < 2)", () => {
+  test("R-10: Rejection of invalid ExecutiveOrderCsvSearchParams perPage (> 10000 or < 1)", () => {
     const invalidHigh: any = {
       perPage: 10001,
       conditions: { presidentialDocumentType: "executive_order" },
@@ -84,7 +84,7 @@ describe("R0-07C / R2-02 P0 Request Serializer - Negative & Rejection Contract T
     expect(() => QuerySerializer.serializeDocumentSearchCsvParams(invalidHigh)).toThrow(RequestValidationError);
 
     const invalidLow: any = {
-      perPage: 1,
+      perPage: 0,
       conditions: { presidentialDocumentType: "executive_order" },
     };
     expect(() => QuerySerializer.serializeDocumentSearchCsvParams(invalidLow)).toThrow(RequestValidationError);

@@ -2,7 +2,7 @@
  * R0-07C Runtime Request Validation and Rejection Rules
  *
  * Enforces:
- * - PositiveInteger, PageNumber (1..50), PerPage (2..2000), ExecutiveOrderCsvPerPage (2..10000)
+ * - PositiveInteger, PageNumber (1..50), PerPage (1..2000), ExecutiveOrderCsvPerPage (1..10000)
  * - IsoDateString (YYYY-MM-DD)
  * - DateCondition exclusivity
  * - CfrCondition (title 1..50, part integer or range)
@@ -281,9 +281,9 @@ export function validatePageNumber(val: any, fieldName = "page"): number {
 }
 
 export function validatePerPage(val: any, fieldName = "perPage"): number {
-  if (typeof val !== "number" || !Number.isInteger(val) || val < 2 || val > 2000) {
+  if (typeof val !== "number" || !Number.isInteger(val) || val < 1 || val > 2000) {
     throw new RequestValidationError(
-      `Field '${fieldName}' must be an integer between 2 and 2000. Received: ${JSON.stringify(val)}`,
+      `Field '${fieldName}' must be an integer between 1 and 2000. Received: ${JSON.stringify(val)}`,
       fieldName,
       val
     );
@@ -292,9 +292,9 @@ export function validatePerPage(val: any, fieldName = "perPage"): number {
 }
 
 export function validateExecutiveOrderCsvPerPage(val: any, fieldName = "perPage"): number {
-  if (typeof val !== "number" || !Number.isInteger(val) || val < 2 || val > 10000) {
+  if (typeof val !== "number" || !Number.isInteger(val) || val < 1 || val > 10000) {
     throw new RequestValidationError(
-      `Field '${fieldName}' for Executive Order CSV search must be an integer between 2 and 10000. Received: ${JSON.stringify(val)}`,
+      `Field '${fieldName}' for Executive Order CSV search must be an integer between 1 and 10000. Received: ${JSON.stringify(val)}`,
       fieldName,
       val
     );
@@ -414,7 +414,7 @@ export function validateDateCondition(cond: any, fieldName: string): DateConditi
   } else if (hasYear) {
     if (typeof cond.year !== "number" || !Number.isInteger(cond.year) || cond.year < 1700 || cond.year > 2200) {
       throw new RequestValidationError(
-        `Date condition '${fieldName}.year' must be a valid 4-digit integer year. Received: ${JSON.stringify(cond.year)}`,
+        `Date condition '${fieldName}.year' must be an integer year between 1700 and 2200. Received: ${JSON.stringify(cond.year)}`,
         `${fieldName}.year`,
         cond.year
       );

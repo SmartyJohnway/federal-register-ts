@@ -315,7 +315,7 @@ describe("R2-07 Canonical Surface & 120-Capability Closure Tests", () => {
     test("4.4 Search operations validate page boundaries and reject invalid types", async () => {
       await expect(client.documents.search({ page: 0 as any })).rejects.toThrow(RequestValidationError);
       await expect(client.documents.search({ page: 51 as any })).rejects.toThrow(RequestValidationError);
-      await expect(client.documents.search({ perPage: 1 as any })).rejects.toThrow(RequestValidationError);
+      await expect(client.documents.search({ perPage: 0 as any })).rejects.toThrow(RequestValidationError);
       await expect(client.documents.search({ perPage: 2001 as any })).rejects.toThrow(RequestValidationError);
       await expect(client.publicInspection.search({ page: -1 as any })).rejects.toThrow(RequestValidationError);
     });

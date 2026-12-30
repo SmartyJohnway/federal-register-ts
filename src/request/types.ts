@@ -38,13 +38,13 @@ export type PageNumber = number;
 
 /**
  * 4.6 PerPage
- * Canonical SDK accepts integers 2..2000.
+ * Canonical SDK accepts integers 1..2000 (SDK bound, not upstream guarantee).
  */
 export type PerPage = number;
 
 /**
  * 4.7 ExecutiveOrderCsvPerPage
- * Canonical SDK accepts integers 2..10000 only in ExecutiveOrderCsvSearchParams.
+ * Canonical SDK accepts integers 1..10000 only in ExecutiveOrderCsvSearchParams.
  */
 export type ExecutiveOrderCsvPerPage = number;
 
