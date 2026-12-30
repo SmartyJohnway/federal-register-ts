@@ -1,74 +1,48 @@
-# federal-register-ts
+# Federal Register TS
 
-[![CI](https://github.com/SmartyJohnway/federal-register-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/SmartyJohnway/federal-register-ts/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/federal-register-ts/latest)](https://www.npmjs.com/package/federal-register-ts)
+[![CI](https://github.com/SmartyJohnway/federal-register-ts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SmartyJohnway/federal-register-ts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Independent, type-safe TypeScript SDK for the [FederalRegister.gov](https://www.federalregister.gov) API.
+A **zero-runtime-dependency, type-safe TypeScript SDK** for the [FederalRegister.gov API](https://www.federalregister.gov). Search published documents, monitor public inspection, retrieve official document metadata and build repeatable regulatory-data workflows in Node.js.
 
-> **Disclaimer:** This project is an independent open-source library and is **not** endorsed by, maintained by, or officially affiliated with the National Archives and Records Administration (NARA), the Office of the Federal Register (OFR), or the United States Government.
+> Independent open-source library. Not affiliated with or endorsed by NARA, OFR or the U.S. government. API observations and SDK-derived results are not legal advice or proof of regulatory completeness.
 
-## Live Demo
+## Start here
 
-Interactive browser showcase and API developer workbench:
+| What you need | Where to start |
+| --- | --- |
+| Install for production | [Stable v1.1.1](https://www.npmjs.com/package/federal-register-ts/v/1.1.1) |
+| Learn the API | [Quick Start](#quick-start) · [API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/API_REFERENCE.md) |
+| Explore the API in a browser | [Live Showcase](https://federal-register-ts.netlify.app) |
+| Evaluate upcoming 1.2 features | [1.2 preview and migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) |
+| See release history | [Changelog](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CHANGELOG.md) · [GitHub Releases](https://github.com/SmartyJohnway/federal-register-ts/releases) |
 
-👉 **[https://federal-register-ts.netlify.app](https://federal-register-ts.netlify.app)**
-
----
-
-## Installation
-
-Install the stable release via npm:
+## Install
 
 ```bash
 npm install federal-register-ts
+# Reproducible production studies (pin the version):
+npm install federal-register-ts@1.1.1
 ```
 
-Or install the release candidate:
+As of 2026-12-30, npm `latest` is **1.1.1** (security and stabilization). The separately qualified **1.2.0-rc.2** is frozen and **not yet published**. The existing `rc` tag still selects the older 1.1.0-rc.3; do not use it to evaluate 1.2. Check live registry tags with `npm view federal-register-ts dist-tags --json`.
 
-```bash
-npm install federal-register-ts@rc
-```
-
-This package targets version `1.1.1`. Registry tags are independently managed; query the actual current tag values with `npm view federal-register-ts dist-tags --json`. Installing by explicit version is recommended when reproducing a study.
-
----
-
-## Key Features
-
-- **Governed Capability Parity:** Coverage across the historical frozen 120-capability baseline (`r2_07_oracle_120.json`, 120/120 records immutable) and validated post-release capability extensions (CAP-001 Topic Catalog `client.topics.list()`, totaling 54 canonical operations across 14 namespaces). Note: Known current upstream capability gaps—specifically E-CAP-001 Document projection fields (`amendatory_instructions`, `cfr_topics`, `related_documents`) and E-CAP-002 `search_after_cursor` deep-pagination request support—are tracked for future releases (complete current upstream parity is not claimed while these gaps remain open).
-- **Typed Request & Response Contracts:** TypeScript declarations for queries, filters, envelopes, models, and response projections, with runtime request validation. Explicit `fields` projections may require a matching generic type argument; declarations do not guarantee runtime presence of every projected field or full response-schema validation.
-- **Correct Search Semantics:** Strict adherence to upstream OpenSearch query semantics, preserving canonical `conditions[term]` search, same-field OR, and cross-field AND filtering.
-- **Multi-Lookup Partial Success:** Tolerant multi-document lookup handling where existing items resolve cleanly and missing IDs are safely returned in `errors.not_found`.
-- **Structured Error Hierarchy:** Client validation throws `RequestValidationError` (extending `Error` directly). HTTP errors preserve status and response-body evidence in the `FederalRegisterError` family. An upstream HTML 404 may be a `FederalRegisterRawResponseError`; specialized classes require their matching response shapes. HTTP 404 alone does not establish a resource's legal or semantic absence. See the API Reference for error and native fetch behavior.
-- **JSONP Companion Methods:** 44 of 54 canonical operations support JSONP companion methods (`*Jsonp`); the 10 excluded operations are CSV, RSS, `clippings.current`, and `topics.list`.
-- **Modern Runtime Support:** Node.js 22 LTS and 24 LTS are the supported CI matrix. TypeScript compatibility is tested at exact compiler points `5.0.4` through `7.0.2`.
-
----
+[Release notes for 1.1.1](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.1.1) · [1.2 candidate qualification source](https://github.com/SmartyJohnway/federal-register-ts/tree/ba8bf9e1fdd02128878bc967d9296f3df42eafed)
 
 ## Quick Start
 
-### Installation & Client Creation
-
-```typescript
-import { FederalRegisterClient } from 'federal-register-ts';
-
-// Connect to default endpoint (https://www.federalregister.gov/api/v1)
-const client = new FederalRegisterClient();
-```
-
-### Searching Published Documents
-
-Full-text queries are always provided via `conditions.term`:
+Search published notices and rules by full text and structured filters:
 
 ```typescript
 import { FederalRegisterClient } from 'federal-register-ts';
 
 const client = new FederalRegisterClient();
 
-async function run() {
-  const results = await client.documents.search({
+async function main() {
+  const response = await client.documents.search({
     conditions: {
-      term: 'renewable energy',
+      term: 'steel',
       types: ['RULE', 'PRORULE'],
       publicationDate: { gte: '2024-01-01' },
     },
@@ -77,138 +51,86 @@ async function run() {
     order: 'newest',
   });
 
-  console.log(`Found ${results.count} documents matching query.`);
-  if ('results' in results) {
-    for (const doc of results.results) {
-      console.log(`- [${doc.document_number}] ${doc.title}`);
+  console.log('Reported matches:', response.count);
+  if ('results' in response) {
+    for (const doc of response.results) {
+      console.log(doc.document_number, doc.title);
     }
   }
 }
-
-run();
+main().catch(console.error);
 ```
 
-### Retrieving a Document by Document Number
+Retrieve a document with a known document number (inside an async function):
 
 ```typescript
-import { FederalRegisterClient } from 'federal-register-ts';
-
-const client = new FederalRegisterClient();
-
-async function getDocument() {
-  const doc = await client.documents.find({
-    documentNumber: '2024-01234',
-    fields: ['title', 'document_number', 'publication_date', 'html_url'],
-  });
-
-  console.log('Title:', doc.title);
-  console.log('URL:', doc.html_url);
-}
+const doc = await client.documents.find({
+  documentNumber: '2025-12407',
+  fields: ['document_number', 'title', 'publication_date', 'html_url'],
+});
+console.log(doc.title, doc.html_url); // inspect actual returned fields
 ```
 
-### Listing the Topic Catalog (CAP-001)
+The SDK preserves upstream results; requested fields can be missing. A search count is a provider-reported count, not proof of exhaustive retrieval. For query syntax and detailed limits see the [Search Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/SEARCH.md).
 
-```typescript
-import { FederalRegisterClient } from 'federal-register-ts';
+## What the SDK does
 
-const client = new FederalRegisterClient();
+| Capability | Client APIs |
+| --- | --- |
+| Published documents | `documents`, including search, single/batch lookup, citation, CSV/RSS, nested facets |
+| Public inspection | `publicInspection`, filed documents, dates, CSV/RSS and nested facets |
+| Agency / topic directories | `agencies`, `topics`, `sections`, `suggestedSearches` |
+| Daily issues / dates | `issues`, `holidays`, `effectiveDates` |
+| Supporting data | `images`, `categoryCounts`, `siteNotifications`, `documentation`, `clippings` |
 
-async function getTopics() {
-  const catalog = await client.topics.list();
-  console.log(`Thesaurus topics: ${catalog.results.thesaurus.length}`);
-  console.log(`Ad-hoc topics: ${catalog.results.ad_hoc.length}`);
-}
+54 canonical operations in 14 top-level namespaces; 44 JSONP companion methods. The 120-entry historical capability registry is a traceable engineering baseline, not 120 independent API endpoints or a claim of complete current upstream parity. See [Capabilities](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/CAPABILITIES.md).
+
+## Architecture and version boundary
+
+```mermaid
+flowchart TB
+    A[Your Node.js / TypeScript application] --> B[SDK Core - stable contract]
+    B --> C[FederalRegister.gov API]
+    A -. opt-in candidate 1.2 .-> D[Projections / validation / reliability]
+    A -. opt-in candidate 1.2 .-> E[Evidence V1 / bounded document research]
+    D --> B
+    E --> B
+    E --> C
 ```
 
----
+Stable Core: canonical requests, typed responses, partial batch results, structured errors and safe generated lookup paths. The 1.1.1 release closes dynamic URL path and delimiter boundaries while preserving valid input behavior.
 
-## 14 Operation Namespaces Overview
+Candidate 1.2 adds optional observed projections, structural response checks, timeout/cancellation/retry controls and an independent Evidence/Research interface. It does not make Research a mandatory Core dependency. See the [1.2 version guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) for exact scopes and limitations.
 
-All 54 canonical operations (53 historical baseline operations + 1 post-release capability delta CAP-001) are accessible via 14 top-level client namespaces:
+## Runtime and compatibility
 
-| Namespace | Accessor | Primary Capabilities | Example Methods |
-|---|---|---|---|
-| Documents | `client.documents` (with nested `client.documents.facets`) | Published document search, show, batch, citation lookup, CSV, RSS, and aggregations | `search`, `find`, `findMany`, `findByCitation`, `facets.agency`, `facets.daily` |
-| Public Inspection | `client.publicInspection` (with nested `facets` and `issues.facets`) | Pre-publication documents filed for inspection, date lookup, CSV, RSS, and aggregations | `search`, `availableOn`, `current`, `facets.type`, `issues.facets.daily` |
-| Agencies | `client.agencies` | Directory of federal agencies, single lookup, multi-lookup, suggestions | `list`, `find`, `findMany`, `suggestions` |
-| Topics | `client.topics` | Topic catalog listing and search suggestions | `list`, `suggestions` |
-| Sections | `client.sections` | Subject section listings | `list` |
-| Suggested Searches | `client.suggestedSearches` | Curated searches by topic and section | `list`, `listBySections`, `find` |
-| Holidays | `client.holidays` | Federal public legal holidays calendar | `list` |
-| Effective Dates | `client.effectiveDates` | Procedural delayed effective date calculation | `calculate` |
-| Issues | `client.issues` | Daily table of contents (current or historical) | `current`, `find` |
-| Images | `client.images` | Document image metadata and dimensions | `find` |
-| Category Counts | `client.categoryCounts` | Category and page-count statistical CSV exports | `documentTypeCsv`, `pageCountCsv` |
-| Site Notifications | `client.siteNotifications` | System maintenance and API service notifications | `find` |
-| Documentation | `client.documentation` | Direct download of upstream OpenAPI specification | `fetchOpenApi` |
-| Clippings | `client.clippings` | User clipping folders (web-owned, session-aware) | `current` |
-
-> **Note on Facet Subservices:** Aggregations for published and public inspection documents are implemented as nested subservices (`client.documents.facets`, `client.publicInspection.facets`, and `client.publicInspection.issues.facets`) under their parent resource namespaces, rather than separate top-level namespaces.
-
----
-
-## Search Semantics & Safety (P0)
-
-1. **Full-Text vs. Filters:** Full-text search occurs in `conditions.term` via OpenSearch `simple_query_string`. Structured filters (e.g. `agency_ids`, `type`, `publication_date`) are evaluated as structured filter clauses.
-2. **OpenSearch Query Syntax:** Textual words `AND`, `OR`, `NOT` are **not** promoted to Boolean operator tokens by Federal Register preprocessing. Syntax relies on whitespace (default AND), `&` (rewritten to `+`), `|` (OR), unary `-` (exclusion), and `()` (grouping).
-3. **Structured Boolean Logic:**
-   - Multi-values in the *same* structured filter evaluate as **logical OR** (e.g. `agency_ids: [492, 468]` matches EPA *or* Forest Service via OpenSearch `terms`).
-   - Distinct filters combine as **logical AND** (e.g. `agency_ids` *and* `type` *and* `publication_date` via OpenSearch `bool.filter`).
-4. **No Top-Level `term`:** Top-level `term` is a noncanonical / historical downstream form. Always use `conditions.term`.
-5. **Pagination Limits:** Upstream allows `page` up to `50` and `perPage` up to `2000`. Beyond 50 pages, partition queries using publication date ranges.
-
-For detailed search behavior, see [docs/SEARCH.md](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/SEARCH.md).
-
----
-
-## Compatibility
-
-- **Node.js:** Verified in CI on Node.js 22 LTS (Maintenance) and 24 LTS (Active) on `ubuntu-latest`. (Node.js 20 is an EOL historical technical-pass observation, not a supported prerequisite).
-- **TypeScript:** Verified against exact compiler versions `5.0.4`, `5.2.2`, `5.4.5`, `5.6.3`, `5.9.3`, `6.0.3`, and `7.0.2`.
-- **Module Format:** Distributed as a CommonJS library (`"main": "dist/index.js"`). For Node.js ESM applications, the verified interoperability pattern is default import followed by destructuring:
+- Tested Node.js **22 and 24**, with seven exact TypeScript compiler points (5.0.4, 5.2.2, 5.4.5, 5.6.3, 5.9.3, 6.0.3, 7.0.2).
+- CommonJS distribution; the verified native Node ESM pattern is default import and destructuring:
   ```javascript
-  import federalRegisterPkg from 'federal-register-ts';
-  const { FederalRegisterClient } = federalRegisterPkg;
+  import pkg from 'federal-register-ts';
+  const { FederalRegisterClient } = pkg;
   ```
-  Note that compiling TypeScript named imports does not constitute runtime proof of named export resolution in native Node.js ESM. No native ESM dual-packaging is claimed.
+- No runtime dependencies. No native dual ESM package is claimed.
 
-For complete runtime details, see [docs/COMPATIBILITY.md](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/COMPATIBILITY.md).
+[Compatibility Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/COMPATIBILITY.md) · [Usage Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/USAGE.md)
 
----
+## Reliability and limits
 
-## Documentation Index
+- A missing field is not automatically `null`; a HTTP 404 is not proof of legal absence. Mixed batches can return partial success.
+- Ordinary searches use SDK pagination limits. Provider behavior can change, and known upstream projection fields and `search_after_cursor` support remain deferred in the tracked capability registry.
+- JSONP is returned as a string, never executed. Do not evaluate untrusted remote content.
+- 1.1.1 was qualified on Node.js 22 and 24 (1,426 regression tests each), seven TypeScript versions, installed consumers and independent review. [Exact release evidence](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.1.1) · [Public CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52728755446). Qualification is bounded by tested contracts, not a defect-free guarantee.
 
-- **[API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/API_REFERENCE.md):** Complete reference for all 14 namespaces and 54 canonical operations.
-- **[Governed Capabilities Matrix](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CAPABILITIES.md):** Complete 120-capability registry.
-- **[Search Semantics Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/SEARCH.md):** Search logic, query syntax, and parameter serialization.
-- **[Usage Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/USAGE.md):** Practical code examples.
-- **[Compatibility Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/COMPATIBILITY.md):** Supported environments and compiler versions.
-- **[Contributing Guidelines](https://github.com/SmartyJohnway/federal-register-ts/blob/main/CONTRIBUTING.md):** Development workflows and PR instructions.
+## Live Showcase
 
----
+[Open the interactive API workbench](https://federal-register-ts.netlify.app) to explore the capability registry and execute supported queries. It is a separate deployment: on 2026-12-30 its [health endpoint](https://federal-register-ts.netlify.app/api/health) was healthy, reporting SDK 1.1.0, 54 allowed operations and 42 runnable operations. It does **not** demonstrate the unpublished 1.2 features.
 
-## Development
+## Documentation and contributing
 
-```bash
-# Build TypeScript
-npm run build
+- [API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/API_REFERENCE.md) · [Search](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/SEARCH.md) · [Capabilities](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/CAPABILITIES.md)
+- [Usage](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/USAGE.md) · [Compatibility](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/COMPATIBILITY.md) · [1.2 Preview](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md)
+- [Contributing](https://github.com/SmartyJohnway/federal-register-ts/blob/main/CONTRIBUTING.md) · [Report issues](https://github.com/SmartyJohnway/federal-register-ts/issues)
 
-# Run unit tests
-npm test
+For development, run `npm ci`, `npm run typecheck`, `npm run build`, and `npm run test:ci`. Use exact release tags for reproducible work; the repository's default branch may contain newer documentation than an installed package.
 
-# Run CI test suite (in band)
-npm run test:ci
-
-# Run typecheck
-npm run typecheck
-```
-
----
-
-## License
-
-[MIT](LICENSE) © 2025 SmartyJohnway
-
-### Request path safety (1.1.1)
-
-SDK-built lookup routes encode each opaque identifier independently. Exact dot segments (`.` and `..`), malformed Unicode, and commas inside an individual multi-lookup identifier are rejected before fetch as `RequestValidationError`. Valid existing single identifiers and query serialization are unchanged; slash, question mark, hash and literal percent are encoded as data. Custom `baseUrl` must not contain query or fragment delimiters, including empty `?` or `#`. This does not change the documented opaque navigation contract or promise upstream acceptance of arbitrary identifiers.
+[MIT License](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/LICENSE) © 2025 SmartyJohnway
