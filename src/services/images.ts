@@ -44,7 +44,7 @@ export class ImagesService {
   async findJsonp(params: ImageFindParams & JsonpCallbackParams): Promise<JsonpText> {
     const identifier = QuerySerializer.serializeImageFind(params);
     const entries: { key: string; value: string }[] = [];
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(

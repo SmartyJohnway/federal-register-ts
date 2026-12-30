@@ -294,7 +294,7 @@ export class DocumentsService {
    */
   async searchJsonp(params: (DocumentSearchParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
     const entries = params ? QuerySerializer.serializeDocumentSearchParams(params) : [];
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>("/documents", qs, (decoded) => {
@@ -310,7 +310,7 @@ export class DocumentsService {
    */
   async findJsonp(params: DocumentFindParams & JsonpCallbackParams): Promise<JsonpText> {
     const entries = QuerySerializer.serializeDocumentFindQuery(params);
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedDocNumber = encodePathIdentifier(params.documentNumber, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
@@ -327,7 +327,7 @@ export class DocumentsService {
    */
   async findManyJsonp(params: DocumentFindManyParams & JsonpCallbackParams): Promise<JsonpText> {
     const { entries } = QuerySerializer.serializeDocumentFindMany(params);
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedPathSegment = encodePathList(params.documentNumbers, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
@@ -344,7 +344,7 @@ export class DocumentsService {
    */
   async findByCitationJsonp(params: DocumentCitationFindParams & JsonpCallbackParams): Promise<JsonpText> {
     const { volume, page, entries } = QuerySerializer.serializeDocumentCitationFind(params);
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const path = `/documents/${encodePathIdentifier(`${volume} FR ${page}`, "citation")}`;
     const runtime = getInternalClientRuntime(this.#client);
@@ -361,7 +361,7 @@ export class DocumentsService {
    */
   async findManyByCitationJsonp(params: DocumentCitationFindManyParams & JsonpCallbackParams): Promise<JsonpText> {
     const { entries } = QuerySerializer.serializeDocumentCitationFindMany(params);
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const pathSegment = params.citations
       .map((c) => encodePathIdentifier(`${c.volume} FR ${c.page}`, "citation"))
@@ -380,7 +380,7 @@ export class DocumentsService {
    */
   async autocompleteJsonp(params: DocumentAutocompleteParams & JsonpCallbackParams): Promise<JsonpText> {
     const entries = QuerySerializer.serializeDocumentAutocompleteParams(params);
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>("/documents/autocomplete-suggestions", qs, (decoded) => {
@@ -396,7 +396,7 @@ export class DocumentsService {
    */
   async searchDetailsJsonp(params: (DocumentSearchDetailsParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
     const entries = params ? QuerySerializer.serializeDocumentSearchDetailsParams(params) : [];
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>("/documents/search-details", qs, (decoded) => {

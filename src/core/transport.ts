@@ -1,3 +1,4 @@
+import {decodeResponseCaptured} from './internal/decoded-text';
 /**
  * R0-07D / R2-03 Transport and Response Decoder Core
  */
@@ -39,31 +40,7 @@ export type OperationScopedDecoder = (
  * Safely decodes any Response into explicit bodyKind, parsedJson, and rawText.
  */
 export async function decodeResponse(res: Response): Promise<DecodedResponse> {
-  const status = res.status;
-  const contentType = res.headers ? res.headers.get("content-type") : null;
-  const rawText = await res.text();
-
-  let bodyKind: BodyKind;
-  let parsedJson: any = null;
-
-  if (!rawText || rawText.trim().length === 0) {
-    bodyKind = "empty";
-  } else {
-    try {
-      parsedJson = JSON.parse(rawText);
-      bodyKind = "json";
-    } catch {
-      bodyKind = "text";
-    }
-  }
-
-  return {
-    status,
-    contentType,
-    bodyKind,
-    parsedJson,
-    rawText: bodyKind === "empty" ? null : rawText,
-  };
+  return (await decodeResponseCaptured(res)).decoded;
 }
 
 /**

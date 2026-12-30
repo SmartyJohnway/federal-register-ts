@@ -10,6 +10,7 @@
  */
 
 import { initializeClientRuntime } from "./internal/runtime";
+import {validateTransportPolicy,type FederalRegisterTransportPolicy} from "./policy";
 import { DocumentsService } from "../services/documents";
 import { PublicInspectionService } from "../services/public_inspection";
 import { AgenciesService } from "../services/agencies";
@@ -34,6 +35,12 @@ export interface FederalRegisterClientOptions {
   readonly fetch?: typeof globalThis.fetch;
   /** Opt-in structural response checks; omitted retains legacy behavior. */
   readonly responseValidation?: "structural";
+  /** Explicit transport behavior; omission preserves legacy calls. */
+  readonly transport?: FederalRegisterTransportPolicy;
+  /** Reject unknown own keys, symbols and inherited options only when enabled. */
+  readonly strictOptions?: boolean;
+  /** Select a conservative ASCII JavaScript member-path callback grammar. */
+  readonly jsonpCallbackValidation?: "safe";
 }
 
 /**
@@ -187,6 +194,13 @@ export class FederalRegisterClient {
       );
     }
 
+    if(options?.strictOptions!==undefined&&typeof options.strictOptions!=="boolean")throw new RequestValidationError("strictOptions must be boolean","strictOptions",undefined);
+    if(options?.strictOptions){
+      const proto=Object.getPrototypeOf(options);const allowed=["baseUrl","fetch","responseValidation","transport","strictOptions","jsonpCallbackValidation"];
+      if((proto!==Object.prototype&&proto!==null)||Reflect.ownKeys(options).some(k=>typeof k!=="string"||!allowed.includes(k)))throw new RequestValidationError("strictOptions rejects unknown or inherited client options","options",undefined);
+    }
+    if(options?.jsonpCallbackValidation!==undefined&&options.jsonpCallbackValidation!=="safe")throw new RequestValidationError("jsonpCallbackValidation must be safe","jsonpCallbackValidation",undefined);
+    const transport=validateTransportPolicy(options?.transport);
     if (options?.responseValidation !== undefined && options.responseValidation !== "structural") {
       throw new RequestValidationError("responseValidation must be structural when specified", "responseValidation", options.responseValidation);
     }
@@ -199,7 +213,7 @@ export class FederalRegisterClient {
     // Register this instance's transport in the internal runtime bridge.
     // The runtime closure captures baseUrl and fetchFn by value —
     // no process-global mutable state is involved.
-    initializeClientRuntime(this, { baseUrl, fetch: fetchFn, responseValidation: options?.responseValidation });
+    initializeClientRuntime(this, { baseUrl, fetch: fetchFn, responseValidation: options?.responseValidation, transport, jsonpCallbackValidation: options?.jsonpCallbackValidation });
 
     // Initialize core resource service namespaces bound to this client instance
     this.documents = new DocumentsService(this);

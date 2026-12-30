@@ -8,6 +8,7 @@ export { RequestValidationError } from './request/validation';
 // R0-07A/B/D / R2-03 Client, Configuration, and Error Core
 export { FederalRegisterClient } from './core/client';
 export type { FederalRegisterClientOptions } from './core/client';
+export type { FederalRegisterRetryPolicy, FederalRegisterTransportPolicy } from './core/policy';
 export {
   FederalRegisterError,
   FederalRegisterHttpError,

@@ -146,7 +146,7 @@ export class AgenciesService {
    */
   async listJsonp(params: (AgencyListParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
     const entries = params ? QuerySerializer.serializeAgencyListParams(params) : [];
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>("/agencies", qs, (decoded) => {
@@ -160,7 +160,7 @@ export class AgenciesService {
    */
   async findJsonp(params: AgencyFindParams & JsonpCallbackParams): Promise<JsonpText> {
     const { pathSegment, entries } = QuerySerializer.serializeAgencyFind(params);
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedId = encodePathIdentifier(pathSegment, "idOrSlug");
     const runtime = getInternalClientRuntime(this.#client);
@@ -175,7 +175,7 @@ export class AgenciesService {
    */
   async findManyJsonp(params: AgencyFindManyParams & JsonpCallbackParams): Promise<JsonpText> {
     const { entries } = QuerySerializer.serializeAgencyFindMany(params);
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedPath = encodePathList(params.ids.map(String), "id");
     const runtime = getInternalClientRuntime(this.#client);
@@ -190,7 +190,7 @@ export class AgenciesService {
    */
   async suggestionsJsonp(params: AgencySuggestionsParams & JsonpCallbackParams): Promise<JsonpText> {
     const entries = QuerySerializer.serializeAgencySuggestionsParams(params);
-    QuerySerializer.serializeJsonpCallback(params?.callback, entries);
+    QuerySerializer.serializeJsonpCallback(params?.callback, entries, getInternalClientRuntime(this.#client).jsonpCallbackValidation);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>("/agencies/suggestions", qs, (decoded) => {

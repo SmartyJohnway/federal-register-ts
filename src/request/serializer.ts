@@ -1009,8 +1009,8 @@ export class QuerySerializer {
     return validateNonBlankString(params.identifier, "identifier");
   }
 
-  public static serializeJsonpCallback(callback: any, entries: SerializedQueryEntry[]): void {
-    const validCb = validateJsonpCallback(callback, "callback");
+  public static serializeJsonpCallback(callback: any, entries: SerializedQueryEntry[], mode?: "safe"): void {
+    const validCb = validateJsonpCallback(callback, "callback", mode);
     entries.push({ key: "callback", value: validCb });
   }
 }

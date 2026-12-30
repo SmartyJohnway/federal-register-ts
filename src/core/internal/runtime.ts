@@ -1,6 +1,8 @@
 import { assertCanonicalOperationPath } from "../../request/path";
 import type { OperationId } from "./response-contracts";
 import { validateResponseShape } from "./validate-response-shape";
+import {executeWithPolicy} from "./policy-execution";
+import type {ValidatedTransportPolicy} from "../policy";
 /**
  * R2-03 Internal Client Runtime Bridge
  *
@@ -31,6 +33,7 @@ import {
  * no process-global mutable state is involved.
  */
 export interface InternalClientRuntime {
+  readonly jsonpCallbackValidation?: "safe";
   /**
    * Execute a request using the originating client's baseUrl and fetch.
    * Performs normal transport/decode/error classification.
@@ -67,6 +70,8 @@ interface ClientRuntimeConfig {
   readonly baseUrl: string;
   readonly fetch: typeof globalThis.fetch;
   readonly responseValidation?: "structural";
+  readonly transport?: ValidatedTransportPolicy;
+  readonly jsonpCallbackValidation?: "safe";
 }
 
 /**
@@ -85,9 +90,10 @@ export function initializeClientRuntime(
     throw new Error("Client runtime already initialized");
   }
 
-  const { baseUrl, fetch: fetchFn, responseValidation } = config;
+  const { baseUrl, fetch: fetchFn, responseValidation, transport, jsonpCallbackValidation } = config;
 
   const runtime: InternalClientRuntime = {
+    jsonpCallbackValidation,
     async execute<T = any>(
       path: string,
       queryString?: string,
@@ -102,23 +108,20 @@ export function initializeClientRuntime(
         const sep = finalUrl.includes("?") ? "&" : "?";
         finalUrl = finalUrl + sep + queryString;
       }
-      const response = await fetchFn(finalUrl);
-      const decoded = await decodeResponse(response);
-      const result = decoder ? decoder(decoded) : decodeJsonResponse(decoded);
-      if (responseValidation === "structural" && operation) validateResponseShape(operation, decoded, queryString);
-      return result;
+      const finish=(decoded: Awaited<ReturnType<typeof decodeResponse>>):T=>{
+        const result=decoder?decoder(decoded):decodeJsonResponse(decoded);
+        if(responseValidation==="structural"&&operation)validateResponseShape(operation,decoded,queryString);
+        return result;
+      };
+      return transport?executeWithPolicy(fetchFn,finalUrl,transport,finish):finish(await decodeResponse(await fetchFn(finalUrl)));
     },
 
     async fetchUrl<T = any>(
       absoluteUrl: string,
       decoder?: OperationScopedDecoder
     ): Promise<T> {
-      const response = await fetchFn(absoluteUrl);
-      const decoded = await decodeResponse(response);
-      if (decoder) {
-        return decoder(decoded);
-      }
-      return decodeJsonResponse(decoded);
+      const finish=(decoded:Awaited<ReturnType<typeof decodeResponse>>):T=>decoder?decoder(decoded):decodeJsonResponse(decoded);
+      return transport?executeWithPolicy(fetchFn,absoluteUrl,transport,finish):finish(await decodeResponse(await fetchFn(absoluteUrl)));
     },
   };
 

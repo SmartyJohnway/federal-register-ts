@@ -698,7 +698,13 @@ export function validateNonEmptyArray<T>(arr: any, fieldName: string): NonEmptyR
 
 const JSONP_CALLBACK_REGEX = /^[A-Za-z0-9_.]+$/;
 
-export function validateJsonpCallback(callback: any, fieldName: string = "callback"): string {
+export function validateJsonpCallback(callback: any, fieldName: string = "callback", mode?: "safe"): string {
+
+  if(mode==="safe"){
+    const reserved=new Set(["await","break","case","catch","class","const","continue","debugger","default","delete","do","else","enum","export","extends","false","finally","for","function","if","implements","import","in","instanceof","interface","let","new","null","package","private","protected","public","return","static","super","switch","this","throw","true","try","typeof","var","void","while","with","yield"]);
+    if(typeof callback!=="string"||callback.length>128||!/^[$A-Za-z_][$A-Za-z0-9_]*(?:\.[$A-Za-z_][$A-Za-z0-9_]*)*$/.test(callback)||(reserved.has(callback.split(".")[0])||callback.split(".").some((x:string)=>["__proto__","prototype","constructor"].includes(x))))throw new RequestValidationError("JSONP callback must use a safe ASCII member path (1..128 characters)",fieldName,undefined);
+    return callback;
+  }
   if (typeof callback !== "string" || !JSONP_CALLBACK_REGEX.test(callback)) {
     throw new RequestValidationError(
       `JSONP callback must be a non-empty string matching /^[A-Za-z0-9_.]+$/. Received: ${JSON.stringify(callback)}`,
