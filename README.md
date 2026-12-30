@@ -3,7 +3,7 @@
 [![CI](https://github.com/SmartyJohnway/federal-register-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/SmartyJohnway/federal-register-ts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Independent, type-safe TypeScript SDK for the [FederalRegister.gov](https://www.federalregister.gov) API.
+Independent TypeScript SDK for the [FederalRegister.gov](https://www.federalregister.gov) API.
 
 > **Disclaimer:** This project is an independent open-source library and is **not** endorsed by, maintained by, or officially affiliated with the National Archives and Records Administration (NARA), the Office of the Federal Register (OFR), or the United States Government.
 
@@ -17,16 +17,16 @@ Interactive browser showcase and API developer workbench (separate deployment, n
 
 ## Installation
 
-This package documentation targets exact version `1.2.0-rc.3`.
+This package documentation targets exact version `1.2.0`.
 
 For independent qualification, obtain the exact reviewed tarball and verify its SHA-256 against the qualification receipt before installing:
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-1.2.0-rc.3.tgz
+npm install --ignore-scripts ./federal-register-ts-1.2.0.tgz
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-The version must be `1.2.0-rc.3`. The candidate is not assumed to exist in the public registry. Only after verifying that this exact version is published may you install it via `npm install federal-register-ts@1.2.0-rc.3`. An unpinned install or mutable dist-tag may select a different version and is not candidate qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
+For registry installation, pin `npm install federal-register-ts@1.2.0` after confirming availability. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
 
 ---
 
@@ -45,7 +45,9 @@ The version must be `1.2.0-rc.3`. The candidate is not assumed to exist in the p
 
 ## 1.2 compatibility notes
 
-The optional HTTP 404 classifier is `isHttpNotFound` in `federal-register-ts/dist/reliability` (not `isHttp404`). It describes observed HTTP status, not legal or semantic absence. Version 1.2.0-rc.3 hardens input validation, Retry-After HTTP-date handling, sensitive diagnostics and Evidence admission, with optional request/response byte limits and strict URL policy.
+The optional HTTP 404 classifier is `isHttpNotFound` in `federal-register-ts/dist/reliability` (not `isHttp404`). It describes observed HTTP status, not legal or semantic absence. Version 1.2.0 hardens input validation, Retry-After HTTP-date handling, sensitive diagnostics and Evidence admission, with optional request/response byte limits and strict URL policy.
+
+**Known legacy type limitation (F3):** the root default projection may declare absent fields or omit available fields, and the historical CFR part declaration can be narrower than actual wire data. For example, a wire value "060" remains a string, despite the legacy number/null declaration. Use the opt-in [observed projections](docs/OBSERVED_PROJECTIONS.md) and handle missing/null/string explicitly. This 1.2 compatibility line does not correct breaking legacy declarations or promise complete runtime schema conformance. A separately versioned major migration is planned; no release date is implied.
 
 ## Quick Start
 

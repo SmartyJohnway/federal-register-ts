@@ -7,7 +7,7 @@
 ## 安裝
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-1.2.0-rc.3.tgz
+npm install --ignore-scripts ./federal-register-ts-1.2.0.tgz
 ```
 
 ---
@@ -189,7 +189,7 @@ async function safeSearch() {
 
 
 ## 1.2 候選版選用能力
-現有 `FederalRegisterClient` 預設行為、既有泛型及錯誤類型維持相容；新增能力須明確選用。參考 [欄位投影](OBSERVED_PROJECTIONS.md)、[結構驗證](RESPONSE_VALIDATION.md)、[傳輸韌性](TRANSPORT_RELIABILITY.md)、[Evidence V1／Research](EVIDENCE_RESEARCH.md)。缺少欄位與 `null` 不同，HTTP 404 不等於文件語意不存在，研究結果僅限實際觀察範圍，不能當成政府已核定的結論。本文件適用 1.2.0-rc.3，驗證時使用精確 tarball；確認該版已公開後才可使用 npm install federal-register-ts@1.2.0-rc.3。rc.2 已公開為預覽版，rc.3 不假定已上架。穩定使用者維持 1.1.1。
+現有 `FederalRegisterClient` 預設行為、既有泛型及錯誤類型維持相容；新增能力須明確選用。參考 [欄位投影](OBSERVED_PROJECTIONS.md)、[結構驗證](RESPONSE_VALIDATION.md)、[傳輸韌性](TRANSPORT_RELIABILITY.md)、[Evidence V1／Research](EVIDENCE_RESEARCH.md)。缺少欄位與 `null` 不同，HTTP 404 不等於文件語意不存在，研究結果僅限實際觀察範圍，不能當成政府已核定的結論。本文件適用 1.2.0。驗收請使用經驗證的精確 tarball；確認 npm Registry 可取得後以 npm install federal-register-ts@1.2.0 鎖版，並核對 dist-tags 與正式發布收據。既有 CFR part 與預設投影型別存在已知缺陷，為編譯相容性保留；新研究優先使用 observed projections，重大型別修正另行規劃。
 
 ### URL 憑證與 JSONP
 

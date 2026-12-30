@@ -46,7 +46,7 @@ To run all examples in an isolated consumer workspace using the built SDK tarbal
 # Build the SDK and run the automated example test runner
 npm run examples
 # Or verify an already frozen exact candidate tarball:
-npm run examples -- --tarball /path/to/federal-register-ts-1.2.0-rc.3.tgz --typescript 5.9.3
+npm run examples -- --tarball /path/to/federal-register-ts-1.2.0.tgz --typescript 5.9.3
 ```
 
 ### In an External Application

@@ -9,7 +9,7 @@ This guide illustrates real-world usage patterns for `federal-register-ts`, an i
 ### Installation
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-1.2.0-rc.3.tgz
+npm install --ignore-scripts ./federal-register-ts-1.2.0.tgz
 ```
 
 ### Creating a Client
@@ -226,8 +226,8 @@ async function safeSearch() {
 ```
 
 
-## Optional 1.2 candidate interfaces
-Existing clients continue with the original runtime and explicit generic type contract. For new source-traceable work, use [observed projections](OBSERVED_PROJECTIONS.md), [structural validation](RESPONSE_VALIDATION.md), [transport reliability](TRANSPORT_RELIABILITY.md), and [Evidence/Research](EVIDENCE_RESEARCH.md). These interfaces are opt-in deep entrypoints; absent projected fields are optional, not invented nulls. 404 classification does not establish semantic absence; automatically retry only explicit 429/503 budgets. This guide targets 1.2.0-rc.3; use the verified exact tarball for qualification, or npm install federal-register-ts@1.2.0-rc.3 only once that version exists in npm. The prior rc.2 preview is published; this candidate is not presumed published. For stable users, retain 1.1.1.
+## Optional 1.2 interfaces
+Existing clients continue with the original runtime and explicit generic type contract. For new source-traceable work, use [observed projections](OBSERVED_PROJECTIONS.md), [structural validation](RESPONSE_VALIDATION.md), [transport reliability](TRANSPORT_RELIABILITY.md), and [Evidence/Research](EVIDENCE_RESEARCH.md). These interfaces are opt-in deep entrypoints; absent projected fields are optional, not invented nulls. 404 classification does not establish semantic absence; automatically retry only explicit 429/503 budgets. This guide targets 1.2.0. Use the exact verified tarball for qualification or pin npm install federal-register-ts@1.2.0 after confirming registry availability; inspect dist-tags and the exact release receipt. The legacy CFR part and default projection declarations remain known type defects retained for compatibility: use observed projections for new work. A separate major migration is planned.
 
 ### URL credentials and legacy JSONP boundary
 

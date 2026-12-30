@@ -32,4 +32,4 @@ else if (typeof part === 'number') console.log(part);
 else console.log('null or absent; inspect field presence when distinction matters');
 ```
 
-RC.3 retains the old root declarations to avoid a hidden breaking compile-time change. A future separately qualified major migration may replace those guarantees with honest wire-observed defaults; this candidate does not claim F3 is completely repaired. Observed projections do not filter additional raw fields or certify completeness.
+The 1.2 compatibility line retains the old root declarations to avoid a hidden breaking compile-time change. A separately qualified major migration is planned to replace those guarantees with honest wire-observed defaults; 1.2.0 does not claim F3 is completely repaired. Observed projections do not filter additional raw fields or certify completeness.
