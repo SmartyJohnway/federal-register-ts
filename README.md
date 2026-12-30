@@ -17,19 +17,16 @@ Interactive browser showcase and API developer workbench:
 
 ## Installation
 
-Install the stable release via npm:
+This package documentation targets exact version `1.2.0-rc.2`.
+
+For independent qualification, obtain the exact reviewed tarball and verify its SHA-256 against the qualification receipt before installing:
 
 ```bash
-npm install federal-register-ts
+npm install --ignore-scripts ./federal-register-ts-1.2.0-rc.2.tgz
+node -p "require('federal-register-ts/package.json').version"
 ```
 
-Or install the release candidate:
-
-```bash
-npm install federal-register-ts@rc
-```
-
-This source targets `1.2.0-rc.1` (local qualification candidate until separately released). The public stable and rc tags are independently managed; check `npm view federal-register-ts dist-tags --json`. To reproduce the candidate before registry publication, install its exact qualified `.tgz` locally, not `@rc`.
+The version must be `1.2.0-rc.2`. The candidate is not assumed to exist in the public registry. Only after verifying that this exact version is published may you install it via `npm install federal-register-ts@1.2.0-rc.2`. An unpinned install or mutable dist-tag may select a different version and is not candidate qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
 
 ---
 
@@ -40,11 +37,15 @@ This source targets `1.2.0-rc.1` (local qualification candidate until separately
 - **Correct Search Semantics:** Strict adherence to upstream OpenSearch query semantics, preserving canonical `conditions[term]` search, same-field OR, and cross-field AND filtering.
 - **Multi-Lookup Partial Success:** Tolerant multi-document lookup handling where existing items resolve cleanly and missing IDs are safely returned in `errors.not_found`.
 - **Structured Error Hierarchy:** Client validation throws `RequestValidationError` (extending `Error` directly). HTTP errors preserve status and response-body evidence in the `FederalRegisterError` family. An upstream HTML 404 may be a `FederalRegisterRawResponseError`; specialized classes require their matching response shapes. HTTP 404 alone does not establish a resource's legal or semantic absence. See the API Reference for error and native fetch behavior.
-- **JSONP Companion Methods:** 44 of 54 canonical operations support JSONP companion methods (`*Jsonp`); the 10 excluded operations are CSV, RSS, `clippings.current`, and `topics.list`.
+- **JSONP Companion Methods:** 44 of 54 canonical operations support JSONP companion methods (`*Jsonp`); the 10 excluded operations are CSV, RSS, `clippings.current`, and `topics.list`. JSONP methods return raw strings, never execute them; opt-in structural validation checks the matching wrapper and JSON before returning the string.
 - **Optional reliability & evidence:** In 1.2, explicit `responseValidation`, `transport`, `strictOptions` and `jsonpCallbackValidation` are additive. Default behavior remains the legacy contract (single fetch, no automatic retries, original error classes). Optional `dist/projections`, `dist/validation`, `dist/reliability`, `dist/evidence` and `dist/research` entrypoints provide observed field inference, structural validation, bounded transport, provenance and guarded provider pagination. See [usage](docs/USAGE.md) and [evidence/research](docs/EVIDENCE_RESEARCH.md).
 - **Modern Runtime Support:** Node.js 22 LTS and 24 LTS are the supported CI matrix. TypeScript compatibility is tested at exact compiler points `5.0.4` through `7.0.2`.
 
 ---
+
+## 1.2 compatibility notes
+
+The optional HTTP 404 classifier is `isHttpNotFound` in `federal-register-ts/dist/reliability` (not `isHttp404`). It describes observed HTTP status, not legal or semantic absence. Version 1.2.0-rc.2 corrects package documentation delivery and qualification checks; the SDK runtime and type declarations are unchanged from rc.1.
 
 ## Quick Start
 
@@ -156,9 +157,9 @@ All 54 canonical operations (53 historical baseline operations + 1 post-release 
    - Multi-values in the *same* structured filter evaluate as **logical OR** (e.g. `agency_ids: [492, 468]` matches EPA *or* Forest Service via OpenSearch `terms`).
    - Distinct filters combine as **logical AND** (e.g. `agency_ids` *and* `type` *and* `publication_date` via OpenSearch `bool.filter`).
 4. **No Top-Level `term`:** Top-level `term` is a noncanonical / historical downstream form. Always use `conditions.term`.
-5. **Pagination Limits:** Upstream allows `page` up to `50` and `perPage` up to `2000`. Beyond 50 pages, partition queries using publication date ranges.
+5. **Pagination Limits:** Ordinary SDK searches enforce `page` 1–50 and `perPage` 1–2000; those upper limits are SDK validation bounds, not freshly verified provider limits. Partition queries using publication date ranges when needed and use bounded Research to follow qualifying provider next links; completeness is never assumed.
 
-For detailed search behavior, see [docs/SEARCH.md](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/SEARCH.md).
+For detailed search behavior, see [docs/SEARCH.md](docs/SEARCH.md).
 
 ---
 
@@ -173,18 +174,18 @@ For detailed search behavior, see [docs/SEARCH.md](https://github.com/SmartyJohn
   ```
   Note that compiling TypeScript named imports does not constitute runtime proof of named export resolution in native Node.js ESM. No native ESM dual-packaging is claimed.
 
-For complete runtime details, see [docs/COMPATIBILITY.md](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/COMPATIBILITY.md).
+For complete runtime details, see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ---
 
 ## Documentation Index
 
-- **[API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/API_REFERENCE.md):** Complete reference for all 14 namespaces and 54 canonical operations.
-- **[Governed Capabilities Matrix](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CAPABILITIES.md):** Complete 120-capability registry.
-- **[Search Semantics Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/SEARCH.md):** Search logic, query syntax, and parameter serialization.
-- **[Usage Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/USAGE.md):** Practical code examples.
-- **[Compatibility Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/COMPATIBILITY.md):** Supported environments and compiler versions.
-- **[Contributing Guidelines](https://github.com/SmartyJohnway/federal-register-ts/blob/main/CONTRIBUTING.md):** Development workflows and PR instructions.
+- **[API Reference](docs/API_REFERENCE.md):** Complete reference for all 14 namespaces and 54 canonical operations.
+- **[Governed Capabilities Matrix](docs/CAPABILITIES.md):** Complete 120-capability registry.
+- **[Search Semantics Guide](docs/SEARCH.md):** Search logic, query syntax, and parameter serialization.
+- **[Usage Guide](docs/USAGE.md):** Practical code examples.
+- **[Compatibility Guide](docs/COMPATIBILITY.md):** Supported environments and compiler versions.
+- **[Project repository](https://github.com/SmartyJohnway/federal-register-ts):** Contribution and issue tracking (repository state may differ from this installed version).
 
 ---
 

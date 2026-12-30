@@ -190,3 +190,7 @@ async function safeSearch() {
 
 ## 1.2 候選版選用能力
 現有 `FederalRegisterClient` 預設行為、既有泛型及錯誤類型維持相容；新增能力須明確選用。參考 [欄位投影](OBSERVED_PROJECTIONS.md)、[結構驗證](RESPONSE_VALIDATION.md)、[傳輸韌性](TRANSPORT_RELIABILITY.md)、[Evidence V1／Research](EVIDENCE_RESEARCH.md)。缺少欄位與 `null` 不同，HTTP 404 不等於文件語意不存在，研究結果僅限實際觀察範圍，不能當成政府已核定的結論。候選版必須使用確切驗證 tarball，不代表已正式上架 npm。
+
+### URL 憑證與 JSONP
+
+請使用不含帳密或秘密的 baseUrl。自訂 legacy fetch 可能接收到原始 URL userinfo；標準 Fetch/Request 會拒絕，Evidence 遮蔽並不代表呼叫端記錄及歷史 raw error 已遮蔽。JSONP 預設回傳未驗證原始字串，不執行；structural 模式驗證 wrapper 與 JSON 仍回傳字串，safe 模式另驗證 callback 名稱。禁止執行上游 JSONP。分頁准入與界線見 [Evidence/Research](EVIDENCE_RESEARCH.md)。

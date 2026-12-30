@@ -1,11 +1,21 @@
 {
   "name": "federal-register-ts",
-  "version": "1.2.0-rc.1",
+  "version": "1.2.0-rc.2",
   "description": "Independent, type-safe TypeScript SDK for the FederalRegister.gov API.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "docs/API_REFERENCE.md",
+    "docs/CAPABILITIES.md",
+    "docs/COMPATIBILITY.md",
+    "docs/EVIDENCE_RESEARCH.md",
+    "docs/OBSERVED_PROJECTIONS.md",
+    "docs/RESPONSE_VALIDATION.md",
+    "docs/SEARCH.md",
+    "docs/TRANSPORT_RELIABILITY.md",
+    "docs/USAGE.md",
+    "docs/USAGE.zh-TW.md"
   ],
   "scripts": {
     "build": "tsc",

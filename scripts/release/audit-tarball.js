@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
+const { PUBLIC_DOCS, REQUIRED_FILES, allowedEntry, validatePackageDocs } = require('./package-docs');
 
 function main() {
   // Require explicit tarball path — no directory-scan fallback
@@ -59,7 +60,6 @@ function main() {
     'tests/',
     '.github/',
     'examples/',
-    'docs/',
     '.git',
     'tsconfig',
     'jest.config',
@@ -67,8 +67,7 @@ function main() {
     '.prettierrc'
   ];
 
-  const allowed = /^(package\/)(README\.md|LICENSE|package\.json|dist\/.+)$/;
-  const leaks = rawEntries.filter(e => !allowed.test(e) || e.split('/').some(part => part === '.' || part === '..') || e.includes('\\') || /[\u0000-\u001f]/.test(e));
+  const leaks = rawEntries.filter(e => !allowedEntry(e) || e.split('/').some(part => part === '.' || part === '..') || e.includes('\\') || /[\u0000-\u001f]/.test(e));
   if (new Set(rawEntries).size !== rawEntries.length) leaks.push('DUPLICATE_TAR_ENTRY');
   let distCount = 0;
   let rootFiles = [];
@@ -100,7 +99,7 @@ function main() {
   }
 
   // Ensure mandatory root files
-  const mandatoryFiles = ['package.json', 'README.md', 'LICENSE'];
+  const mandatoryFiles = REQUIRED_FILES;
   const missingFiles = mandatoryFiles.filter(f => !entries.includes(f));
 
   if (missingFiles.length > 0) {
@@ -111,6 +110,12 @@ function main() {
     process.exit(1);
   }
 
+  const readEntry = f => execFileSync('tar', ['-xOf', tarballPath, 'package/'+f], {encoding:'utf8',maxBuffer:2*1024*1024});
+  const pkg = JSON.parse(readEntry('package.json'));
+  const texts = new Map(['README.md',...PUBLIC_DOCS].map(f=>[f,readEntry(f)]));
+  const links = validatePackageDocs(pkg, texts, new Set(entries));
+  console.log('Public documentation allowlist & version identity: PASS');
+  console.log('Relative documentation links checked: '+links.length);
   console.log('\n=== Audit Summary ===');
   console.log('Publication Surface Leakage Check: PASS (0 forbidden entries)');
   console.log('Mandatory Root Files Check:        PASS');

@@ -228,3 +228,7 @@ async function safeSearch() {
 
 ## Optional 1.2 candidate interfaces
 Existing clients continue with the original runtime and explicit generic type contract. For new source-traceable work, use [observed projections](OBSERVED_PROJECTIONS.md), [structural validation](RESPONSE_VALIDATION.md), [transport reliability](TRANSPORT_RELIABILITY.md), and [Evidence/Research](EVIDENCE_RESEARCH.md). These interfaces are opt-in deep entrypoints; absent projected fields are optional, not invented nulls. 404 classification does not establish semantic absence; automatically retry only explicit 429/503 budgets. For reproducibility install the exact candidate tarball; no claim that the candidate is already in npm.
+
+### URL credentials and legacy JSONP boundary
+
+Use a credential-free HTTP(S) `baseUrl`. Do not place credentials or secrets in URLs: a caller-supplied legacy fetch may receive URL userinfo unchanged, standard Fetch/Request rejects such a URL, and caller logs/legacy raw error properties are not guaranteed redacted. Use a caller-controlled fetch for specialized authentication; Evidence redaction is not a general log sanitizer. Research rejects userinfo before calling fetch. Legacy JSONP methods return the unparsed, unvalidated raw string and never execute it. Opt-in `responseValidation: "structural"` validates matching callback wrapper, JSON and documented response structure while still returning a string. `jsonpCallbackValidation: "safe"` separately validates the requested callback name. Never execute or eval upstream JSONP.
