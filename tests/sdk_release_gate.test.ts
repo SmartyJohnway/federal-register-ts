@@ -57,3 +57,13 @@ describe("reusable release gate (pure offline)",()=>{
    } finally {fs.rmSync(dir,{recursive:true,force:true});}
  });
 });
+
+describe("observed npm CLI output variants",()=>{
+ const {validatePackMetadata}=require("../scripts/release/release-gate");
+ const record={name:metadata.name,version:metadata.version,filename:plan().file};
+ test.each([[record],record,{"federal-register-ts":record}].map(data=>({data})))("one exact package metadata %p",({data})=>expect(validatePackMetadata(plan(),data)).toBe(plan().file));
+ test.each([[],[record,record],{"federal-register-ts":record,other:record},{...record,filename:"../bad.tgz"},{...record,name:"other"},{...record,version:"1.1.0"}].map(data=>({data})))("reject ambiguous metadata %p",({data})=>expect(()=>validatePackMetadata(plan(),data)).toThrow());
+ const registry={"dist-tags":{latest:"1.1.0",rc:"1.1.0-rc.3"},versions:["1.1.0","1.1.0-rc.3"]};
+ test("observed npm12 one-element registry output",()=>expect(validateRegistry(plan(),[registry])).toBe(true));
+ test.each([[],[registry,registry]].map(data=>({data})))("reject ambiguous registry list",({data})=>expect(()=>validateRegistry(plan(),data)).toThrow());
+});

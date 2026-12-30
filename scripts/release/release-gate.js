@@ -39,6 +39,11 @@ function validatePlan(env, metadata) {
   return {target,tag,file:'federal-register-ts-'+target+'.tgz',sha256:env.EXPECTED_SHA256,commit:env.EXPECTED_COMMIT,latest:env.EXPECTED_LATEST,rc:env.EXPECTED_RC,publish:env.PUBLISH_REQUESTED==='true'};
 }
 function validateRegistry(plan,registry) {
+  // npm CLI releases can return a single-element result array.
+  if(Array.isArray(registry)) {
+    if(registry.length!==1) fail('Registry response must contain one package');
+    registry=registry[0];
+  }
   const tags=registry && registry['dist-tags'], versions=registry && registry.versions;
   if(!tags||typeof tags!=='object'||Array.isArray(tags)||!Array.isArray(versions)||!versions.every(v=>typeof v==='string')) fail('Registry response incomplete');
   for(const [key,expected] of [['latest',plan.latest],['rc',plan.rc]]) {
@@ -49,6 +54,18 @@ function validateRegistry(plan,registry) {
   if(versions.includes(plan.target)) fail('Target version already exists');
   return true;
 }
+function validatePackMetadata(plan,data) {
+  let record=data;
+  if(Array.isArray(data)) {
+    if(data.length!==1) fail('Pack metadata must contain one package');
+    record=data[0];
+  } else if(data && Object.hasOwn(data,'federal-register-ts')) {
+    if(Object.keys(data).length!==1) fail('Pack metadata contains other packages');
+    record=data['federal-register-ts'];
+  }
+  if(!record||record.name!=='federal-register-ts'||record.version!==plan.target||record.filename!==plan.file) fail('Pack metadata identity mismatch');
+  return record.filename;
+}
 function validateArtifact(plan,file) {
   if(path.basename(file)!==plan.file||!fs.lstatSync(file).isFile()) fail('Unexpected artifact file');
   if(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==plan.sha256) fail('Artifact SHA256 mismatch');
@@ -56,14 +73,15 @@ function validateArtifact(plan,file) {
 }
 function main() {
   const args=process.argv.slice(2), mode=args[0];
-  if(!['plan','registry','artifact'].includes(mode)||args.length!==(mode==='plan'?1:2)) fail('Usage: release-gate.js plan|registry <json>|artifact <tgz>');
+  if(!['plan','registry','artifact','pack-meta'].includes(mode)||args.length!==(mode==='plan'?1:2)) fail('Usage: release-gate.js plan|registry <json>|pack-meta <json>|artifact <tgz>');
   const metadata=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../package.json'),'utf8'));
   const plan=validatePlan(process.env,metadata);
   if(mode==='registry') validateRegistry(plan,JSON.parse(fs.readFileSync(args[1],'utf8')));
   if(mode==='artifact') validateArtifact(plan,args[1]);
+  if(mode==='pack-meta') { console.log(validatePackMetadata(plan,JSON.parse(fs.readFileSync(args[1],'utf8')))); return; }
   console.log(JSON.stringify({mode,status:'PASS',plan}));
 }
 if(require.main===module) {
   try { main(); } catch(error) { console.error('Release gate rejected: '+error.message); process.exitCode=1; }
 }
-module.exports={validatePlan,validateRegistry,validateArtifact,compareVersion};
+module.exports={validatePlan,validateRegistry,validateArtifact,validatePackMetadata,compareVersion};

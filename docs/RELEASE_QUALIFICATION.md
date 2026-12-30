@@ -11,3 +11,5 @@ Before any actual deployment, Owner must approve exact release target, commit, a
 
 ## Local checks
 Run test:ci, typecheck, build, exact local pack, release-gate unit tests for plan/registry/artifact, audit-workflow-injection.js and audit-tarball.js against exact tarball. Check Node22/24 and all supported TypeScript compile consumers on the frozen candidate. Static YAML/logic verification does not prove a live GitHub run, actual environment protection, or registry state. No npm publishing is part of the candidate verification.
+
+The pack metadata gate validates one exact package name, version and filename; it accepts the observed npm 11 array and npm 12 keyed-object output shape, never a multiple-package result. Registry inspection accepts the observed npm 11 object and npm 12 one-result array. Ambiguous or mismatched responses fail closed.

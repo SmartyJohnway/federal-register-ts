@@ -107,8 +107,8 @@ jobs:
         shell: bash
         run: |
           export ACTUAL_COMMIT="$(git rev-parse HEAD)"
-          PACK_OUTPUT=$(npm pack --json)
-          TARBALL_NAME=$(printf '%s' "$PACK_OUTPUT" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); if(!Array.isArray(d)||d.length!==1)process.exit(1); console.log(d[0].filename)")
+          npm pack --json > pack-output.json
+          TARBALL_NAME=$(node scripts/release/release-gate.js pack-meta pack-output.json)
           node scripts/release/release-gate.js artifact "$TARBALL_NAME"
           node scripts/release/audit-tarball.js "$TARBALL_NAME"
           printf 'tarball_name=%s\n' "$TARBALL_NAME" >> "$GITHUB_OUTPUT"
