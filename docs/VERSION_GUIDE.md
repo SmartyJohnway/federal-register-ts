@@ -1,8 +1,8 @@
 # Version guide: stable 1.1.1 and the 1.2 preview
 
-**Status (2026-12-30):** 1.1.1 is the published stable version. 1.2.0-rc.2 passed release qualification and is frozen but not published. The npm `rc` tag still points to 1.1.0-rc.3. Do not use a mutable tag to reproduce a qualification run.
+**Status (2026-12-30):** 1.1.1 is the published stable version. 1.2.0-rc.2 passed release qualification and is published as the npm `rc` prerelease. npm `latest` remains 1.1.1. Do not use a mutable tag to reproduce a qualification run.
 
-| Area | Stable 1.1.1 | Qualified 1.2.0-rc.2 (unpublished) |
+| Area | Stable 1.1.1 | Published 1.2.0-rc.2 (preview) |
 | --- | --- | --- |
 | Core queries / errors | Existing public API and valid-input behavior preserved | Same default Core behavior; additive options |
 | Path safety | Security closure | Inherits closure |
@@ -22,14 +22,14 @@ npm view federal-register-ts dist-tags --json
 
 Existing consumers need not adopt an optional interface. Re-test application-level assumptions about missing fields, error classes, raw responses and valid dynamic identifiers. Invalid exact dot segments, malformed Unicode, ambiguous multi-lookup commas and base URLs containing query/fragment delimiters are rejected before fetch in 1.1.1.
 
-The following examples are **candidate-only**. They are for the exact independently qualified 1.2.0-rc.2 tarball, not the current npm stable or old rc. Obtain that exact authorized tarball and verify SHA256 `0255ee25598dc620e888f644a9b40e8e35b263d41edd8893523c9c02970afb05` before installation. Do not install an unpublished version from npm.
+The following examples require the **1.2 preview**, not stable 1.1.1. Install the exact published version. For archival reproduction, the independently qualified tarball SHA256 is `0255ee25598dc620e888f644a9b40e8e35b263d41edd8893523c9c02970afb05`. [GitHub prerelease](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.2).
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-1.2.0-rc.2.tgz
+npm install federal-register-ts@1.2.0-rc.2
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-## Candidate example: observe fields and enable reliability
+## Preview example: observe fields and enable reliability
 
 These TypeScript examples use the same CommonJS compilation and package entrypoints as the qualified consumer tests.
 
@@ -58,7 +58,7 @@ main().catch(console.error);
 
 Missing fields stay missing; CFR part may be a string. Opt-in validation checks observed structure, not every possible upstream field. Retry is limited to 429/503, obeying policy and Retry-After; network errors are not retried. Details: [observed projections](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/OBSERVED_PROJECTIONS.md), [validation](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/RESPONSE_VALIDATION.md), [transport](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/TRANSPORT_RELIABILITY.md).
 
-## Candidate example: bounded regulatory research
+## Preview example: bounded regulatory research
 
 ```typescript
 import { researchDocuments } from 'federal-register-ts/dist/research';
@@ -88,4 +88,4 @@ Research follows only qualifying, unmodified provider next links and stops at ex
 - Selective structural tests and finite historical observations are not legal-data guarantees.
 - No major version change is inferred from optional features. Any unavoidable incompatible contract requires a separate decision.
 
-[Stable API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/API_REFERENCE.md) · [Candidate API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/API_REFERENCE.md) · [Candidate usage](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/USAGE.md) · [Changelog](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CHANGELOG.md).
+[Stable API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/API_REFERENCE.md) · [Preview API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/API_REFERENCE.md) · [Preview usage](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/USAGE.md) · [Changelog](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CHANGELOG.md).

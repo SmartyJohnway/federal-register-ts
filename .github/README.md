@@ -15,7 +15,7 @@ A **zero-runtime-dependency, type-safe TypeScript SDK** for the [FederalRegister
 | Install for production | [Stable v1.1.1](https://www.npmjs.com/package/federal-register-ts/v/1.1.1) |
 | Learn the API | [Quick Start](#quick-start) · [API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/API_REFERENCE.md) |
 | Explore the API in a browser | [Live Showcase](https://federal-register-ts.netlify.app) |
-| Evaluate upcoming 1.2 features | [1.2 preview and migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) |
+| Evaluate the published 1.2 preview | [1.2 preview and migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) |
 | See release history | [Changelog](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CHANGELOG.md) · [GitHub Releases](https://github.com/SmartyJohnway/federal-register-ts/releases) |
 
 ## Install
@@ -24,11 +24,13 @@ A **zero-runtime-dependency, type-safe TypeScript SDK** for the [FederalRegister
 npm install federal-register-ts
 # Reproducible production studies (pin the version):
 npm install federal-register-ts@1.1.1
+# Evaluate the prerelease (does NOT select the production latest tag):
+npm install federal-register-ts@1.2.0-rc.2
 ```
 
-As of 2026-12-30, npm `latest` is **1.1.1** (security and stabilization). The separately qualified **1.2.0-rc.2** is frozen and **not yet published**. The existing `rc` tag still selects the older 1.1.0-rc.3; do not use it to evaluate 1.2. Check live registry tags with `npm view federal-register-ts dist-tags --json`.
+As of 2026-12-30, npm `latest` is **1.1.1** (security and stabilization). The qualified **1.2.0-rc.2** is now published as a prerelease under npm `rc`. Pin the exact preview version for reproducible evaluations; `latest` remains 1.1.1. Check live registry tags with `npm view federal-register-ts dist-tags --json`.
 
-[Release notes for 1.1.1](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.1.1) · [1.2 candidate qualification source](https://github.com/SmartyJohnway/federal-register-ts/tree/ba8bf9e1fdd02128878bc967d9296f3df42eafed)
+[Release notes for 1.1.1](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.1.1) · [1.2.0-rc.2 prerelease notes](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.2) · [npm preview](https://www.npmjs.com/package/federal-register-ts/v/1.2.0-rc.2)
 
 ## Quick Start
 
@@ -100,7 +102,7 @@ flowchart TB
 
 Stable Core: canonical requests, typed responses, partial batch results, structured errors and safe generated lookup paths. The 1.1.1 release closes dynamic URL path and delimiter boundaries while preserving valid input behavior.
 
-Candidate 1.2 adds optional observed projections, structural response checks, timeout/cancellation/retry controls and an independent Evidence/Research interface. It does not make Research a mandatory Core dependency. See the [1.2 version guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) for exact scopes and limitations.
+The 1.2 preview adds optional observed projections, structural response checks, timeout/cancellation/retry controls and an independent Evidence/Research interface. It does not make Research a mandatory Core dependency. See the [1.2 version guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) for exact scopes and limitations.
 
 ## Runtime and compatibility
 
@@ -123,7 +125,7 @@ Candidate 1.2 adds optional observed projections, structural response checks, ti
 
 ## Live Showcase
 
-[Open the interactive API workbench](https://federal-register-ts.netlify.app) to explore the capability registry and execute supported queries. It is a separate deployment: on 2026-12-30 its [health endpoint](https://federal-register-ts.netlify.app/api/health) was healthy, reporting SDK 1.1.0, 54 allowed operations and 42 runnable operations. It does **not** demonstrate the unpublished 1.2 features.
+[Open the interactive API workbench](https://federal-register-ts.netlify.app) to explore the capability registry and execute supported queries. It is a separate deployment: on 2026-12-30 its [health endpoint](https://federal-register-ts.netlify.app/api/health) was healthy, reporting SDK 1.1.0, 54 allowed operations and 42 runnable operations. It does **not** demonstrate the 1.2 preview features.
 
 ## Documentation and contributing
 
