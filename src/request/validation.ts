@@ -644,14 +644,14 @@ export function validateClientOptions(
           rawBase
         );
       }
-      if (parsedUrl.search && parsedUrl.search.length > 0) {
+      if (trimmed.includes("?")) {
         throw new RequestValidationError(
           `Option 'baseUrl' must not contain query parameters. Received: ${parsedUrl.search}`,
           "baseUrl",
           rawBase
         );
       }
-      if (parsedUrl.hash && parsedUrl.hash.length > 0) {
+      if (trimmed.includes("#")) {
         throw new RequestValidationError(
           `Option 'baseUrl' must not contain URL fragments. Received: ${parsedUrl.hash}`,
           "baseUrl",

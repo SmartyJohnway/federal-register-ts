@@ -1,3 +1,4 @@
+import { encodePathIdentifier, encodePathList } from "../request/path";
 /**
  * R0-07B / R2-04 Documents Service
  *
@@ -122,7 +123,7 @@ export class DocumentsService {
   ): Promise<DocumentShow<K>> {
     const entries = QuerySerializer.serializeDocumentFindQuery(params);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedDocNumber = encodeURIComponent(params.documentNumber);
+    const encodedDocNumber = encodePathIdentifier(params.documentNumber, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<DocumentShow<K>>(
       `/documents/${encodedDocNumber}`,
@@ -139,13 +140,10 @@ export class DocumentsService {
   async findMany<K extends DocumentField = DocumentShowDefaultField>(
     params: DocumentFindManyParams
   ): Promise<MultiLookupEnvelope<DocumentShow<K>>> {
-    const { pathSegment, entries } = QuerySerializer.serializeDocumentFindMany(params);
+    const { entries } = QuerySerializer.serializeDocumentFindMany(params);
     const qs = QuerySerializer.toQueryString(entries);
-    // Each document number is separated by comma, pathSegment preserves commas
-    const encodedPathSegment = pathSegment
-      .split(",")
-      .map((d) => encodeURIComponent(d))
-      .join(",");
+    // Encode identifiers individually before joining with the SDK delimiter.
+    const encodedPathSegment = encodePathList(params.documentNumbers, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<MultiLookupEnvelope<DocumentShow<K>>>(
       `/documents/${encodedPathSegment}`,
@@ -165,7 +163,7 @@ export class DocumentsService {
     const { volume, page, entries } = QuerySerializer.serializeDocumentCitationFind(params);
     const qs = QuerySerializer.toQueryString(entries);
     // Wire format: /documents/{volume}%20FR%20{page}
-    const path = `/documents/${encodeURIComponent(`${volume} FR ${page}`)}`;
+    const path = `/documents/${encodePathIdentifier(`${volume} FR ${page}`, "citation")}`;
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<MultiLookupEnvelope<DocumentShow<K | "citation">>>(
       path,
@@ -185,7 +183,7 @@ export class DocumentsService {
     const { entries } = QuerySerializer.serializeDocumentCitationFindMany(params);
     const qs = QuerySerializer.toQueryString(entries);
     const pathSegment = params.citations
-      .map((c) => encodeURIComponent(`${c.volume} FR ${c.page}`))
+      .map((c) => encodePathIdentifier(`${c.volume} FR ${c.page}`, "citation"))
       .join(",");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<MultiLookupEnvelope<DocumentShow<K | "citation">>>(
@@ -314,7 +312,7 @@ export class DocumentsService {
     const entries = QuerySerializer.serializeDocumentFindQuery(params);
     QuerySerializer.serializeJsonpCallback(params?.callback, entries);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedDocNumber = encodeURIComponent(params.documentNumber);
+    const encodedDocNumber = encodePathIdentifier(params.documentNumber, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(`/documents/${encodedDocNumber}`, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) {
@@ -328,13 +326,10 @@ export class DocumentsService {
    * Multiple document lookup JSONP format companion (FR-PROTO-003 companion to FR-DOC-003).
    */
   async findManyJsonp(params: DocumentFindManyParams & JsonpCallbackParams): Promise<JsonpText> {
-    const { pathSegment, entries } = QuerySerializer.serializeDocumentFindMany(params);
+    const { entries } = QuerySerializer.serializeDocumentFindMany(params);
     QuerySerializer.serializeJsonpCallback(params?.callback, entries);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedPathSegment = pathSegment
-      .split(",")
-      .map((d) => encodeURIComponent(d))
-      .join(",");
+    const encodedPathSegment = encodePathList(params.documentNumbers, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(`/documents/${encodedPathSegment}`, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) {
@@ -351,7 +346,7 @@ export class DocumentsService {
     const { volume, page, entries } = QuerySerializer.serializeDocumentCitationFind(params);
     QuerySerializer.serializeJsonpCallback(params?.callback, entries);
     const qs = QuerySerializer.toQueryString(entries);
-    const path = `/documents/${encodeURIComponent(`${volume} FR ${page}`)}`;
+    const path = `/documents/${encodePathIdentifier(`${volume} FR ${page}`, "citation")}`;
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(path, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) {
@@ -369,7 +364,7 @@ export class DocumentsService {
     QuerySerializer.serializeJsonpCallback(params?.callback, entries);
     const qs = QuerySerializer.toQueryString(entries);
     const pathSegment = params.citations
-      .map((c) => encodeURIComponent(`${c.volume} FR ${c.page}`))
+      .map((c) => encodePathIdentifier(`${c.volume} FR ${c.page}`, "citation"))
       .join(",");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(`/documents/${pathSegment}`, qs, (decoded) => {

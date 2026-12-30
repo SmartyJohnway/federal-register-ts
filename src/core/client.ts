@@ -78,7 +78,7 @@ function validateBaseUrl(url: any): string {
       url
     );
   }
-  if (parsed.search !== "" || parsed.hash !== "") {
+  if (trimmed.includes("?") || trimmed.includes("#")) {
     throw new RequestValidationError(
       `baseUrl cannot contain query parameters or fragments. Received: ${JSON.stringify(url)}`,
       "baseUrl",

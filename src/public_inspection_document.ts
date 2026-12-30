@@ -1,3 +1,4 @@
+import { encodePathIdentifier, encodePathList } from "./request/path";
 
 // Corresponds to federal_register/public_inspection_document.rb
 
@@ -57,7 +58,7 @@ export class PublicInspectionDocument extends Base {
 
   // Corresponds to FederalRegister::PublicInspectionDocument.find
   public static async find(documentNumber: string): Promise<PublicInspectionDocument> {
-    const attributes = await Client.get(`/public-inspection-documents/${encodeURIComponent(documentNumber)}.json`);
+    const attributes = await Client.get(`/public-inspection-documents/${encodePathIdentifier(documentNumber, "documentNumber")}.json`);
     return new PublicInspectionDocument(attributes, { full: true });
   }
 
@@ -69,6 +70,8 @@ export class PublicInspectionDocument extends Base {
     }
 
     const uniqueDocumentNumbers = Array.from(new Set(documentNumbers));
+    // Validate the entire batch before any request, including later slices.
+    uniqueDocumentNumbers.forEach(n => encodePathIdentifier(n, "documentNumber", true));
 
     const fetchOptions: Record<string, any> = {};
     if (options.fields) {
@@ -96,7 +99,7 @@ export class PublicInspectionDocument extends Base {
 
     for (let i = 0; i < uniqueDocumentNumbers.length; i += sliceSize) {
       const slice = uniqueDocumentNumbers.slice(i, i + sliceSize);
-      const params = slice.map(num => encodeURIComponent(num)).join(',');
+      const params = encodePathList(slice, "documentNumber");
       const url = `/public-inspection-documents/${params}.json`;
       const response = await Client.get(url, fetchOptions);
       allResults = allResults.concat(response.results || []);

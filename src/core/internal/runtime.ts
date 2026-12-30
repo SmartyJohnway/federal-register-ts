@@ -1,3 +1,4 @@
+import { assertCanonicalOperationPath } from "../../request/path";
 /**
  * R2-03 Internal Client Runtime Bridge
  *
@@ -89,6 +90,7 @@ export function initializeClientRuntime(
       decoder?: OperationScopedDecoder
     ): Promise<T> {
       const relPath = path.startsWith("/") ? path : "/" + path;
+      assertCanonicalOperationPath(baseUrl, relPath);
       let finalUrl = baseUrl + relPath;
       if (queryString && queryString.length > 0) {
         const sep = finalUrl.includes("?") ? "&" : "?";

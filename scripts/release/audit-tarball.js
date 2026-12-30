@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 function main() {
   // Require explicit tarball path — no directory-scan fallback
@@ -46,7 +46,7 @@ function main() {
   console.log(`SHA-512:      ${sha512}`);
 
   // List tarball entries using tar command
-  const listOutput = execSync(`tar -tf "${tarballPath}"`, { encoding: 'utf8' });
+  const listOutput = execFileSync('tar', ['-tf', tarballPath], { encoding: 'utf8' });
   const rawEntries = listOutput.split(/\r?\n/).filter(line => line.trim().length > 0);
 
   // Normalize entries: strip leading 'package/'
@@ -67,7 +67,9 @@ function main() {
     '.prettierrc'
   ];
 
-  const leaks = [];
+  const allowed = /^(package\/)(README\.md|LICENSE|package\.json|dist\/.+)$/;
+  const leaks = rawEntries.filter(e => !allowed.test(e) || e.split('/').some(part => part === '.' || part === '..') || e.includes('\\') || /[\u0000-\u001f]/.test(e));
+  if (new Set(rawEntries).size !== rawEntries.length) leaks.push('DUPLICATE_TAR_ENTRY');
   let distCount = 0;
   let rootFiles = [];
 

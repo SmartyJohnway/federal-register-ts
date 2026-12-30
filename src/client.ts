@@ -1,3 +1,4 @@
+import { RequestValidationError, validateClientOptions } from "./request/validation";
 
 // Corresponds to federal_register/client.rb
 
@@ -42,6 +43,12 @@ export class Client {
     if (urlPath.startsWith('http://') || urlPath.startsWith('https://')) {
       url = new URL(urlPath);
     } else {
+      // The legacy generic client accepts explicit absolute URLs by contract.
+      // Relative routes must not be altered by URL normalization.
+      const rawPath = urlPath.split(/[?#]/, 1)[0];
+      if (/(?:^|\/)(?:\.|%2e){1,2}(?:\/|$)/i.test(rawPath) || /[\\\u0000-\u001f]/.test(rawPath)) {
+        throw new RequestValidationError("Relative operation path must not contain normalization segments.", "path");
+      }
       const base = new URL(Client.BASE_URI);
       // Normalize base path (remove trailing slash for comparison)
       const basePath = base.pathname.endsWith('/') ? base.pathname.slice(0, -1) : base.pathname;
@@ -49,7 +56,7 @@ export class Client {
       // 2. Smart path handling:
       // If urlPath already starts with the base path (e.g. /api/v1/...), treat it as relative to origin.
       // We check basePath.length > 1 to avoid matching root '/' trivially.
-      if (basePath.length > 1 && urlPath.startsWith(basePath)) {
+      if (basePath.length > 1 && (urlPath === basePath || urlPath.startsWith(basePath + "/") || urlPath.startsWith(basePath + "?") || urlPath.startsWith(basePath + "#"))) {
         url = new URL(urlPath, base.origin);
       } else {
         // Otherwise, append to BASE_URI
@@ -88,6 +95,7 @@ export class Client {
   }
 
   public static overrideBaseUri(uri: string): void {
+    validateClientOptions({ baseUrl: uri });
     Client._BASE_URI = uri;
   }
 

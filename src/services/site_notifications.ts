@@ -1,3 +1,4 @@
+import { encodePathIdentifier } from "../request/path";
 /**
  * R0-07B / R2-06 Site Notifications Service
  *
@@ -67,7 +68,7 @@ export class SiteNotificationsService {
     const identifier = QuerySerializer.serializeSiteNotificationFind(params);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<ActiveSiteNotification | InactiveSiteNotification>(
-      `/site_notifications/${encodeURIComponent(identifier)}`,
+      `/site_notifications/${encodePathIdentifier(identifier, "identifier")}`,
       undefined,
       decodeSiteNotificationResponse
     );
@@ -87,7 +88,7 @@ export class SiteNotificationsService {
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(
-      `/site_notifications/${encodeURIComponent(identifier)}`,
+      `/site_notifications/${encodePathIdentifier(identifier, "identifier")}`,
       qs,
       (decoded: DecodedResponse) => {
         if (decoded.status >= 200 && decoded.status < 300) {

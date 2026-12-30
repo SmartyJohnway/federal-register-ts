@@ -1,3 +1,4 @@
+import { encodePathIdentifier, encodePathList } from "./path";
 import {
   DocumentSearchParams,
   DocumentSearchCsvParams,
@@ -517,7 +518,7 @@ export class QuerySerializer {
     validateRequiredParams(params, "DocumentFindManyParams");
     validateUnknownKeys(params, DOCUMENT_FIND_MANY_PARAMS_KEYS, "DocumentFindManyParams", true);
     const docNumbers = validateNonEmptyArray<string>(params.documentNumbers, "documentNumbers");
-    docNumbers.forEach((d) => validateNonBlankString(d, "documentNumber"));
+    docNumbers.forEach((d) => { validateNonBlankString(d, "documentNumber"); encodePathIdentifier(d, "documentNumber", true); });
     const pathSegment = docNumbers.join(",");
     const entries: SerializedQueryEntry[] = [];
     if (params.fields !== undefined) {
@@ -577,26 +578,8 @@ export class QuerySerializer {
     validateRequiredParams(params, "DocumentFindCsvParams");
     validateUnknownKeys(params, DOCUMENT_FIND_CSV_PARAMS_KEYS, "DocumentFindCsvParams");
     const docNumbers = validateNonEmptyArray<string>(params.documentNumbers, "documentNumbers");
-    // Encode each opaque ID before joining. A comma is reserved for the
-    // multi-lookup delimiter; it must never be introduced by one identifier.
-    const pathSegment = docNumbers.map((d) => {
-      validateNonBlankString(d, "documentNumber");
-      if (d.includes(",") || d === "." || d === "..") {
-        throw new RequestValidationError(
-          "CSV documentNumber must not contain a comma or be a dot segment.",
-          "documentNumber"
-        );
-      }
-      try {
-        return encodeURIComponent(d);
-      } catch (error) {
-        if (!(error instanceof URIError)) throw error;
-        throw new RequestValidationError(
-          "CSV documentNumber must be a valid Unicode string.",
-          "documentNumber"
-        );
-      }
-    }).join(",");
+    docNumbers.forEach((d) => validateNonBlankString(d, "documentNumber"));
+    const pathSegment = encodePathList(docNumbers, "documentNumber");
     const entries: SerializedQueryEntry[] = [];
     if (params.fields !== undefined) {
       validateFields<DocumentField>(params.fields, DOCUMENT_FIELDS, "Document");
@@ -807,7 +790,7 @@ export class QuerySerializer {
     validateRequiredParams(params, "PublicInspectionFindManyParams");
     validateUnknownKeys(params, PUBLIC_INSPECTION_FIND_MANY_PARAMS_KEYS, "PublicInspectionFindManyParams", true);
     const docNumbers = validateNonEmptyArray<string>(params.documentNumbers, "documentNumbers");
-    docNumbers.forEach((d) => validateNonBlankString(d, "documentNumber"));
+    docNumbers.forEach((d) => { validateNonBlankString(d, "documentNumber"); encodePathIdentifier(d, "documentNumber", true); });
     const pathSegment = docNumbers.join(",");
     const entries: SerializedQueryEntry[] = [];
     if (params.fields !== undefined) {

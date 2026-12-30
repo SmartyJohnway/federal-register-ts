@@ -1,3 +1,4 @@
+import { encodePathIdentifier } from "../request/path";
 /**
  * R0-07B / R2-06 Suggested Searches Service
  *
@@ -70,7 +71,7 @@ export class SuggestedSearchesService {
     const slug = QuerySerializer.serializeSuggestedSearchFind(params);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<SuggestedSearchDetail>(
-      `/suggested_searches/${encodeURIComponent(slug)}`,
+      `/suggested_searches/${encodePathIdentifier(slug, "slug")}`,
       undefined,
       decodeJsonResponse
     );
@@ -120,7 +121,7 @@ export class SuggestedSearchesService {
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(
-      `/suggested_searches/${encodeURIComponent(slug)}`,
+      `/suggested_searches/${encodePathIdentifier(slug, "slug")}`,
       qs,
       (decoded) => {
         if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";

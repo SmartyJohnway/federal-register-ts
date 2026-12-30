@@ -1,3 +1,4 @@
+import { encodePathIdentifier } from "./request/path";
 
 // Corresponds to federal_register/agency.rb
 
@@ -47,7 +48,7 @@ export class Agency extends Base {
 
   // Corresponds to FederalRegister::Agency.find
   public static async find(idOrSlug: string | number, options: { fields?: string[] } = {}): Promise<Agency | Agency[]> {
-    const slug = encodeURIComponent(idOrSlug.toString());
+    const slug = encodePathIdentifier(idOrSlug.toString(), "idOrSlug");
     const query: Record<string, any> = {};
     if (options.fields) {
       query.fields = options.fields;

@@ -1,3 +1,4 @@
+import { encodePathIdentifier } from "../request/path";
 /**
  * R0-07B / R2-06 Issues Service
  *
@@ -30,7 +31,7 @@ export class IssuesService {
     const pubDate = QuerySerializer.serializeIssueFind(params);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<IssueToc>(
-      `/issues/${encodeURIComponent(pubDate)}.json`,
+      `/issues/${encodePathIdentifier(pubDate, "publicationDate")}.json`,
       undefined,
       decodeJsonResponse
     );
@@ -61,7 +62,7 @@ export class IssuesService {
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(
-      `/issues/${encodeURIComponent(pubDate)}.json`,
+      `/issues/${encodePathIdentifier(pubDate, "publicationDate")}.json`,
       qs,
       (decoded) => {
         if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";

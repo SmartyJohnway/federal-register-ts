@@ -1,3 +1,4 @@
+import { encodePathIdentifier, encodePathList } from "../request/path";
 /**
  * R0-07B / R2-04 Agencies Service
  *
@@ -91,7 +92,7 @@ export class AgenciesService {
   ): Promise<AgencyProjection<K>> {
     const { pathSegment, entries } = QuerySerializer.serializeAgencyFind(params);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedPath = encodeURIComponent(pathSegment);
+    const encodedPath = encodePathIdentifier(pathSegment, "idOrSlug");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<AgencyProjection<K>>(
       `/agencies/${encodedPath}`,
@@ -109,12 +110,9 @@ export class AgenciesService {
   async findMany<K extends AgencyField = AgencyField>(
     params: AgencyFindManyParams
   ): Promise<AgencyProjection<K>[]> {
-    const { pathSegment, entries } = QuerySerializer.serializeAgencyFindMany(params);
+    const { entries } = QuerySerializer.serializeAgencyFindMany(params);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedPath = pathSegment
-      .split(",")
-      .map((id) => encodeURIComponent(id))
-      .join(",");
+    const encodedPath = encodePathList(params.ids.map(String), "id");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<AgencyProjection<K>[]>(
       `/agencies/${encodedPath}`,
@@ -164,7 +162,7 @@ export class AgenciesService {
     const { pathSegment, entries } = QuerySerializer.serializeAgencyFind(params);
     QuerySerializer.serializeJsonpCallback(params?.callback, entries);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedId = encodeURIComponent(pathSegment);
+    const encodedId = encodePathIdentifier(pathSegment, "idOrSlug");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(`/agencies/${encodedId}`, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
@@ -176,13 +174,10 @@ export class AgenciesService {
    * Multiple agency lookup JSONP format companion (FR-PROTO-003 companion to FR-AGENCY-004).
    */
   async findManyJsonp(params: AgencyFindManyParams & JsonpCallbackParams): Promise<JsonpText> {
-    const { pathSegment, entries } = QuerySerializer.serializeAgencyFindMany(params);
+    const { entries } = QuerySerializer.serializeAgencyFindMany(params);
     QuerySerializer.serializeJsonpCallback(params?.callback, entries);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedPath = pathSegment
-      .split(",")
-      .map((id) => encodeURIComponent(id))
-      .join(",");
+    const encodedPath = encodePathList(params.ids.map(String), "id");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(`/agencies/${encodedPath}`, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";

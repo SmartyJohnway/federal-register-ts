@@ -1,3 +1,4 @@
+import { encodePathIdentifier } from "../request/path";
 /**
  * R0-07B / R2-06 Images Service
  *
@@ -29,7 +30,7 @@ export class ImagesService {
     const identifier = QuerySerializer.serializeImageFind(params);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<ImageMetadataMap>(
-      `/images/${encodeURIComponent(identifier)}`,
+      `/images/${encodePathIdentifier(identifier, "identifier")}`,
       undefined,
       decodeJsonResponse
     );
@@ -47,7 +48,7 @@ export class ImagesService {
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(
-      `/images/${encodeURIComponent(identifier)}`,
+      `/images/${encodePathIdentifier(identifier, "identifier")}`,
       qs,
       (decoded) => {
         if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";

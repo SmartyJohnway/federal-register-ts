@@ -1,3 +1,4 @@
+import { encodePathIdentifier, encodePathList } from "../request/path";
 /**
  * R0-07B / R2-04 Public Inspection Service
  *
@@ -166,7 +167,7 @@ export class PublicInspectionService {
   ): Promise<PublicInspectionShow<K>> {
     const entries = QuerySerializer.serializePublicInspectionFindQuery(params);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedDocNumber = encodeURIComponent(params.documentNumber);
+    const encodedDocNumber = encodePathIdentifier(params.documentNumber, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<PublicInspectionShow<K>>(
       `/public-inspection-documents/${encodedDocNumber}`,
@@ -183,12 +184,9 @@ export class PublicInspectionService {
   async findMany<K extends PublicInspectionField = PublicInspectionShowDefaultField>(
     params: PublicInspectionFindManyParams
   ): Promise<MultiLookupEnvelope<PublicInspectionShow<K>>> {
-    const { pathSegment, entries } = QuerySerializer.serializePublicInspectionFindMany(params);
+    const { entries } = QuerySerializer.serializePublicInspectionFindMany(params);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedPathSegment = pathSegment
-      .split(",")
-      .map((d) => encodeURIComponent(d))
-      .join(",");
+    const encodedPathSegment = encodePathList(params.documentNumbers, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<MultiLookupEnvelope<PublicInspectionShow<K>>>(
       `/public-inspection-documents/${encodedPathSegment}`,
@@ -337,7 +335,7 @@ export class PublicInspectionService {
     const entries = QuerySerializer.serializePublicInspectionFindQuery(params);
     QuerySerializer.serializeJsonpCallback(params?.callback, entries);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedDocNumber = encodeURIComponent(params.documentNumber);
+    const encodedDocNumber = encodePathIdentifier(params.documentNumber, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(`/public-inspection-documents/${encodedDocNumber}`, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) {
@@ -351,13 +349,10 @@ export class PublicInspectionService {
    * Multiple public inspection document lookup JSONP format companion (FR-PROTO-003 companion to FR-PI-006).
    */
   async findManyJsonp(params: PublicInspectionFindManyParams & JsonpCallbackParams): Promise<JsonpText> {
-    const { pathSegment, entries } = QuerySerializer.serializePublicInspectionFindMany(params);
+    const { entries } = QuerySerializer.serializePublicInspectionFindMany(params);
     QuerySerializer.serializeJsonpCallback(params?.callback, entries);
     const qs = QuerySerializer.toQueryString(entries);
-    const encodedPathSegment = pathSegment
-      .split(",")
-      .map((d) => encodeURIComponent(d))
-      .join(",");
+    const encodedPathSegment = encodePathList(params.documentNumbers, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
     return runtime.execute<JsonpText>(`/public-inspection-documents/${encodedPathSegment}`, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) {

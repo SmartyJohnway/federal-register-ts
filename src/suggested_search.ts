@@ -1,3 +1,4 @@
+import { encodePathIdentifier } from "./request/path";
 
 // Corresponds to federal_register/suggested_search.rb
 
@@ -40,7 +41,7 @@ export class SuggestedSearch extends Base {
 
   // Corresponds to FederalRegister::SuggestedSearch.find
   public static async find(slug: string): Promise<SuggestedSearch> {
-    const response = await Client.get(`/suggested_searches/${encodeURIComponent(slug)}`);
+    const response = await Client.get(`/suggested_searches/${encodePathIdentifier(slug, "slug")}`);
     return new SuggestedSearch(response);
   }
 }

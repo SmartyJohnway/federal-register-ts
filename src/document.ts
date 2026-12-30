@@ -1,3 +1,4 @@
+import { encodePathIdentifier, encodePathList } from "./request/path";
 
 // Corresponds to federal_register/document.rb
 
@@ -136,7 +137,7 @@ export class Document extends Base {
     if (options.fields) {
       query.fields = options.fields;
     }
-    const attributes = await Client.get(`/documents/${encodeURIComponent(documentNumber)}.json`, query);
+    const attributes = await Client.get(`/documents/${encodePathIdentifier(documentNumber, "documentNumber")}.json`, query);
     return new Document(attributes, { full: true });
   }
 
@@ -148,6 +149,8 @@ export class Document extends Base {
 
     // Ensure unique document numbers
     const uniqueDocumentNumbers = Array.from(new Set(documentNumbers));
+    // Validate the entire batch before any request, including later slices.
+    uniqueDocumentNumbers.forEach(n => encodePathIdentifier(n, "documentNumber", true));
 
     const fetchOptions: Record<string, any> = {};
     if (options.fields) {
@@ -175,7 +178,7 @@ export class Document extends Base {
 
     for (let i = 0; i < uniqueDocumentNumbers.length; i += sliceSize) {
       const slice = uniqueDocumentNumbers.slice(i, i + sliceSize);
-      const params = slice.map(num => encodeURIComponent(num)).join(',');
+      const params = encodePathList(slice, "documentNumber");
       const url = `/documents/${params}.json`;
       const response = await Client.get(url, fetchOptions);
       allResults = allResults.concat(response.results || []);

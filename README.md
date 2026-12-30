@@ -43,7 +43,7 @@ npm install federal-register-ts@rc
 - **Correct Search Semantics:** Strict adherence to upstream OpenSearch query semantics, preserving canonical `conditions[term]` search, same-field OR, and cross-field AND filtering.
 - **Multi-Lookup Partial Success:** Tolerant multi-document lookup handling where existing items resolve cleanly and missing IDs are safely returned in `errors.not_found`.
 - **Structured Error Hierarchy:** Client validation throws `RequestValidationError` (extending `Error` directly). HTTP errors preserve status and response-body evidence in the `FederalRegisterError` family. An upstream HTML 404 may be a `FederalRegisterRawResponseError`; specialized classes require their matching response shapes. HTTP 404 alone does not establish a resource's legal or semantic absence. See the API Reference for error and native fetch behavior.
-- **JSONP Companion Methods:** 44 public operations support JSONP companion methods (`*Jsonp`), while 9 operations (CSV, RSS, and `clippings.current`) are explicitly excluded.
+- **JSONP Companion Methods:** 44 of 54 canonical operations support JSONP companion methods (`*Jsonp`); the 10 excluded operations are CSV, RSS, `clippings.current`, and `topics.list`.
 - **Modern Runtime Support:** Verified in CI on Node.js 22 LTS and 24 LTS on `ubuntu-latest`. Verified against exact TypeScript compiler points `5.0.4` through `7.0.2`.
 
 ---
@@ -211,3 +211,7 @@ npm run typecheck
 ## License
 
 [MIT](LICENSE) © 2025 SmartyJohnway
+
+### Request path safety (1.1.1)
+
+SDK-built lookup routes encode each opaque identifier independently. Exact dot segments (`.` and `..`), malformed Unicode, and commas inside an individual multi-lookup identifier are rejected before fetch as `RequestValidationError`. Valid existing single identifiers and query serialization are unchanged; slash, question mark, hash and literal percent are encoded as data. Custom `baseUrl` must not contain query or fragment delimiters, including empty `?` or `#`. This does not change the documented opaque navigation contract or promise upstream acceptance of arbitrary identifiers.
