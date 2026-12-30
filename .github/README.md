@@ -4,7 +4,7 @@
 [![CI](https://github.com/SmartyJohnway/federal-register-ts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SmartyJohnway/federal-register-ts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A **zero-runtime-dependency, type-safe TypeScript SDK** for the [FederalRegister.gov API](https://www.federalregister.gov). Search published documents, monitor public inspection, retrieve official document metadata and build repeatable regulatory-data workflows in Node.js.
+A **zero-runtime-dependency TypeScript SDK** for the [FederalRegister.gov API](https://www.federalregister.gov). Search published documents, monitor public inspection, retrieve official document metadata and build repeatable regulatory-data workflows in Node.js.
 
 > Independent open-source library. Not affiliated with or endorsed by NARA, OFR or the U.S. government. API observations and SDK-derived results are not legal advice or proof of regulatory completeness.
 
@@ -25,12 +25,12 @@ npm install federal-register-ts
 # Reproducible production studies (pin the version):
 npm install federal-register-ts@1.1.1
 # Evaluate the prerelease (does NOT select the production latest tag):
-npm install federal-register-ts@1.2.0-rc.2
+npm install federal-register-ts@1.2.0-rc.3
 ```
 
-As of 2026-12-30, npm `latest` is **1.1.1** (security and stabilization). The qualified **1.2.0-rc.2** is now published as a prerelease under npm `rc`. Pin the exact preview version for reproducible evaluations; `latest` remains 1.1.1. Check live registry tags with `npm view federal-register-ts dist-tags --json`.
+As of 2026-12-30, npm `latest` is **1.1.1** (security and stabilization). The qualified **1.2.0-rc.3** is now published as a prerelease under npm `rc`. Pin the exact preview version for reproducible evaluations; `latest` remains 1.1.1. Check live registry tags with `npm view federal-register-ts dist-tags --json`.
 
-[Release notes for 1.1.1](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.1.1) · [1.2.0-rc.2 prerelease notes](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.2) · [npm preview](https://www.npmjs.com/package/federal-register-ts/v/1.2.0-rc.2)
+[Release notes for 1.1.1](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.1.1) · [1.2.0-rc.3 prerelease notes](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.3) · [npm preview](https://www.npmjs.com/package/federal-register-ts/v/1.2.0-rc.3)
 
 ## Quick Start
 
@@ -93,8 +93,8 @@ The SDK preserves upstream results; requested fields can be missing. A search co
 flowchart TB
     A[Your Node.js / TypeScript application] --> B[SDK Core - stable contract]
     B --> C[FederalRegister.gov API]
-    A -. opt-in candidate 1.2 .-> D[Projections / validation / reliability]
-    A -. opt-in candidate 1.2 .-> E[Evidence V1 / bounded document research]
+    A -. opt-in preview 1.2 .-> D[Projections / validation / reliability]
+    A -. opt-in preview 1.2 .-> E[Evidence V1 / bounded document research]
     D --> B
     E --> B
     E --> C
@@ -103,6 +103,12 @@ flowchart TB
 Stable Core: canonical requests, typed responses, partial batch results, structured errors and safe generated lookup paths. The 1.1.1 release closes dynamic URL path and delimiter boundaries while preserving valid input behavior.
 
 The 1.2 preview adds optional observed projections, structural response checks, timeout/cancellation/retry controls and an independent Evidence/Research interface. It does not make Research a mandatory Core dependency. See the [1.2 version guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) for exact scopes and limitations.
+
+RC.3 hardens malformed and inherited request data, numeric and Unicode boundaries, HTTP-date retry handling, URL diagnostics and Evidence admission. Optional strict base URL and encoded-request/decoded-response byte limits give explicit resource controls, not a process-memory guarantee.
+
+The legacy root CFR part declaration is known to be narrower than observed wire data; historical default projections can omit declared fields or return undeclared fields. Use the [observed projections](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0-rc.3/docs/OBSERVED_PROJECTIONS.md) for conservative field access. This limitation is not fixed in RC.3; incompatible root type corrections require a separate version decision.
+
+RC.3 qualification: 1,884 regression tests per runtime, seven TypeScript compiler versions, public installed consumers, exact Windows/Linux package identity and reproduced earlier adversarial tests. [CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52771500753) · [Protected release](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52771750551). Fresh independent RC.3 acceptance remains pending.
 
 ## Runtime and compatibility
 
