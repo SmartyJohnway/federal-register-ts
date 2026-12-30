@@ -33,7 +33,7 @@ export class DocumentationService {
     return runtime.execute<FederalRegisterOpenApiDocument>(
       "/documentation",
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "documentation.fetchOpenApi"
     );
   }
 
@@ -54,7 +54,7 @@ export class DocumentationService {
           return decoded.rawText ?? "";
         }
         throw classifyGenericHttpError(decoded);
-      }
+      }, "documentation.fetchOpenApiJsonp"
     );
   }
 }

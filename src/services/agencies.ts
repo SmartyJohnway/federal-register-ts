@@ -78,7 +78,7 @@ export class AgenciesService {
     return runtime.execute<AgencyIndexItem<K>[]>(
       "/agencies",
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "agencies.list"
     );
   }
 
@@ -97,7 +97,7 @@ export class AgenciesService {
     return runtime.execute<AgencyProjection<K>>(
       `/agencies/${encodedPath}`,
       qs,
-      agencyFindDecoder
+      agencyFindDecoder, "agencies.find"
     );
   }
 
@@ -117,7 +117,7 @@ export class AgenciesService {
     return runtime.execute<AgencyProjection<K>[]>(
       `/agencies/${encodedPath}`,
       qs,
-      decodeAgencyListResponse
+      decodeAgencyListResponse, "agencies.findMany"
     );
   }
 
@@ -135,7 +135,7 @@ export class AgenciesService {
     return runtime.execute<AgencyProjection<K>[]>(
       "/agencies/suggestions",
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "agencies.suggestions"
     );
   }
 
@@ -152,7 +152,7 @@ export class AgenciesService {
     return runtime.execute<JsonpText>("/agencies", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifyGenericHttpError(decoded);
-    });
+    }, "agencies.listJsonp");
   }
 
   /**
@@ -167,7 +167,7 @@ export class AgenciesService {
     return runtime.execute<JsonpText>(`/agencies/${encodedId}`, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifyAgencyHttpError(decoded);
-    });
+    }, "agencies.findJsonp");
   }
 
   /**
@@ -182,7 +182,7 @@ export class AgenciesService {
     return runtime.execute<JsonpText>(`/agencies/${encodedPath}`, qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifyGenericHttpError(decoded);
-    });
+    }, "agencies.findManyJsonp");
   }
 
   /**
@@ -196,6 +196,6 @@ export class AgenciesService {
     return runtime.execute<JsonpText>("/agencies/suggestions", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifyGenericHttpError(decoded);
-    });
+    }, "agencies.suggestionsJsonp");
   }
 }

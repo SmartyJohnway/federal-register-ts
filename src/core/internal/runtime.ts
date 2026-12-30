@@ -1,4 +1,6 @@
 import { assertCanonicalOperationPath } from "../../request/path";
+import type { OperationId } from "./response-contracts";
+import { validateResponseShape } from "./validate-response-shape";
 /**
  * R2-03 Internal Client Runtime Bridge
  *
@@ -36,7 +38,8 @@ export interface InternalClientRuntime {
   execute<T = any>(
     path: string,
     queryString?: string,
-    decoder?: OperationScopedDecoder
+    decoder?: OperationScopedDecoder,
+    operation?: OperationId
   ): Promise<T>;
 
   /**
@@ -63,6 +66,7 @@ const runtimes = new WeakMap<FederalRegisterClient, InternalClientRuntime>();
 interface ClientRuntimeConfig {
   readonly baseUrl: string;
   readonly fetch: typeof globalThis.fetch;
+  readonly responseValidation?: "structural";
 }
 
 /**
@@ -81,14 +85,16 @@ export function initializeClientRuntime(
     throw new Error("Client runtime already initialized");
   }
 
-  const { baseUrl, fetch: fetchFn } = config;
+  const { baseUrl, fetch: fetchFn, responseValidation } = config;
 
   const runtime: InternalClientRuntime = {
     async execute<T = any>(
       path: string,
       queryString?: string,
-      decoder?: OperationScopedDecoder
+      decoder?: OperationScopedDecoder,
+      operation?: OperationId
     ): Promise<T> {
+      if (responseValidation === "structural" && !operation) throw new Error("Missing operation response contract");
       const relPath = path.startsWith("/") ? path : "/" + path;
       assertCanonicalOperationPath(baseUrl, relPath);
       let finalUrl = baseUrl + relPath;
@@ -98,10 +104,9 @@ export function initializeClientRuntime(
       }
       const response = await fetchFn(finalUrl);
       const decoded = await decodeResponse(response);
-      if (decoder) {
-        return decoder(decoded);
-      }
-      return decodeJsonResponse(decoded);
+      const result = decoder ? decoder(decoded) : decodeJsonResponse(decoded);
+      if (responseValidation === "structural" && operation) validateResponseShape(operation, decoded, queryString);
+      return result;
     },
 
     async fetchUrl<T = any>(

@@ -32,6 +32,8 @@ import { ClippingsService } from "../services/clippings";
 export interface FederalRegisterClientOptions {
   readonly baseUrl?: string;
   readonly fetch?: typeof globalThis.fetch;
+  /** Opt-in structural response checks; omitted retains legacy behavior. */
+  readonly responseValidation?: "structural";
 }
 
 /**
@@ -185,6 +187,9 @@ export class FederalRegisterClient {
       );
     }
 
+    if (options?.responseValidation !== undefined && options.responseValidation !== "structural") {
+      throw new RequestValidationError("responseValidation must be structural when specified", "responseValidation", options.responseValidation);
+    }
     const baseUrl = validateBaseUrl(options?.baseUrl);
     const fetchFn = validateFetchFn(options?.fetch);
 
@@ -194,7 +199,7 @@ export class FederalRegisterClient {
     // Register this instance's transport in the internal runtime bridge.
     // The runtime closure captures baseUrl and fetchFn by value —
     // no process-global mutable state is involved.
-    initializeClientRuntime(this, { baseUrl, fetch: fetchFn });
+    initializeClientRuntime(this, { baseUrl, fetch: fetchFn, responseValidation: options?.responseValidation });
 
     // Initialize core resource service namespaces bound to this client instance
     this.documents = new DocumentsService(this);

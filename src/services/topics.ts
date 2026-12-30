@@ -29,7 +29,7 @@ export class TopicsService {
     return runtime.execute<TopicCatalogResponse>(
       "/topics.json",
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "topics.list"
     );
   }
 
@@ -46,7 +46,7 @@ export class TopicsService {
     return runtime.execute<readonly TopicProjection<K>[]>(
       "/topics/suggestions",
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "topics.suggestions"
     );
   }
 
@@ -65,6 +65,6 @@ export class TopicsService {
     return runtime.execute<JsonpText>("/topics/suggestions", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw decodeJsonResponse(decoded);
-    });
+    }, "topics.suggestionsJsonp");
   }
 }

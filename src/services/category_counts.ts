@@ -40,7 +40,7 @@ export class CategoryCountsService {
           return decoded.rawText ?? "";
         }
         throw classifyGenericHttpError(decoded);
-      }
+      }, "categoryCounts.documentTypeCsv"
     );
   }
 
@@ -58,7 +58,7 @@ export class CategoryCountsService {
           return decoded.rawText ?? "";
         }
         throw classifyGenericHttpError(decoded);
-      }
+      }, "categoryCounts.pageCountCsv"
     );
   }
 }

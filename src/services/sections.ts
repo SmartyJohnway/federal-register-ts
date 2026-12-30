@@ -29,7 +29,7 @@ export class SectionsService {
     return runtime.execute<SectionMap>(
       "/sections",
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "sections.list"
     );
   }
 
@@ -46,6 +46,6 @@ export class SectionsService {
     return runtime.execute<JsonpText>("/sections", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw decodeJsonResponse(decoded);
-    });
+    }, "sections.listJsonp");
   }
 }

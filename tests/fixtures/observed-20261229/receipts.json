@@ -1,0 +1,50 @@
+[
+  {
+    "name": "docs_search_per_page_1",
+    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1&conditions%5Bterm%5D=steel",
+    "final_url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1&conditions%5Bterm%5D=steel",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "date": "Tue, 29 Dec 2026 14:00:20 GMT",
+    "retry_after": null,
+    "bytes": 2814,
+    "sha256": "5d419a9180f5987e1e793c7455d2cbf70b8e4f28d70b4dc4a570f53a29585c93",
+    "retrieved_at": "2026-12-29T14:00:20.143016+00:00"
+  },
+  {
+    "name": "docs_search_per_page_2",
+    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=2&conditions%5Bterm%5D=steel",
+    "final_url": "https://www.federalregister.gov/api/v1/documents.json?per_page=2&conditions%5Bterm%5D=steel",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "date": "Tue, 29 Dec 2026 14:00:21 GMT",
+    "retry_after": null,
+    "bytes": 5444,
+    "sha256": "ba863e6149d38dfef06832352549d1b2b91b58e858404b2f7be64ea960087263",
+    "retrieved_at": "2026-12-29T14:00:22.070114+00:00"
+  },
+  {
+    "name": "doc_show_2025_12407",
+    "url": "https://www.federalregister.gov/api/v1/documents/2025-12407.json",
+    "final_url": "https://www.federalregister.gov/api/v1/documents/2025-12407.json",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "date": "Tue, 29 Dec 2026 14:00:23 GMT",
+    "retry_after": null,
+    "bytes": 7533,
+    "sha256": "1c3540ba07221d4242b236f8a791e6960fc4595ddcf2a034134d815fe22f925c",
+    "retrieved_at": "2026-12-29T14:00:23.904615+00:00"
+  },
+  {
+    "name": "doc_show_2025_16152",
+    "url": "https://www.federalregister.gov/api/v1/documents/2025-16152.json",
+    "final_url": "https://www.federalregister.gov/api/v1/documents/2025-16152.json",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "date": "Tue, 29 Dec 2026 14:00:25 GMT",
+    "retry_after": null,
+    "bytes": 15867,
+    "sha256": "889ff27a20addae0dd394a014de70a0cfa90ed8477acd7e06b939851e3af2e1f",
+    "retrieved_at": "2026-12-29T14:00:25.893376+00:00"
+  }
+]

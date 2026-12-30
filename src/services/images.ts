@@ -32,7 +32,7 @@ export class ImagesService {
     return runtime.execute<ImageMetadataMap>(
       `/images/${encodePathIdentifier(identifier, "identifier")}`,
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "images.find"
     );
   }
 
@@ -53,7 +53,7 @@ export class ImagesService {
       (decoded) => {
         if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
         throw decodeJsonResponse(decoded);
-      }
+      }, "images.findJsonp"
     );
   }
 }

@@ -33,7 +33,7 @@ export class IssuesService {
     return runtime.execute<IssueToc>(
       `/issues/${encodePathIdentifier(pubDate, "publicationDate")}.json`,
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "issues.find"
     );
   }
 
@@ -46,7 +46,7 @@ export class IssuesService {
     return runtime.execute<IssueToc>(
       "/issues/current.json",
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "issues.current"
     );
   }
 
@@ -67,7 +67,7 @@ export class IssuesService {
       (decoded) => {
         if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
         throw decodeJsonResponse(decoded);
-      }
+      }, "issues.findJsonp"
     );
   }
 
@@ -82,7 +82,7 @@ export class IssuesService {
     return runtime.execute<JsonpText>("/issues/current.json", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw decodeJsonResponse(decoded);
-    });
+    }, "issues.currentJsonp");
   }
 }
 

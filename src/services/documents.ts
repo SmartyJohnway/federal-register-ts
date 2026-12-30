@@ -110,7 +110,7 @@ export class DocumentsService {
     return runtime.execute<SearchResultEnvelope<DocumentSearchItem<K>>>(
       "/documents",
       qs,
-      searchDecoder
+      searchDecoder, "documents.search"
     );
   }
 
@@ -128,7 +128,7 @@ export class DocumentsService {
     return runtime.execute<DocumentShow<K>>(
       `/documents/${encodedDocNumber}`,
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "documents.find"
     );
   }
 
@@ -148,7 +148,7 @@ export class DocumentsService {
     return runtime.execute<MultiLookupEnvelope<DocumentShow<K>>>(
       `/documents/${encodedPathSegment}`,
       qs,
-      decodeDocumentMultiLookupResponse
+      decodeDocumentMultiLookupResponse, "documents.findMany"
     );
   }
 
@@ -168,7 +168,7 @@ export class DocumentsService {
     return runtime.execute<MultiLookupEnvelope<DocumentShow<K | "citation">>>(
       path,
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "documents.findByCitation"
     );
   }
 
@@ -189,7 +189,7 @@ export class DocumentsService {
     return runtime.execute<MultiLookupEnvelope<DocumentShow<K | "citation">>>(
       `/documents/${pathSegment}`,
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "documents.findManyByCitation"
     );
   }
 
@@ -206,7 +206,7 @@ export class DocumentsService {
     return runtime.execute<DocumentAutocompleteSuggestion[]>(
       "/documents/autocomplete-suggestions",
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "documents.autocomplete"
     );
   }
 
@@ -223,7 +223,7 @@ export class DocumentsService {
     return runtime.execute<DocumentSearchDetails>(
       "/documents/search-details",
       qs,
-      searchDecoder
+      searchDecoder, "documents.searchDetails"
     );
   }
 
@@ -243,7 +243,7 @@ export class DocumentsService {
           return decoded.rawText ?? "";
         }
         throw classifyGenericHttpError(decoded);
-      }
+      }, "documents.findCsv"
     );
   }
 
@@ -263,7 +263,7 @@ export class DocumentsService {
           return decoded.rawText ?? "";
         }
         throw classifySearchHttpError(decoded);
-      }
+      }, "documents.searchRss"
     );
   }
 
@@ -283,7 +283,7 @@ export class DocumentsService {
           return decoded.rawText ?? "";
         }
         throw classifySearchHttpError(decoded);
-      }
+      }, "documents.searchCsv"
     );
   }
 
@@ -302,7 +302,7 @@ export class DocumentsService {
         return decoded.rawText ?? "";
       }
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.searchJsonp");
   }
 
   /**
@@ -319,7 +319,7 @@ export class DocumentsService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "documents.findJsonp");
   }
 
   /**
@@ -336,7 +336,7 @@ export class DocumentsService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "documents.findManyJsonp");
   }
 
   /**
@@ -353,7 +353,7 @@ export class DocumentsService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "documents.findByCitationJsonp");
   }
 
   /**
@@ -372,7 +372,7 @@ export class DocumentsService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "documents.findManyByCitationJsonp");
   }
 
   /**
@@ -388,7 +388,7 @@ export class DocumentsService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "documents.autocompleteJsonp");
   }
 
   /**
@@ -404,7 +404,7 @@ export class DocumentsService {
         return decoded.rawText ?? "";
       }
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.searchDetailsJsonp");
   }
 }
 

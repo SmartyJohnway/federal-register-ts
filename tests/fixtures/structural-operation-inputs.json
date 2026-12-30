@@ -1,0 +1,973 @@
+[
+  {
+    "operation": "agencies.find",
+    "input": {
+      "idOrSlug": "epa"
+    },
+    "expected_path": "/agencies/epa",
+    "expected_query": {}
+  },
+  {
+    "operation": "agencies.findJsonp",
+    "input": {
+      "idOrSlug": "epa",
+      "callback": "cb"
+    },
+    "expected_path": "/agencies/epa",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "agencies.findMany",
+    "input": {
+      "ids": [
+        1,
+        2
+      ]
+    },
+    "expected_path": "/agencies/1,2",
+    "expected_query": {}
+  },
+  {
+    "operation": "agencies.findManyJsonp",
+    "input": {
+      "ids": [
+        1,
+        2
+      ],
+      "callback": "cb"
+    },
+    "expected_path": "/agencies/1,2",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "agencies.list",
+    "input": {},
+    "expected_path": "/agencies",
+    "expected_query": {}
+  },
+  {
+    "operation": "agencies.listJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/agencies",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "agencies.suggestions",
+    "input": {
+      "term": "env"
+    },
+    "expected_path": "/agencies/suggestions",
+    "expected_query": {
+      "conditions[term]": "env"
+    }
+  },
+  {
+    "operation": "agencies.suggestionsJsonp",
+    "input": {
+      "term": "env",
+      "callback": "cb"
+    },
+    "expected_path": "/agencies/suggestions",
+    "expected_query": {
+      "conditions[term]": "env",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "categoryCounts.documentTypeCsv",
+    "input": {},
+    "expected_path": "/category_counts/document_type.csv",
+    "expected_query": {}
+  },
+  {
+    "operation": "categoryCounts.pageCountCsv",
+    "input": {},
+    "expected_path": "/category_counts/page_count.csv",
+    "expected_query": {}
+  },
+  {
+    "operation": "clippings.current",
+    "input": {},
+    "expected_path": "/clippings",
+    "expected_query": {}
+  },
+  {
+    "operation": "documentation.fetchOpenApi",
+    "input": {},
+    "expected_path": "/documentation",
+    "expected_query": {}
+  },
+  {
+    "operation": "documentation.fetchOpenApiJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documentation",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.autocomplete",
+    "input": {
+      "term": "steel"
+    },
+    "expected_path": "/documents/autocomplete-suggestions",
+    "expected_query": {
+      "conditions[term]": "steel"
+    }
+  },
+  {
+    "operation": "documents.autocompleteJsonp",
+    "input": {
+      "term": "steel",
+      "callback": "cb"
+    },
+    "expected_path": "/documents/autocomplete-suggestions",
+    "expected_query": {
+      "conditions[term]": "steel",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.agency",
+    "input": {},
+    "expected_path": "/documents/facets/agency",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.agencyJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/agency",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.daily",
+    "input": {},
+    "expected_path": "/documents/facets/daily",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.dailyJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/daily",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.monthly",
+    "input": {},
+    "expected_path": "/documents/facets/monthly",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.monthlyJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/monthly",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.quarterly",
+    "input": {},
+    "expected_path": "/documents/facets/quarterly",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.quarterlyJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/quarterly",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.section",
+    "input": {},
+    "expected_path": "/documents/facets/section",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.sectionJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/section",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.subtype",
+    "input": {},
+    "expected_path": "/documents/facets/subtype",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.subtypeJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/subtype",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.topic",
+    "input": {},
+    "expected_path": "/documents/facets/topic",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.topicJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/topic",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.type",
+    "input": {},
+    "expected_path": "/documents/facets/type",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.typeJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/type",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.weekly",
+    "input": {},
+    "expected_path": "/documents/facets/weekly",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.weeklyJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/weekly",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.facets.yearly",
+    "input": {},
+    "expected_path": "/documents/facets/yearly",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.facets.yearlyJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/facets/yearly",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.find",
+    "input": {
+      "documentNumber": "2025-12407"
+    },
+    "expected_path": "/documents/2025-12407",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.findByCitation",
+    "input": {
+      "citation": {
+        "volume": 89,
+        "page": 1
+      }
+    },
+    "expected_path": "/documents/89%20FR%201",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.findByCitationJsonp",
+    "input": {
+      "citation": {
+        "volume": 89,
+        "page": 1
+      },
+      "callback": "cb"
+    },
+    "expected_path": "/documents/89%20FR%201",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.findCsv",
+    "input": {
+      "documentNumbers": [
+        "2025-12407",
+        "2025-07055"
+      ]
+    },
+    "expected_path": "/documents/2025-12407,2025-07055.csv",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.findJsonp",
+    "input": {
+      "documentNumber": "2025-12407",
+      "callback": "cb"
+    },
+    "expected_path": "/documents/2025-12407",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.findMany",
+    "input": {
+      "documentNumbers": [
+        "2025-12407",
+        "2025-07055"
+      ]
+    },
+    "expected_path": "/documents/2025-12407,2025-07055",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.findManyByCitation",
+    "input": {
+      "citations": [
+        {
+          "volume": 89,
+          "page": 1
+        },
+        {
+          "volume": 89,
+          "page": 2
+        }
+      ]
+    },
+    "expected_path": "/documents/89%20FR%201,89%20FR%202",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.findManyByCitationJsonp",
+    "input": {
+      "citations": [
+        {
+          "volume": 89,
+          "page": 1
+        },
+        {
+          "volume": 89,
+          "page": 2
+        }
+      ],
+      "callback": "cb"
+    },
+    "expected_path": "/documents/89%20FR%201,89%20FR%202",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.findManyJsonp",
+    "input": {
+      "documentNumbers": [
+        "2025-12407",
+        "2025-07055"
+      ],
+      "callback": "cb"
+    },
+    "expected_path": "/documents/2025-12407,2025-07055",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.search",
+    "input": {
+      "conditions": {
+        "term": "steel"
+      },
+      "perPage": 2,
+      "page": 1
+    },
+    "expected_path": "/documents",
+    "expected_query": {
+      "conditions[term]": "steel",
+      "per_page": "2",
+      "page": "1"
+    }
+  },
+  {
+    "operation": "documents.searchCsv",
+    "input": {
+      "conditions": {
+        "term": "steel"
+      }
+    },
+    "expected_path": "/documents.csv",
+    "expected_query": {
+      "conditions[term]": "steel"
+    }
+  },
+  {
+    "operation": "documents.searchDetails",
+    "input": {},
+    "expected_path": "/documents/search-details",
+    "expected_query": {}
+  },
+  {
+    "operation": "documents.searchDetailsJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/documents/search-details",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.searchJsonp",
+    "input": {
+      "conditions": {
+        "term": "steel"
+      },
+      "perPage": 2,
+      "page": 1,
+      "callback": "cb"
+    },
+    "expected_path": "/documents",
+    "expected_query": {
+      "conditions[term]": "steel",
+      "per_page": "2",
+      "page": "1",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "documents.searchRss",
+    "input": {
+      "conditions": {
+        "term": "steel"
+      }
+    },
+    "expected_path": "/documents.rss",
+    "expected_query": {
+      "conditions[term]": "steel"
+    }
+  },
+  {
+    "operation": "effectiveDates.calculate",
+    "input": {
+      "startDate": "2026-01-01",
+      "endDate": "2026-02-01"
+    },
+    "expected_path": "/effective-dates",
+    "expected_query": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-02-01"
+    }
+  },
+  {
+    "operation": "effectiveDates.calculateJsonp",
+    "input": {
+      "startDate": "2026-01-01",
+      "endDate": "2026-02-01",
+      "callback": "cb"
+    },
+    "expected_path": "/effective-dates",
+    "expected_query": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-02-01",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "holidays.list",
+    "input": {},
+    "expected_path": "/holidays",
+    "expected_query": {}
+  },
+  {
+    "operation": "holidays.listJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/holidays",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "images.find",
+    "input": {
+      "identifier": "img-001"
+    },
+    "expected_path": "/images/img-001",
+    "expected_query": {}
+  },
+  {
+    "operation": "images.findJsonp",
+    "input": {
+      "identifier": "img-001",
+      "callback": "cb"
+    },
+    "expected_path": "/images/img-001",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "issues.current",
+    "input": {},
+    "expected_path": "/issues/current.json",
+    "expected_query": {}
+  },
+  {
+    "operation": "issues.currentJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/issues/current.json",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "issues.find",
+    "input": {
+      "publicationDate": "2026-01-15"
+    },
+    "expected_path": "/issues/2026-01-15.json",
+    "expected_query": {}
+  },
+  {
+    "operation": "issues.findJsonp",
+    "input": {
+      "publicationDate": "2026-01-15",
+      "callback": "cb"
+    },
+    "expected_path": "/issues/2026-01-15.json",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.availableOn",
+    "input": {
+      "availableOn": "2026-01-15"
+    },
+    "expected_path": "/public-inspection-documents",
+    "expected_query": {
+      "conditions[available_on]": "2026-01-15"
+    }
+  },
+  {
+    "operation": "publicInspection.availableOnJsonp",
+    "input": {
+      "availableOn": "2026-01-15",
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents",
+    "expected_query": {
+      "conditions[available_on]": "2026-01-15",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.current",
+    "input": {},
+    "expected_path": "/public-inspection-documents/current",
+    "expected_query": {}
+  },
+  {
+    "operation": "publicInspection.currentCsv",
+    "input": {},
+    "expected_path": "/public-inspection-documents/current.csv",
+    "expected_query": {}
+  },
+  {
+    "operation": "publicInspection.currentJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents/current",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.facets.agencies",
+    "input": {},
+    "expected_path": "/public-inspection-documents/facets/agencies",
+    "expected_query": {}
+  },
+  {
+    "operation": "publicInspection.facets.agenciesJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents/facets/agencies",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.facets.agency",
+    "input": {},
+    "expected_path": "/public-inspection-documents/facets/agency",
+    "expected_query": {}
+  },
+  {
+    "operation": "publicInspection.facets.agencyJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents/facets/agency",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.facets.type",
+    "input": {},
+    "expected_path": "/public-inspection-documents/facets/type",
+    "expected_query": {}
+  },
+  {
+    "operation": "publicInspection.facets.typeJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents/facets/type",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.find",
+    "input": {
+      "documentNumber": "2025-12407"
+    },
+    "expected_path": "/public-inspection-documents/2025-12407",
+    "expected_query": {}
+  },
+  {
+    "operation": "publicInspection.findJsonp",
+    "input": {
+      "documentNumber": "2025-12407",
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents/2025-12407",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.findMany",
+    "input": {
+      "documentNumbers": [
+        "2025-12407",
+        "2025-07055"
+      ]
+    },
+    "expected_path": "/public-inspection-documents/2025-12407,2025-07055",
+    "expected_query": {}
+  },
+  {
+    "operation": "publicInspection.findManyJsonp",
+    "input": {
+      "documentNumbers": [
+        "2025-12407",
+        "2025-07055"
+      ],
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents/2025-12407,2025-07055",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.issues.facets.daily",
+    "input": {
+      "publicationDate": {
+        "gte": "2026-01-01"
+      }
+    },
+    "expected_path": "/public-inspection-issues/facets/daily",
+    "expected_query": {
+      "conditions[publication_date][gte]": "2026-01-01"
+    }
+  },
+  {
+    "operation": "publicInspection.issues.facets.dailyJsonp",
+    "input": {
+      "publicationDate": {
+        "gte": "2026-01-01"
+      },
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-issues/facets/daily",
+    "expected_query": {
+      "conditions[publication_date][gte]": "2026-01-01",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.issues.facets.type",
+    "input": {
+      "publicationDate": {
+        "is": "2026-01-15"
+      }
+    },
+    "expected_path": "/public-inspection-issues/facets/type",
+    "expected_query": {
+      "conditions[publication_date][is]": "2026-01-15"
+    }
+  },
+  {
+    "operation": "publicInspection.issues.facets.typeJsonp",
+    "input": {
+      "publicationDate": {
+        "is": "2026-01-15"
+      },
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-issues/facets/type",
+    "expected_query": {
+      "conditions[publication_date][is]": "2026-01-15",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.search",
+    "input": {
+      "conditions": {
+        "term": "steel"
+      },
+      "perPage": 2,
+      "page": 1
+    },
+    "expected_path": "/public-inspection-documents",
+    "expected_query": {
+      "conditions[term]": "steel",
+      "per_page": "2",
+      "page": "1"
+    }
+  },
+  {
+    "operation": "publicInspection.searchCsv",
+    "input": {
+      "conditions": {
+        "term": "steel"
+      }
+    },
+    "expected_path": "/public-inspection-documents.csv",
+    "expected_query": {
+      "conditions[term]": "steel"
+    }
+  },
+  {
+    "operation": "publicInspection.searchDetails",
+    "input": {},
+    "expected_path": "/public-inspection-documents/search-details",
+    "expected_query": {}
+  },
+  {
+    "operation": "publicInspection.searchDetailsJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents/search-details",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.searchJsonp",
+    "input": {
+      "conditions": {
+        "term": "steel"
+      },
+      "perPage": 2,
+      "page": 1,
+      "callback": "cb"
+    },
+    "expected_path": "/public-inspection-documents",
+    "expected_query": {
+      "conditions[term]": "steel",
+      "per_page": "2",
+      "page": "1",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "publicInspection.searchRss",
+    "input": {
+      "conditions": {
+        "term": "steel"
+      }
+    },
+    "expected_path": "/public-inspection-documents.rss",
+    "expected_query": {
+      "conditions[term]": "steel"
+    }
+  },
+  {
+    "operation": "sections.list",
+    "input": {},
+    "expected_path": "/sections",
+    "expected_query": {}
+  },
+  {
+    "operation": "sections.listJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/sections",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "siteNotifications.find",
+    "input": {
+      "identifier": "banner"
+    },
+    "expected_path": "/site_notifications/banner",
+    "expected_query": {}
+  },
+  {
+    "operation": "siteNotifications.findJsonp",
+    "input": {
+      "identifier": "banner",
+      "callback": "cb"
+    },
+    "expected_path": "/site_notifications/banner",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "suggestedSearches.find",
+    "input": {
+      "slug": "a-slug"
+    },
+    "expected_path": "/suggested_searches/a-slug",
+    "expected_query": {}
+  },
+  {
+    "operation": "suggestedSearches.findJsonp",
+    "input": {
+      "slug": "a-slug",
+      "callback": "cb"
+    },
+    "expected_path": "/suggested_searches/a-slug",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "suggestedSearches.list",
+    "input": {},
+    "expected_path": "/suggested_searches",
+    "expected_query": {}
+  },
+  {
+    "operation": "suggestedSearches.listBySections",
+    "input": {
+      "sections": [
+        "money"
+      ]
+    },
+    "expected_path": "/suggested_searches",
+    "expected_query": {
+      "conditions[sections][]": "money"
+    }
+  },
+  {
+    "operation": "suggestedSearches.listBySectionsJsonp",
+    "input": {
+      "sections": [
+        "money"
+      ],
+      "callback": "cb"
+    },
+    "expected_path": "/suggested_searches",
+    "expected_query": {
+      "conditions[sections][]": "money",
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "suggestedSearches.listJsonp",
+    "input": {
+      "callback": "cb"
+    },
+    "expected_path": "/suggested_searches",
+    "expected_query": {
+      "callback": "cb"
+    }
+  },
+  {
+    "operation": "topics.list",
+    "input": {},
+    "expected_path": "/topics.json",
+    "expected_query": {}
+  },
+  {
+    "operation": "topics.suggestions",
+    "input": {
+      "term": "air"
+    },
+    "expected_path": "/topics/suggestions",
+    "expected_query": {
+      "conditions[term]": "air"
+    }
+  },
+  {
+    "operation": "topics.suggestionsJsonp",
+    "input": {
+      "term": "air",
+      "callback": "cb"
+    },
+    "expected_path": "/topics/suggestions",
+    "expected_query": {
+      "conditions[term]": "air",
+      "callback": "cb"
+    }
+  }
+]

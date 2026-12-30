@@ -70,7 +70,7 @@ export class SiteNotificationsService {
     return runtime.execute<ActiveSiteNotification | InactiveSiteNotification>(
       `/site_notifications/${encodePathIdentifier(identifier, "identifier")}`,
       undefined,
-      decodeSiteNotificationResponse
+      decodeSiteNotificationResponse, "siteNotifications.find"
     );
   }
 
@@ -95,7 +95,7 @@ export class SiteNotificationsService {
           return decoded.rawText ?? "";
         }
         throw classifyGenericHttpError(decoded);
-      }
+      }, "siteNotifications.findJsonp"
     );
   }
 }

@@ -42,7 +42,7 @@ export class SuggestedSearchesService {
     return runtime.execute<SuggestedSearchIndexMap>(
       "/suggested_searches",
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "suggestedSearches.list"
     );
   }
 
@@ -59,7 +59,7 @@ export class SuggestedSearchesService {
     return runtime.execute<SuggestedSearchIndexMap>(
       "/suggested_searches",
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "suggestedSearches.listBySections"
     );
   }
 
@@ -73,7 +73,7 @@ export class SuggestedSearchesService {
     return runtime.execute<SuggestedSearchDetail>(
       `/suggested_searches/${encodePathIdentifier(slug, "slug")}`,
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "suggestedSearches.find"
     );
   }
 
@@ -90,7 +90,7 @@ export class SuggestedSearchesService {
     return runtime.execute<JsonpText>("/suggested_searches", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw decodeJsonResponse(decoded);
-    });
+    }, "suggestedSearches.listJsonp");
   }
 
   /**
@@ -106,7 +106,7 @@ export class SuggestedSearchesService {
     return runtime.execute<JsonpText>("/suggested_searches", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw decodeJsonResponse(decoded);
-    });
+    }, "suggestedSearches.listBySectionsJsonp");
   }
 
   /**
@@ -126,7 +126,7 @@ export class SuggestedSearchesService {
       (decoded) => {
         if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
         throw decodeJsonResponse(decoded);
-      }
+      }, "suggestedSearches.findJsonp"
     );
   }
 }

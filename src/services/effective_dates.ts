@@ -54,7 +54,7 @@ export class EffectiveDatesService {
     return runtime.execute<EffectiveDateMap>(
       "/effective-dates",
       qs,
-      decodeEffectiveDatesResponse
+      decodeEffectiveDatesResponse, "effectiveDates.calculate"
     );
   }
 
@@ -78,7 +78,7 @@ export class EffectiveDatesService {
           return decoded.rawText ?? "";
         }
         throw classifyEffectiveDateHttpError(decoded);
-      }
+      }, "effectiveDates.calculateJsonp"
     );
   }
 }

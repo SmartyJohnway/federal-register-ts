@@ -118,7 +118,7 @@ export class PublicInspectionService {
     return runtime.execute<SearchResultEnvelope<PublicInspectionSearchItem<K>>>(
       "/public-inspection-documents",
       qs,
-      searchDecoder
+      searchDecoder, "publicInspection.search"
     );
   }
 
@@ -136,7 +136,7 @@ export class PublicInspectionService {
     return runtime.execute<PublicInspectionIssueDocumentsEnvelope<PublicInspectionIssueItem<K>>>(
       "/public-inspection-documents",
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "publicInspection.availableOn"
     );
   }
 
@@ -154,7 +154,7 @@ export class PublicInspectionService {
     return runtime.execute<PublicInspectionIssueDocumentsEnvelope<PublicInspectionIssueItem<K>>>(
       "/public-inspection-documents/current",
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "publicInspection.current"
     );
   }
 
@@ -172,7 +172,7 @@ export class PublicInspectionService {
     return runtime.execute<PublicInspectionShow<K>>(
       `/public-inspection-documents/${encodedDocNumber}`,
       qs,
-      decodeJsonResponse
+      decodeJsonResponse, "publicInspection.find"
     );
   }
 
@@ -191,7 +191,7 @@ export class PublicInspectionService {
     return runtime.execute<MultiLookupEnvelope<PublicInspectionShow<K>>>(
       `/public-inspection-documents/${encodedPathSegment}`,
       qs,
-      decodePublicInspectionMultiLookupResponse
+      decodePublicInspectionMultiLookupResponse, "publicInspection.findMany"
     );
   }
 
@@ -208,7 +208,7 @@ export class PublicInspectionService {
     return runtime.execute<PublicInspectionSearchDetails>(
       "/public-inspection-documents/search-details",
       qs,
-      searchDecoder
+      searchDecoder, "publicInspection.searchDetails"
     );
   }
 
@@ -230,7 +230,7 @@ export class PublicInspectionService {
           return decoded.rawText ?? "";
         }
         throw classifyGenericHttpError(decoded);
-      }
+      }, "publicInspection.currentCsv"
     );
   }
 
@@ -252,7 +252,7 @@ export class PublicInspectionService {
           return decoded.rawText ?? "";
         }
         throw classifySearchHttpError(decoded);
-      }
+      }, "publicInspection.searchCsv"
     );
   }
 
@@ -274,7 +274,7 @@ export class PublicInspectionService {
           return decoded.rawText ?? "";
         }
         throw classifySearchHttpError(decoded);
-      }
+      }, "publicInspection.searchRss"
     );
   }
 
@@ -293,7 +293,7 @@ export class PublicInspectionService {
         return decoded.rawText ?? "";
       }
       throw classifySearchHttpError(decoded);
-    });
+    }, "publicInspection.searchJsonp");
   }
 
   /**
@@ -309,7 +309,7 @@ export class PublicInspectionService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "publicInspection.availableOnJsonp");
   }
 
   /**
@@ -325,7 +325,7 @@ export class PublicInspectionService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "publicInspection.currentJsonp");
   }
 
   /**
@@ -342,7 +342,7 @@ export class PublicInspectionService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "publicInspection.findJsonp");
   }
 
   /**
@@ -359,7 +359,7 @@ export class PublicInspectionService {
         return decoded.rawText ?? "";
       }
       throw classifyGenericHttpError(decoded);
-    });
+    }, "publicInspection.findManyJsonp");
   }
 
   /**
@@ -375,7 +375,7 @@ export class PublicInspectionService {
         return decoded.rawText ?? "";
       }
       throw classifySearchHttpError(decoded);
-    });
+    }, "publicInspection.searchDetailsJsonp");
   }
 }
 

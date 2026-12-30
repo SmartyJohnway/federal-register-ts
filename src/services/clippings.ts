@@ -30,7 +30,7 @@ export class ClippingsService {
     return runtime.execute<WebClippingsResponse>(
       "/clippings",
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "clippings.current"
     );
   }
 }

@@ -29,7 +29,7 @@ export class HolidaysService {
     return runtime.execute<HolidayMap>(
       "/holidays",
       undefined,
-      decodeJsonResponse
+      decodeJsonResponse, "holidays.list"
     );
   }
 
@@ -46,6 +46,6 @@ export class HolidaysService {
     return runtime.execute<JsonpText>("/holidays", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw decodeJsonResponse(decoded);
-    });
+    }, "holidays.listJsonp");
   }
 }

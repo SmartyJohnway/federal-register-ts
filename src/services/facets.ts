@@ -90,7 +90,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentAgencyFacetMap>(
       "/documents/facets/agency",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.agency"
     );
   }
 
@@ -105,7 +105,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentTopicFacetMap>(
       "/documents/facets/topic",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.topic"
     );
   }
 
@@ -120,7 +120,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentSectionFacetMap>(
       "/documents/facets/section",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.section"
     );
   }
 
@@ -135,7 +135,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentTypeFacetMap>(
       "/documents/facets/type",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.type"
     );
   }
 
@@ -150,7 +150,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentSubtypeFacetMap>(
       "/documents/facets/subtype",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.subtype"
     );
   }
 
@@ -165,7 +165,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentDailyFacetMap>(
       "/documents/facets/daily",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.daily"
     );
   }
 
@@ -180,7 +180,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentWeeklyFacetMap>(
       "/documents/facets/weekly",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.weekly"
     );
   }
 
@@ -195,7 +195,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentMonthlyFacetMap>(
       "/documents/facets/monthly",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.monthly"
     );
   }
 
@@ -210,7 +210,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentQuarterlyFacetMap>(
       "/documents/facets/quarterly",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.quarterly"
     );
   }
 
@@ -225,7 +225,7 @@ export class DocumentFacetsService {
     return runtime.execute<DocumentYearlyFacetMap>(
       "/documents/facets/yearly",
       qs,
-      searchDecoder
+      searchDecoder, "documents.facets.yearly"
     );
   }
 
@@ -239,7 +239,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/agency", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.agencyJsonp");
   }
 
   async topicJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -250,7 +250,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/topic", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.topicJsonp");
   }
 
   async sectionJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -261,7 +261,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/section", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.sectionJsonp");
   }
 
   async typeJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -272,7 +272,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/type", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.typeJsonp");
   }
 
   async subtypeJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -283,7 +283,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/subtype", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.subtypeJsonp");
   }
 
   async dailyJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -294,7 +294,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/daily", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.dailyJsonp");
   }
 
   async weeklyJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -305,7 +305,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/weekly", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.weeklyJsonp");
   }
 
   async monthlyJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -316,7 +316,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/monthly", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.monthlyJsonp");
   }
 
   async quarterlyJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -327,7 +327,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/quarterly", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.quarterlyJsonp");
   }
 
   async yearlyJsonp(params: (DocumentFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -338,7 +338,7 @@ export class DocumentFacetsService {
     return runtime.execute<JsonpText>("/documents/facets/yearly", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "documents.facets.yearlyJsonp");
   }
 }
 
@@ -363,7 +363,7 @@ export class PublicInspectionFacetsService {
     return runtime.execute<PublicInspectionTypeFacetMap>(
       "/public-inspection-documents/facets/type",
       qs,
-      searchDecoder
+      searchDecoder, "publicInspection.facets.type"
     );
   }
 
@@ -378,7 +378,7 @@ export class PublicInspectionFacetsService {
     return runtime.execute<PublicInspectionAgencyIdFacetMap>(
       "/public-inspection-documents/facets/agency",
       qs,
-      searchDecoder
+      searchDecoder, "publicInspection.facets.agency"
     );
   }
 
@@ -393,7 +393,7 @@ export class PublicInspectionFacetsService {
     return runtime.execute<PublicInspectionAgencySlugFacetMap>(
       "/public-inspection-documents/facets/agencies",
       qs,
-      searchDecoder
+      searchDecoder, "publicInspection.facets.agencies"
     );
   }
 
@@ -407,7 +407,7 @@ export class PublicInspectionFacetsService {
     return runtime.execute<JsonpText>("/public-inspection-documents/facets/type", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "publicInspection.facets.typeJsonp");
   }
 
   async agencyJsonp(params: (PublicInspectionFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -418,7 +418,7 @@ export class PublicInspectionFacetsService {
     return runtime.execute<JsonpText>("/public-inspection-documents/facets/agency", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "publicInspection.facets.agencyJsonp");
   }
 
   async agenciesJsonp(params: (PublicInspectionFacetParams | undefined) & JsonpCallbackParams): Promise<JsonpText> {
@@ -429,7 +429,7 @@ export class PublicInspectionFacetsService {
     return runtime.execute<JsonpText>("/public-inspection-documents/facets/agencies", qs, (decoded) => {
       if (decoded.status >= 200 && decoded.status < 300) return decoded.rawText ?? "";
       throw classifySearchHttpError(decoded);
-    });
+    }, "publicInspection.facets.agenciesJsonp");
   }
 }
 
@@ -458,7 +458,7 @@ export class PublicInspectionIssueFacetsService {
     return runtime.execute<PublicInspectionIssueDailyFacetMap>(
       "/public-inspection-issues/facets/daily",
       qs,
-      decodePublicInspectionIssueFacetResponse
+      decodePublicInspectionIssueFacetResponse, "publicInspection.issues.facets.daily"
     );
   }
 
@@ -477,7 +477,7 @@ export class PublicInspectionIssueFacetsService {
     return runtime.execute<PublicInspectionIssueTypeFacetMap>(
       "/public-inspection-issues/facets/type",
       qs,
-      decodePublicInspectionIssueFacetResponse
+      decodePublicInspectionIssueFacetResponse, "publicInspection.issues.facets.type"
     );
   }
 
@@ -501,7 +501,7 @@ export class PublicInspectionIssueFacetsService {
         return decoded.rawText ?? "";
       }
       throw decodePublicInspectionIssueFacetResponse(decoded);
-    });
+    }, "publicInspection.issues.facets.dailyJsonp");
   }
 
   async typeJsonp(params: PublicInspectionIssueTypeFacetParams & JsonpCallbackParams): Promise<JsonpText> {
@@ -522,7 +522,7 @@ export class PublicInspectionIssueFacetsService {
         return decoded.rawText ?? "";
       }
       throw decodePublicInspectionIssueFacetResponse(decoded);
-    });
+    }, "publicInspection.issues.facets.typeJsonp");
   }
 }
 
