@@ -20,4 +20,11 @@ describe('package documentation contract',()=>{
  test('traversal rejected',()=>{const t=texts();t.set('docs/USAGE.md',t.get('docs/USAGE.md')!+'\n[escape](../../secret.md)');expect(()=>validatePackageDocs(pkg,t,files())).toThrow(/Unresolved relative/);});
  test('main moving target rejected',()=>{const t=texts();t.set('README.md',t.get('README.md')!+'\n[stale](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/USAGE.md)');expect(()=>validatePackageDocs(pkg,t,files())).toThrow(/Version-ambiguous/);});
  test('empty exact doc fails closed',()=>{const t=texts();t.set('docs/USAGE.md','');expect(()=>validatePackageDocs(pkg,t,files())).toThrow(/Empty or missing/);});
+ test('CI and release use same package audit, no duplicated old leakage allowlist',()=>{
+  const ci=fs.readFileSync(path.join(root,'.github/workflows/ci.yml'),'utf8');
+  const release=fs.readFileSync(path.join(root,'.github/workflows/release.yml'),'utf8');
+  expect(ci).toContain('node scripts/release/audit-tarball.js "$TARBALL_NAME"');
+  expect(release.match(/node scripts\/release\/audit-tarball\.js/g)).toHaveLength(2);
+  expect(ci).not.toContain('DISALLOWED=$(grep');
+ });
 });

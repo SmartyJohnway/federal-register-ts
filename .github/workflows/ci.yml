@@ -148,13 +148,8 @@ jobs:
           echo "=== Tarball Contents ($TARBALL_NAME) ==="
           cat tarball_files.txt
 
-          DISALLOWED=$(grep -vE '^package/(package\.json|README\.md|LICENSE|dist/.*)' tarball_files.txt || true)
-          if [ -n "$DISALLOWED" ]; then
-            echo "ERROR: Disallowed files detected in tarball outside publication allowlist:"
-            echo "$DISALLOWED"
-            exit 1
-          fi
-          echo "Publication surface check: PASS (100% of files inside package/package.json, package/README.md, package/LICENSE, package/dist/**)"
+          # One publication contract shared with release qualification; do not duplicate an allowlist here.
+          node scripts/release/audit-tarball.js "$TARBALL_NAME"
 
       - name: Fresh exact-tarball consumer verification
         run: |
