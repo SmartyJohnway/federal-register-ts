@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.projections.json","files":["tests/types/observed-projections-negative.ts"],"include":[]}
