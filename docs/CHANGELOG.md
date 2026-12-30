@@ -23,3 +23,7 @@ This index distinguishes published releases from qualified but unpublished candi
 ## Earlier releases
 
 See the [original GitHub releases](https://github.com/SmartyJohnway/federal-register-ts/releases) and [npm version history](https://www.npmjs.com/package/federal-register-ts?activeTab=versions). The stable 1.1.0 [tag](https://github.com/SmartyJohnway/federal-register-ts/tree/v1.1.0) preserves its own historical source and documentation. This index does not rewrite earlier release records.
+
+## 1.2.0-rc.3 — local hardening candidate, not published
+- RFC HTTP-date compatibility, typed malformed Unicode query, safe-integer/own-data/nested-selector validation, credential-safe URL errors, effective URL Evidence admission and expanded recognizable sensitive-value heuristics.
+- Optional URL/body byte limits and strict base URL policy, decoder outcome diagnostics and documentation; preserve published RC.2 and stable 1.1.1 tags/artifacts. Exact candidate qualification is separate from publication.

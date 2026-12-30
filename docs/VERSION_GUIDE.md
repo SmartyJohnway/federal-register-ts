@@ -89,3 +89,6 @@ Research follows only qualifying, unmodified provider next links and stops at ex
 - No major version change is inferred from optional features. Any unavoidable incompatible contract requires a separate decision.
 
 [Stable API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/API_REFERENCE.md) · [Preview API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/API_REFERENCE.md) · [Preview usage](https://github.com/SmartyJohnway/federal-register-ts/blob/ba8bf9e1fdd02128878bc967d9296f3df42eafed/docs/USAGE.md) · [Changelog](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CHANGELOG.md).
+
+## Local 1.2.0-rc.3 candidate
+RC.2 is the published preview above. RC.3 is an isolated hardening candidate, not promoted to the registry. Consult package-bundled exact-version [transport documentation](TRANSPORT_RELIABILITY.md) in its own source/tag; root legacy CFR declarations are intentionally not widened pending separate compatibility adjudication.

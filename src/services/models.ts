@@ -93,6 +93,7 @@ export interface UnresolvedAgencyReference {
 
 export type AgencyReference = ResolvedAgencyReference | UnresolvedAgencyReference;
 
+/** Legacy compatibility declaration. Known wire mismatch: observed CFR part can be a string (e.g. "060"). Use observedProjections for new data-sensitive callers; do not assume arithmetic is safe without narrowing. A breaking type correction requires separate major-version adjudication. */
 export interface DocumentCfrReference {
   readonly title: number;
   readonly part: number | null;
@@ -372,6 +373,7 @@ export type DocumentSearchDefaultField =
   | "agencies"
   | "excerpts";
 
+/** Legacy default field-selection type, not a validated wire schema. Actual responses may both omit advertised fields and include excluded fields. Use observedProjections for optional known-field semantics. */
 export type DocumentShowDefaultField = Exclude<
   DocumentField,
   "explanation" | "not_received_for_publication" | "page_views" | "regulation_id_number_info"

@@ -1,9 +1,12 @@
+import {RequestValidationError} from '../../request/validation';
 import type {DecodedResponse} from '../transport';
 import {decodeResponseCaptured} from './decoded-text';
 import {parseRetryAfter,type ValidatedTransportPolicy} from '../policy';
-import {FederalRegisterTransportError,type TransportAttempt,type TransportStopReason,type DecodedTextDiagnostic} from '../reliability';
+import {FederalRegisterTransportError,FederalRegisterResponseLimitError,classifyHttpFailure,type TransportAttempt,type TransportStopReason,type DecodedTextDiagnostic} from '../reliability';
 import {attachTransportFailureDetails} from './failure-evidence';
 const now=()=>performance.now();
+/** Count UTF-8 bytes without allocating an extra full copy of the final URL. */
+function utf8Length(value:string):number{let n=0;for(const c of value){const p=c.codePointAt(0)!;n+=p<=0x7f?1:p<=0x7ff?2:p<=0xffff?3:4;}return n;}
 function elapsed(start:number){return Math.max(0,Math.round(now()-start));}
 const abortError=()=>new FederalRegisterTransportError('aborted');
 function checkAbort(signal?:AbortSignal){if(signal?.aborted)throw abortError();}
@@ -57,9 +60,10 @@ export async function executeWithPolicy<T>(
   fetchFn:typeof globalThis.fetch,url:string,policy:ValidatedTransportPolicy,finish:(decoded:DecodedResponse)=>T,
 ):Promise<T>{
   const start=now();const attempts:TransportAttempt[]=[];let stopReason:TransportStopReason='completed';let final:Captured|undefined;
-  const retry=policy.retry;const deadline=retry?start+retry.maxElapsedMs:undefined;
+  const retry=policy.retry;const deadline=retry?start+retry.maxElapsedMs:undefined;let finishing=false;
   try{
     checkAbort(policy.signal);
+    if(policy.maxRequestUrlBytes!==undefined&&utf8Length(url)>policy.maxRequestUrlBytes)throw new RequestValidationError('Encoded request URL exceeds configured byte limit.','transport.maxRequestUrlBytes');
     for(let attempt=1;;attempt++){
       const remaining=deadline===undefined?undefined:deadline-now();
       if(remaining!==undefined&&remaining<=0){if(final){stopReason='budget';break;}throw new FederalRegisterTransportError('budget');}
@@ -67,10 +71,10 @@ export async function executeWithPolicy<T>(
       const useSignal=policy.signal!==undefined||policy.timeoutMs!==undefined||remaining!==undefined;
       const limit=remaining===undefined?policy.timeoutMs:policy.timeoutMs===undefined?remaining:Math.min(remaining,policy.timeoutMs);
       const kind:TimeoutKind=remaining!==undefined&&(policy.timeoutMs===undefined||remaining<=policy.timeoutMs)?'budget':'timeout';
-      const work=async(signal?:AbortSignal):Promise<Captured>=>{const init:RequestInit|undefined=policy.headers?.length?{...(signal?{signal}:{}),headers:new Headers(policy.headers.map(x=>[x[0],x[1]] as [string,string])),redirect:"error"}:signal?{signal}:undefined;const response=init?await fetchFn(url,init):await fetchFn(url);if(signal?.aborted){try{void response.body?.cancel().catch(()=>{});}catch{/* best effort */}throw abortError();}const data=await decodeResponseCaptured(response);return {...data,headers:response.headers};};
+      const work=async(signal?:AbortSignal):Promise<Captured>=>{const init:RequestInit|undefined=policy.headers?.length?{...(signal?{signal}:{}),headers:new Headers(policy.headers.map(x=>[x[0],x[1]] as [string,string])),redirect:"error"}:signal?{signal}:undefined;const response=init?await fetchFn(url,init):await fetchFn(url);if(signal?.aborted){try{void response.body?.cancel().catch(()=>{});}catch{/* best effort */}throw abortError();}const data=await decodeResponseCaptured(response,policy.maxResponseBytes,signal);return {...data,headers:response.headers};};
       final=undefined;
       try{final=useSignal?await bounded(work,policy.signal,limit,kind):await work();}
-      catch(error){const outcome=error instanceof FederalRegisterTransportError?error.kind:'transport_failure';attempts.push(Object.freeze({attempt,elapsedMs:elapsed(attemptStart),outcome}));stopReason=outcome;throw error;}
+      catch(error){const outcome=error instanceof FederalRegisterTransportError?error.kind:error instanceof FederalRegisterResponseLimitError?'response_limit':'transport_failure';attempts.push(Object.freeze({attempt,elapsedMs:elapsed(attemptStart),outcome,...(error instanceof FederalRegisterResponseLimitError&&error.status!==null?{status:error.status}:{})}));stopReason=outcome;throw error;}
 
       const status=final.decoded.status;const row:TransportAttempt={attempt,status,elapsedMs:elapsed(attemptStart),outcome:'response'};
       if(!retry||!(status===429||status===503)){attempts.push(Object.freeze(row));stopReason=status>=200&&status<300?'completed':'not_retryable';break;}
@@ -84,10 +88,10 @@ export async function executeWithPolicy<T>(
       try{await delay(wait,policy.signal);checkAbort(policy.signal);}catch(error){final=undefined;stopReason=error instanceof FederalRegisterTransportError?error.kind:'transport_failure';throw error;}
     }
     if(!final)throw new FederalRegisterTransportError('budget');
-    return finish(final.decoded);
+    finishing=true;return finish(final.decoded);
   }catch(error){
     if(error instanceof FederalRegisterTransportError)stopReason=error.kind;
-    const details={attempts:Object.freeze(attempts.slice()),stopReason,elapsedMs:elapsed(start)};
+    const details={attempts:Object.freeze(attempts.slice()),stopReason,elapsedMs:elapsed(start),...(finishing?{operationOutcome:classifyHttpFailure(error).category}:{})};
     let headers:Readonly<Record<string,string>>|undefined;let preview:DecodedTextDiagnostic|undefined;
     try{if(policy.captureHeaders&&final)headers=headersEvidence(final.headers);}catch{/* optional evidence cannot replace original error */}
     try{if(policy.diagnosticPreviewChars!==undefined&&final)preview=await diagnostic(final.text,policy.diagnosticPreviewChars);}catch{/* optional evidence cannot replace original error */}

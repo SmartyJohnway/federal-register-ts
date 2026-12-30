@@ -259,9 +259,9 @@ export function validateStringArray(val: any, fieldName: string): string[] | und
 }
 
 export function validatePositiveInteger(val: any, fieldName: string): number {
-  if (typeof val !== "number" || !Number.isInteger(val) || val <= 0) {
+  if (typeof val !== "number" || !Number.isSafeInteger(val) || val <= 0) {
     throw new RequestValidationError(
-      `Field '${fieldName}' must be a positive integer (> 0). Received: ${JSON.stringify(val)}`,
+      `Field '${fieldName}' must be a positive safe integer (> 0). Received: ${JSON.stringify(val)}`,
       fieldName,
       val
     );
@@ -270,7 +270,7 @@ export function validatePositiveInteger(val: any, fieldName: string): number {
 }
 
 export function validatePageNumber(val: any, fieldName = "page"): number {
-  if (typeof val !== "number" || !Number.isInteger(val) || val < 1 || val > 50) {
+  if (typeof val !== "number" || !Number.isSafeInteger(val) || val < 1 || val > 50) {
     throw new RequestValidationError(
       `Field '${fieldName}' must be an integer between 1 and 50. Received: ${JSON.stringify(val)}`,
       fieldName,
@@ -281,7 +281,7 @@ export function validatePageNumber(val: any, fieldName = "page"): number {
 }
 
 export function validatePerPage(val: any, fieldName = "perPage"): number {
-  if (typeof val !== "number" || !Number.isInteger(val) || val < 1 || val > 2000) {
+  if (typeof val !== "number" || !Number.isSafeInteger(val) || val < 1 || val > 2000) {
     throw new RequestValidationError(
       `Field '${fieldName}' must be an integer between 1 and 2000. Received: ${JSON.stringify(val)}`,
       fieldName,
@@ -292,7 +292,7 @@ export function validatePerPage(val: any, fieldName = "perPage"): number {
 }
 
 export function validateExecutiveOrderCsvPerPage(val: any, fieldName = "perPage"): number {
-  if (typeof val !== "number" || !Number.isInteger(val) || val < 1 || val > 10000) {
+  if (typeof val !== "number" || !Number.isSafeInteger(val) || val < 1 || val > 10000) {
     throw new RequestValidationError(
       `Field '${fieldName}' for Executive Order CSV search must be an integer between 1 and 10000. Received: ${JSON.stringify(val)}`,
       fieldName,
@@ -391,6 +391,7 @@ export function validateDateCondition(cond: any, fieldName: string): DateConditi
       cond
     );
   }
+  validateUnknownKeys(cond,new Set(["is","year","gte","lte"]),fieldName);
   const hasIs = cond.is !== undefined;
   const hasYear = cond.year !== undefined;
   const hasGte = cond.gte !== undefined;
@@ -412,7 +413,7 @@ export function validateDateCondition(cond: any, fieldName: string): DateConditi
   if (hasIs) {
     validateIsoDateString(cond.is, `${fieldName}.is`);
   } else if (hasYear) {
-    if (typeof cond.year !== "number" || !Number.isInteger(cond.year) || cond.year < 1700 || cond.year > 2200) {
+    if (typeof cond.year !== "number" || !Number.isSafeInteger(cond.year) || cond.year < 1700 || cond.year > 2200) {
       throw new RequestValidationError(
         `Date condition '${fieldName}.year' must be an integer year between 1700 and 2200. Received: ${JSON.stringify(cond.year)}`,
         `${fieldName}.year`,
@@ -441,7 +442,8 @@ export function validateCfrCondition(cond: any, fieldName = "cfr"): CfrCondition
       cond
     );
   }
-  if (cond.title === undefined || typeof cond.title !== "number" || !Number.isInteger(cond.title) || cond.title < 1 || cond.title > 50) {
+  validateUnknownKeys(cond,new Set(["title","part"]),fieldName);
+  if (cond.title === undefined || typeof cond.title !== "number" || !Number.isSafeInteger(cond.title) || cond.title < 1 || cond.title > 50) {
     throw new RequestValidationError(
       `CFR title must be an integer between 1 and 50. Received: ${JSON.stringify(cond.title)}`,
       `${fieldName}.title`,
@@ -450,7 +452,7 @@ export function validateCfrCondition(cond: any, fieldName = "cfr"): CfrCondition
   }
   if (cond.part !== undefined) {
     if (typeof cond.part === "number") {
-      if (!Number.isInteger(cond.part) || cond.part < 0) {
+      if (!Number.isSafeInteger(cond.part) || cond.part < 0) {
         throw new RequestValidationError(
           `CFR part must be a non-negative integer. Received: ${JSON.stringify(cond.part)}`,
           `${fieldName}.part`,
@@ -466,9 +468,10 @@ export function validateCfrCondition(cond: any, fieldName = "cfr"): CfrCondition
           cond.part
         );
       }
-      const start = parseInt(rangeMatch[1], 10);
-      const end = parseInt(rangeMatch[2], 10);
-      if (start > end) {
+      // Compare decimal strings without lossy Number conversion; preserve wire spelling.
+      const start = rangeMatch[1].replace(/^0+(?=\d)/,"");
+      const end = rangeMatch[2].replace(/^0+(?=\d)/,"");
+      if (start.length>end.length||(start.length===end.length&&start>end)) {
         throw new RequestValidationError(
           `CFR part range start (${start}) cannot exceed end (${end}).`,
           `${fieldName}.part`,
@@ -494,6 +497,7 @@ export function validateNearCondition(cond: any, fieldName = "near"): NearCondit
       cond
     );
   }
+  assertOwnRequestData(cond,fieldName);
   const allowedNearKeys = new Set(["location", "within"]);
   for (const key of Object.keys(cond)) {
     if (!allowedNearKeys.has(key)) {
@@ -506,7 +510,7 @@ export function validateNearCondition(cond: any, fieldName = "near"): NearCondit
   }
   validateNonBlankString(cond.location, `${fieldName}.location`);
   if (cond.within !== undefined) {
-    if (typeof cond.within !== "number" || !Number.isInteger(cond.within) || cond.within < 1 || cond.within > 200) {
+    if (typeof cond.within !== "number" || !Number.isSafeInteger(cond.within) || cond.within < 1 || cond.within > 200) {
       throw new RequestValidationError(
         `NearCondition 'within' must be an integer between 1 and 200 miles. Received: ${JSON.stringify(cond.within)}`,
         `${fieldName}.within`,
@@ -590,9 +594,9 @@ export function validatePositiveIntegerArrayFilter(
   if (arr.length === 0) return [];
   for (let i = 0; i < arr.length; i++) {
     const item = arr[i];
-    if (typeof item !== "number" || !Number.isInteger(item) || item <= 0) {
+    if (typeof item !== "number" || !Number.isSafeInteger(item) || item <= 0) {
       throw new RequestValidationError(
-        `Elements of array '${fieldName}' must be positive integers (> 0). Received at index ${i}: ${JSON.stringify(item)}`,
+        `Elements of array '${fieldName}' must be positive safe integers (> 0). Received at index ${i}: ${JSON.stringify(item)}`,
         fieldName,
         arr
       );
@@ -743,6 +747,26 @@ export function validateDocumentTypeCodes(types: any, fieldName = "types"): read
   return types as readonly DocumentTypeCode[];
 }
 
+/** Request parameters are own enumerable data records; reject ambiguous JS object shapes before wire. */
+export function assertOwnRequestData(value:unknown,context:string):void{
+  const active=new WeakSet<object>();const seen=new WeakSet<object>();
+  const stack:{v:unknown;exit?:boolean}[]=[{v:value}];
+  const bad=():never=>{throw new RequestValidationError("Request parameters must use plain own enumerable data, dense arrays and no inherited/accessor/symbol/cyclic values.",context);};
+  while(stack.length){const {v,exit}=stack.pop()!;
+    if(typeof v==="function"||typeof v==="symbol"||typeof v==="bigint")bad();
+    if(v===null||typeof v!=="object")continue;
+    if(exit){active.delete(v);seen.add(v);continue;}if(active.has(v))bad();if(seen.has(v))continue;
+    const array=Array.isArray(v),proto=Object.getPrototypeOf(v);
+    if(array?proto!==Array.prototype:proto!==Object.prototype&&proto!==null)bad();
+    for(const k in v)if(!Object.prototype.hasOwnProperty.call(v,k))bad();
+    const keys=Reflect.ownKeys(v);if(array&&keys.length!==v.length+1)bad();
+    active.add(v);stack.push({v,exit:true});
+    for(const k of keys){if(array&&k==="length")continue;if(typeof k!=="string"||(array&&(!/^(0|[1-9]\d*)$/.test(k)||Number(k)>=v.length)))bad();
+      const d=Object.getOwnPropertyDescriptor(v,k);if(!d||!d.enumerable||!("value" in d))bad();stack.push({v:d!.value});
+    }
+  }
+}
+
 export function validateRequiredParams(params: any, contextName: string): void {
   if (params === undefined || params === null || typeof params !== "object" || Array.isArray(params)) {
     throw new RequestValidationError(
@@ -751,6 +775,7 @@ export function validateRequiredParams(params: any, contextName: string): void {
       params
     );
   }
+  assertOwnRequestData(params,contextName);
 }
 
 export function validateUnknownKeys(
@@ -762,6 +787,9 @@ export function validateUnknownKeys(
   if (typeof obj !== "object" || obj === null || Array.isArray(obj)) {
     return;
   }
+  assertOwnRequestData(obj,contextName);
+  for(const key of allowedKeys)if(key in obj&&!Object.prototype.hasOwnProperty.call(obj,key))throw new RequestValidationError("Inherited request key rejected.",key);
+  if(allowCallback&&"callback" in obj&&!Object.prototype.hasOwnProperty.call(obj,"callback"))throw new RequestValidationError("Inherited callback rejected.","callback");
   for (const key of Object.keys(obj)) {
     if (!allowedKeys.has(key)) {
       if (allowCallback && key === "callback") {

@@ -168,9 +168,8 @@ export class QuerySerializer {
     if (entries.length === 0) return "";
     return entries
       .map((entry) => {
-        const encodedKey = encodeURIComponent(entry.key);
-        const encodedVal = encodeURIComponent(entry.value);
-        return encodedKey + "=" + encodedVal;
+        try { return encodeURIComponent(entry.key) + "=" + encodeURIComponent(entry.value); }
+        catch (error) { if (!(error instanceof URIError)) throw error; throw new RequestValidationError("Query parameter must be a valid Unicode string.", "query"); }
       })
       .join("&");
   }
@@ -536,6 +535,7 @@ export class QuerySerializer {
     validateRequiredParams(params, "DocumentCitationFindParams");
     validateUnknownKeys(params, DOCUMENT_CITATION_FIND_PARAMS_KEYS, "DocumentCitationFindParams", true);
     validateRequiredParams(params.citation, "DocumentCitationFindParams.citation");
+    validateUnknownKeys(params.citation,new Set(["volume","page"]),"citation");
     validatePositiveInteger(params.citation.volume, "citation.volume");
     validatePositiveInteger(params.citation.page, "citation.page");
     const entries: SerializedQueryEntry[] = [];
@@ -558,6 +558,7 @@ export class QuerySerializer {
     validateUnknownKeys(params, DOCUMENT_CITATION_FIND_MANY_PARAMS_KEYS, "DocumentCitationFindManyParams", true);
     const citations = validateNonEmptyArray<FederalRegisterCitation>(params.citations, "citations");
     const formatted = citations.map((c) => {
+      validateRequiredParams(c,"citation");validateUnknownKeys(c,new Set(["volume","page"]),"citation");
       validatePositiveInteger(c.volume, "citation.volume");
       validatePositiveInteger(c.page, "citation.page");
       return c.volume + "/" + c.page;
@@ -857,6 +858,8 @@ export class QuerySerializer {
         "publicationDate.gte"
       );
     }
+    validateRequiredParams(params.publicationDate,"publicationDate");
+    validateUnknownKeys(params.publicationDate,new Set(["gte"]),"publicationDate");
     validateIsoDateString(params.publicationDate.gte, "publicationDate.gte");
     return [{ key: "conditions[publication_date][gte]", value: params.publicationDate.gte }];
   }
@@ -872,6 +875,8 @@ export class QuerySerializer {
         "publicationDate.is"
       );
     }
+    validateRequiredParams(params.publicationDate,"publicationDate");
+    validateUnknownKeys(params.publicationDate,new Set(["is"]),"publicationDate");
     validateIsoDateString(params.publicationDate.is, "publicationDate.is");
     return [{ key: "conditions[publication_date][is]", value: params.publicationDate.is }];
   }

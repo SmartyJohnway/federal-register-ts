@@ -7,7 +7,7 @@
 ## 安裝
 
 ```bash
-npm install federal-register-ts
+npm install --ignore-scripts ./federal-register-ts-1.2.0-rc.3.tgz
 ```
 
 ---
@@ -189,8 +189,10 @@ async function safeSearch() {
 
 
 ## 1.2 候選版選用能力
-現有 `FederalRegisterClient` 預設行為、既有泛型及錯誤類型維持相容；新增能力須明確選用。參考 [欄位投影](OBSERVED_PROJECTIONS.md)、[結構驗證](RESPONSE_VALIDATION.md)、[傳輸韌性](TRANSPORT_RELIABILITY.md)、[Evidence V1／Research](EVIDENCE_RESEARCH.md)。缺少欄位與 `null` 不同，HTTP 404 不等於文件語意不存在，研究結果僅限實際觀察範圍，不能當成政府已核定的結論。候選版必須使用確切驗證 tarball，不代表已正式上架 npm。
+現有 `FederalRegisterClient` 預設行為、既有泛型及錯誤類型維持相容；新增能力須明確選用。參考 [欄位投影](OBSERVED_PROJECTIONS.md)、[結構驗證](RESPONSE_VALIDATION.md)、[傳輸韌性](TRANSPORT_RELIABILITY.md)、[Evidence V1／Research](EVIDENCE_RESEARCH.md)。缺少欄位與 `null` 不同，HTTP 404 不等於文件語意不存在，研究結果僅限實際觀察範圍，不能當成政府已核定的結論。本文件適用 1.2.0-rc.3，驗證時使用精確 tarball；確認該版已公開後才可使用 npm install federal-register-ts@1.2.0-rc.3。rc.2 已公開為預覽版，rc.3 不假定已上架。穩定使用者維持 1.1.1。
 
 ### URL 憑證與 JSONP
 
 請使用不含帳密或秘密的 baseUrl。自訂 legacy fetch 可能接收到原始 URL userinfo；標準 Fetch/Request 會拒絕，Evidence 遮蔽並不代表呼叫端記錄及歷史 raw error 已遮蔽。JSONP 預設回傳未驗證原始字串，不執行；structural 模式驗證 wrapper 與 JSON 仍回傳字串，safe 模式另驗證 callback 名稱。禁止執行上游 JSONP。分頁准入與界線見 [Evidence/Research](EVIDENCE_RESEARCH.md)。
+
+RC.3 的 byte 限制、嚴格 URL、診斷與錯誤類別請參考 [傳輸韌性](TRANSPORT_RELIABILITY.md)。舊版 CFR part 型別保留既有相容契約，不能推論政府實際資料必為數字；新程式應使用 [觀察型別投影](OBSERVED_PROJECTIONS.md)。

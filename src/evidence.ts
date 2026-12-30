@@ -1,3 +1,4 @@
+import {parseHttpDate} from './core/internal/http-date';
 /** Optional versioned evidence contract; the legacy SDK does not depend on this module. */
 export type EvidenceJson=null|boolean|number|string|readonly EvidenceJson[]|{readonly [key:string]:EvidenceJson};
 export const EVIDENCE_SCHEMA_VERSION=1 as const;
@@ -32,7 +33,7 @@ function sanitize(raw:string,origin:string,publicValues:boolean):EvidenceUrl{
   const reasons=new Set<string>();const approved=u.origin===origin;if(!approved)reasons.add('origin_path_redacted');if(u.username||u.password)reasons.add('userinfo');if(raw.includes('#'))reasons.add('fragment');
   const preFragment=raw.split('#',1)[0],q=preFragment.indexOf('?');const rawQuery=q<0?'':preFragment.slice(q+1);const parts:EvidenceQueryPart[]=[];const rebuilt:string[]=[];
   for(const part of q>=0&&rawQuery!==''?rawQuery.split('&'):[]){const eq=part.indexOf('=');const key=eq<0?part:part.slice(0,eq);const value=eq<0?null:part.slice(eq+1);let decoded='';try{decoded=decodeURIComponent(key.replace(/\+/g,' '));}catch{/* unknown key */}
-    const known=safeKey.test(decoded);const opaqueCursor=decoded.toLowerCase()===`cursor`;const sensitive=sensitiveKey.test(decoded);let decodedValue='';try{decodedValue=decodeURIComponent((value??'').replace(/\+/g,' '));}catch{/* malformed value remains non-exact */}const sensitiveValue=/(?:\bbearer\s+\S+|\b(?:password|token|api[_-]?key|secret|authorization)\s*[:=]\s*\S+|\b(?:ghp_|github_pat_|npm_|sk-)[A-Za-z0-9_-]{8,}|\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)/i.test(decodedValue);const keyOut=known?key:'%5BREDACTED%5D';const allow=approved&&publicValues&&known&&!sensitive&&!opaqueCursor&&!sensitiveValue;
+    const known=safeKey.test(decoded);const opaqueCursor=decoded.toLowerCase()===`cursor`;const sensitive=sensitiveKey.test(decoded);let decodedValue='',malformedValue=false;try{decodedValue=decodeURIComponent((value??'').replace(/\+/g,' '));}catch{malformedValue=true;reasons.add('malformed_query_value');}const sensitiveValue=/(?:\b(?:bearer|basic)\s+\S+|\b(?:password|passwd|token|api[_-]?key|secret|authorization|client[_-]?secret|access[_-]?token|refresh[_-]?token|id[_-]?token|session[_-]?id|credential|cookie)\s*[:=]\s*\S+|\b(?:ghp_|github_pat_|npm_|sk-)[A-Za-z0-9_-]{8,}|\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)/i.test(decodedValue);const keyOut=known?key:'%5BREDACTED%5D';const allow=approved&&publicValues&&known&&!sensitive&&!opaqueCursor&&!sensitiveValue&&!malformedValue;
     if(!allow||!known)reasons.add(sensitive?'sensitive_query_key':sensitiveValue?'sensitive_query_value':opaqueCursor?'opaque_cursor':!known?'unknown_query_key':'query_value_redacted');
     const valueOut=allow?value:null;parts.push(freeze({rawKey:keyOut,rawValue:valueOut,omittedEquals:eq<0,redacted:!allow||!known}));rebuilt.push(keyOut+(eq<0?'':`=${allow?value??'':'%5BREDACTED%5D'}`));
   }
@@ -44,7 +45,7 @@ function selectedHeaders(headers:Headers):Readonly<Record<string,string>>{
   const out:Record<string,string>={};try{
     const media=headers.get('content-type')?.split(';')[0].trim().toLowerCase();if(media&&media.length<=100&&/^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+$/.test(media))out['content-type']=media;
 
-    for(const k of ['date','retry-after']){const s=headers.get(k)?.trim();if(s&&s.length<=64&&((k==='retry-after'&&/^\d{1,15}$/.test(s))||(Number.isFinite(Date.parse(s))&&new Date(s).toUTCString()===s)))out[k]=s;}
+    for(const k of ['date','retry-after']){const s=headers.get(k)?.trim();if(s&&s.length<=64&&((k==='retry-after'&&/^\d+$/.test(s)&&Number.isSafeInteger(Number(s))&&Number(s)<=Math.floor(Number.MAX_SAFE_INTEGER/1000))||parseHttpDate(s,Date.now())!==undefined))out[k]=s;}
     for(const k of ['ratelimit-limit','ratelimit-remaining','ratelimit-reset','x-ratelimit-limit','x-ratelimit-remaining','x-ratelimit-reset']){const v=headers.get(k);if(v&&/^\d{1,15}$/.test(v))out[k]=v;}
   }catch{/* optional evidence cannot alter original response */}return freeze(out);
 }
@@ -99,7 +100,7 @@ export function createEvidenceFetch(fetchFn:typeof globalThis.fetch,options:Evid
 
       if(captureBody){
         let approved=false;try{approved=new URL(raw).origin===origin&&(!response.url||new URL(response.url).origin===origin);}catch{/* unapproved */}
-        const sensitive=hasCredentials(input,init)||requested.redactions.includes('sensitive_query_key')||requested.redactions.includes('sensitive_query_value')||requested.redactions.includes('unknown_query_key')||effective?.redactions.includes('sensitive_query_key')||effective?.redactions.includes('sensitive_query_value')||effective?.redactions.includes('unknown_query_key');
+        const denied=new Set(['userinfo','sensitive_query_key','sensitive_query_value','unknown_query_key','malformed_query_value']);const sensitive=hasCredentials(input,init)||requested.redactions.some(x=>denied.has(x))||effective?.redactions.some(x=>denied.has(x));
         if(sensitive)captured={body:unavailable('SENSITIVE_REQUEST'),parseState:'NOT_OBSERVED'};else if(!approved)captured={body:unavailable('ORIGIN_NOT_APPROVED'),parseState:'NOT_OBSERVED'};else {const cap=Math.min(max,Math.max(0,maxTotal-retained-reserved));reserved+=cap;try{captured=await readBody(response,cap,ms,captureSignal(input,init));if(captured.body.kind==='captured')retained+=captured.body.bytes;}finally{reserved-=cap;}}
       }
       if(captured.body.kind!=='captured')limitations.push('Original response body bytes not retained');else limitations.push('Caller opted into public response body capture; body is exact and not content-redacted');

@@ -39,6 +39,8 @@ export interface FederalRegisterClientOptions {
   readonly transport?: FederalRegisterTransportPolicy;
   /** Reject unknown own keys, symbols and inherited options only when enabled. */
   readonly strictOptions?: boolean;
+  /** Opt-in canonical credential-free base URL and same-origin opaque navigation. */
+  readonly baseUrlPolicy?: "strict";
   /** Select a conservative ASCII JavaScript member-path callback grammar. */
   readonly jsonpCallbackValidation?: "safe";
 }
@@ -51,48 +53,15 @@ const DEFAULT_BASE_URL = "https://www.federalregister.gov/api/v1";
 
 import { RequestValidationError } from "../request/validation";
 
-function validateBaseUrl(url: any): string {
-  if (url === undefined) {
-    return DEFAULT_BASE_URL;
-  }
-  if (typeof url !== "string") {
-    throw new RequestValidationError(
-      `baseUrl option must be a valid http or https absolute URL string. Received: ${JSON.stringify(url)}`,
-      "baseUrl",
-      url
-    );
-  }
-  const trimmed = url.trim();
-  if (trimmed === "") {
-    throw new RequestValidationError(
-      `baseUrl option cannot be empty or whitespace. Received: ${JSON.stringify(url)}`,
-      "baseUrl",
-      url
-    );
-  }
-  let parsed: URL;
-  try {
-    parsed = new URL(trimmed);
-  } catch {
-    throw new RequestValidationError(
-      `baseUrl option must be a valid absolute URL. Received: ${JSON.stringify(url)}`,
-      "baseUrl",
-      url
-    );
-  }
-  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-    throw new RequestValidationError(
-      `baseUrl protocol must be http: or https:. Received: ${parsed.protocol}`,
-      "baseUrl",
-      url
-    );
-  }
-  if (trimmed.includes("?") || trimmed.includes("#")) {
-    throw new RequestValidationError(
-      `baseUrl cannot contain query parameters or fragments. Received: ${JSON.stringify(url)}`,
-      "baseUrl",
-      url
-    );
+function validateBaseUrl(url: unknown, strict=false): string {
+  if (url === undefined) return DEFAULT_BASE_URL;
+  const bad=(message:string):never=>{throw new RequestValidationError(message,"baseUrl");};
+  if(typeof url!=="string"||!url.trim())return bad("baseUrl must be a nonempty HTTP(S) absolute URL string.");
+  const trimmed=url.trim();let parsed:URL;try{parsed=new URL(trimmed);}catch{return bad("baseUrl must be a valid absolute URL.");}
+  if(parsed.protocol!=="http:"&&parsed.protocol!=="https:")return bad("baseUrl protocol must be HTTP or HTTPS.");
+  if(trimmed.includes("?")||trimmed.includes("#"))return bad("baseUrl cannot contain query parameters or fragments.");
+  if(strict){const canonical=parsed.origin+parsed.pathname;const authority=/^https?:\/\/([^/]+)/.exec(trimmed)?.[1];
+    if(url!==trimmed||parsed.username||parsed.password||!authority||authority.includes("@")||/[\u0000-\u0020\u007f\\]/.test(trimmed)||/%(?![0-9a-fA-F]{2})/.test(trimmed)||(trimmed!==canonical&&!(parsed.pathname==="/"&&trimmed===parsed.origin)))return bad("Strict baseUrl requires a canonical credential-free HTTP(S) URL.");
   }
   return trimmed.replace(/\/+$/, "");
 }
@@ -194,17 +163,20 @@ export class FederalRegisterClient {
       );
     }
 
+    if(options&&Object.getOwnPropertyDescriptor(options,"strictOptions")&&!Object.prototype.hasOwnProperty.call(Object.getOwnPropertyDescriptor(options,"strictOptions"),"value"))throw new RequestValidationError("strictOptions must be an own data option","strictOptions");
     if(options?.strictOptions!==undefined&&typeof options.strictOptions!=="boolean")throw new RequestValidationError("strictOptions must be boolean","strictOptions",undefined);
     if(options?.strictOptions){
-      const proto=Object.getPrototypeOf(options);const allowed=["baseUrl","fetch","responseValidation","transport","strictOptions","jsonpCallbackValidation"];
-      if((proto!==Object.prototype&&proto!==null)||Reflect.ownKeys(options).some(k=>typeof k!=="string"||!allowed.includes(k)))throw new RequestValidationError("strictOptions rejects unknown or inherited client options","options",undefined);
+      const proto=Object.getPrototypeOf(options);const allowed=["baseUrl","fetch","responseValidation","transport","strictOptions","jsonpCallbackValidation","baseUrlPolicy"];
+      if((proto!==Object.prototype&&proto!==null)||Reflect.ownKeys(options).some(k=>{const d=Object.getOwnPropertyDescriptor(options,k);return typeof k!=="string"||!allowed.includes(k)||!d?.enumerable||!("value" in d);}))throw new RequestValidationError("strictOptions rejects unknown or inherited client options","options",undefined);
     }
     if(options?.jsonpCallbackValidation!==undefined&&options.jsonpCallbackValidation!=="safe")throw new RequestValidationError("jsonpCallbackValidation must be safe","jsonpCallbackValidation",undefined);
     const transport=validateTransportPolicy(options?.transport);
     if (options?.responseValidation !== undefined && options.responseValidation !== "structural") {
       throw new RequestValidationError("responseValidation must be structural when specified", "responseValidation", options.responseValidation);
     }
-    const baseUrl = validateBaseUrl(options?.baseUrl);
+    if(options?.baseUrlPolicy!==undefined&&options.baseUrlPolicy!=="strict")throw new RequestValidationError("baseUrlPolicy must be strict","baseUrlPolicy");
+    if(options?.baseUrlPolicy==="strict"&&options.baseUrl!==undefined&&!Object.prototype.hasOwnProperty.call(options,"baseUrl"))throw new RequestValidationError("Strict baseUrl must be an own option","baseUrl");
+    const baseUrl = validateBaseUrl(options?.baseUrl,options?.baseUrlPolicy==="strict");
     const fetchFn = validateFetchFn(options?.fetch);
 
     this.#baseUrl = baseUrl;
@@ -213,7 +185,7 @@ export class FederalRegisterClient {
     // Register this instance's transport in the internal runtime bridge.
     // The runtime closure captures baseUrl and fetchFn by value —
     // no process-global mutable state is involved.
-    initializeClientRuntime(this, { baseUrl, fetch: fetchFn, responseValidation: options?.responseValidation, transport, jsonpCallbackValidation: options?.jsonpCallbackValidation });
+    initializeClientRuntime(this, { baseUrl, fetch: fetchFn, responseValidation: options?.responseValidation, transport, jsonpCallbackValidation: options?.jsonpCallbackValidation, strictUrl: options?.baseUrlPolicy==="strict" });
 
     // Initialize core resource service namespaces bound to this client instance
     this.documents = new DocumentsService(this);

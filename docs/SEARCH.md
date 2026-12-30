@@ -118,7 +118,7 @@ The SDK implements RFC 3986 compliant query serialization matching upstream Rail
    ```text
    conditions[publication_date][gte]=2024-01-01&conditions[publication_date][lte]=2024-01-31
    ```
-3. **No Mixed Scalar/Array Forms:** Empty or undefined parameters are omitted from query strings; parameters are never emitted in contradictory scalar and array formats.
+3. **No Mixed Scalar/Array Forms:** Undefined values and empty arrays are omitted; an explicit empty term is serialized as an empty scalar value. Parameters are never emitted in contradictory scalar and array formats. RC.3 rejects inherited/non-data request fields and unknown nested selector keys rather than silently ignoring them.
 
 ---
 

@@ -9,7 +9,7 @@ Independent, type-safe TypeScript SDK for the [FederalRegister.gov](https://www.
 
 ## Live Demo
 
-Interactive browser showcase and API developer workbench:
+Interactive browser showcase and API developer workbench (separate deployment, not proof of the installed SDK version):
 
 👉 **[https://federal-register-ts.netlify.app](https://federal-register-ts.netlify.app)**
 
@@ -17,16 +17,16 @@ Interactive browser showcase and API developer workbench:
 
 ## Installation
 
-This package documentation targets exact version `1.2.0-rc.2`.
+This package documentation targets exact version `1.2.0-rc.3`.
 
 For independent qualification, obtain the exact reviewed tarball and verify its SHA-256 against the qualification receipt before installing:
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-1.2.0-rc.2.tgz
+npm install --ignore-scripts ./federal-register-ts-1.2.0-rc.3.tgz
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-The version must be `1.2.0-rc.2`. The candidate is not assumed to exist in the public registry. Only after verifying that this exact version is published may you install it via `npm install federal-register-ts@1.2.0-rc.2`. An unpinned install or mutable dist-tag may select a different version and is not candidate qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
+The version must be `1.2.0-rc.3`. The candidate is not assumed to exist in the public registry. Only after verifying that this exact version is published may you install it via `npm install federal-register-ts@1.2.0-rc.3`. An unpinned install or mutable dist-tag may select a different version and is not candidate qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
 
 ---
 
@@ -38,14 +38,14 @@ The version must be `1.2.0-rc.2`. The candidate is not assumed to exist in the p
 - **Multi-Lookup Partial Success:** Tolerant multi-document lookup handling where existing items resolve cleanly and missing IDs are safely returned in `errors.not_found`.
 - **Structured Error Hierarchy:** Client validation throws `RequestValidationError` (extending `Error` directly). HTTP errors preserve status and response-body evidence in the `FederalRegisterError` family. An upstream HTML 404 may be a `FederalRegisterRawResponseError`; specialized classes require their matching response shapes. HTTP 404 alone does not establish a resource's legal or semantic absence. See the API Reference for error and native fetch behavior.
 - **JSONP Companion Methods:** 44 of 54 canonical operations support JSONP companion methods (`*Jsonp`); the 10 excluded operations are CSV, RSS, `clippings.current`, and `topics.list`. JSONP methods return raw strings, never execute them; opt-in structural validation checks the matching wrapper and JSON before returning the string.
-- **Optional reliability & evidence:** In 1.2, explicit `responseValidation`, `transport`, `strictOptions` and `jsonpCallbackValidation` are additive. Default behavior remains the legacy contract (single fetch, no automatic retries, original error classes). Optional `dist/projections`, `dist/validation`, `dist/reliability`, `dist/evidence` and `dist/research` entrypoints provide observed field inference, structural validation, bounded transport, provenance and guarded provider pagination. See [usage](docs/USAGE.md) and [evidence/research](docs/EVIDENCE_RESEARCH.md).
+- **Optional reliability & evidence:** In 1.2, explicit `responseValidation`, `transport`, `strictOptions` and `jsonpCallbackValidation` are additive. Default transport for valid legacy inputs remains single-fetch with original error hierarchy and no byte caps; RC.3 rejects unsafe integers, inherited/non-data request parameters and unknown nested selector keys. Optional `dist/projections`, `dist/validation`, `dist/reliability`, `dist/evidence` and `dist/research` entrypoints provide observed field inference, structural validation, bounded transport, provenance and guarded provider pagination. See [usage](docs/USAGE.md) and [evidence/research](docs/EVIDENCE_RESEARCH.md).
 - **Modern Runtime Support:** Node.js 22 LTS and 24 LTS are the supported CI matrix. TypeScript compatibility is tested at exact compiler points `5.0.4` through `7.0.2`.
 
 ---
 
 ## 1.2 compatibility notes
 
-The optional HTTP 404 classifier is `isHttpNotFound` in `federal-register-ts/dist/reliability` (not `isHttp404`). It describes observed HTTP status, not legal or semantic absence. Version 1.2.0-rc.2 corrects package documentation delivery and qualification checks; the SDK runtime and type declarations are unchanged from rc.1.
+The optional HTTP 404 classifier is `isHttpNotFound` in `federal-register-ts/dist/reliability` (not `isHttp404`). It describes observed HTTP status, not legal or semantic absence. Version 1.2.0-rc.3 hardens input validation, Retry-After HTTP-date handling, sensitive diagnostics and Evidence admission, with optional request/response byte limits and strict URL policy.
 
 ## Quick Start
 

@@ -73,6 +73,7 @@ interface ClientRuntimeConfig {
   readonly responseValidation?: "structural";
   readonly transport?: ValidatedTransportPolicy;
   readonly jsonpCallbackValidation?: "safe";
+  readonly strictUrl?: boolean;
 }
 
 /**
@@ -91,7 +92,20 @@ export function initializeClientRuntime(
     throw new Error("Client runtime already initialized");
   }
 
-  const { baseUrl, fetch: fetchFn, responseValidation, transport, jsonpCallbackValidation } = config;
+  const { baseUrl, fetch: rawFetch, responseValidation, transport, jsonpCallbackValidation, strictUrl } = config;
+  const strictCheck=(url:string):URL=>{
+    const bad=()=>new RequestValidationError("Strict URL policy rejected noncanonical or cross-origin navigation.","url");
+    let u:URL;try{u=new URL(url);}catch{throw bad();}
+    if(u.origin!==new URL(baseUrl).origin||u.username||u.password||u.hash||/[\u0000-\u0020\u007f\\]/.test(url)||/%(?![0-9a-fA-F]{2})/.test(url)||url.split("?",1)[0]!==u.origin+u.pathname)throw bad();
+    return u;
+  };
+  const fetchFn:typeof globalThis.fetch=strictUrl?async(input,init)=>{
+    const raw=typeof input==="string"?input:input instanceof URL?input.href:input.url;
+    const wanted=strictCheck(raw);const response=await rawFetch(input,{...init,redirect:"error"});
+    try{if(response.redirected||(response.url&&strictCheck(response.url).href!==wanted.href))throw new RequestValidationError("Strict URL policy rejected unexpected effective URL.","url");}
+    catch(error){try{void response.body?.cancel().catch(()=>{});}catch{/* best effort */}throw error;}
+    return response;
+  }:rawFetch;
 
   const runtime: InternalClientRuntime = {
     jsonpCallbackValidation,
