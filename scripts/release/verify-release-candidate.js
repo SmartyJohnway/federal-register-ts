@@ -13,12 +13,18 @@ function parseArgs(args) {
 
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
-    if (arg === '--target-version' && i + 1 < args.length) {
-      options.targetVersion = args[++i];
-    } else if (arg === '--dist-tag' && i + 1 < args.length) {
-      options.distTag = args[++i];
+    if (arg === '--target-version' || arg === '--dist-tag') {
+      const key = arg === '--target-version' ? 'targetVersion' : 'distTag';
+      const value = args[++i];
+      if (options[key] !== null || typeof value !== 'string' || !value || value.trim() !== value || value.startsWith('--')) {
+        throw new Error('Duplicate or missing argument: ' + arg);
+      }
+      options[key] = value;
     } else if (arg === '--allow-dirty') {
-      options.allowDirty = true;
+      if (options.allowDirty) throw new Error('Duplicate argument: ' + arg);
+      options.allowDirty = true; // historical compatibility; no Git cleanliness claim
+    } else {
+      throw new Error('Unknown argument: ' + arg);
     }
   }
 
@@ -40,7 +46,10 @@ function main() {
   }
 
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-  const options = parseArgs(process.argv.slice(2));
+  let options;
+  try { options = parseArgs(process.argv.slice(2)); } catch (error) {
+    console.error(error.message); process.exit(1);
+  }
 
   console.log('=== Release Candidate Verification ===');
   console.log(`Package Name:    ${pkg.name}`);

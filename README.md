@@ -29,10 +29,7 @@ Or install the release candidate:
 npm install federal-register-ts@rc
 ```
 
-| Release Channel | Version | npm Dist-Tag |
-|---|---|---|
-| **Stable (Latest)** | `1.1.0` | `latest` |
-| **Release Candidate** | `1.1.0-rc.3` | `rc` |
+This package targets version `1.1.1`. Registry tags are independently managed; query the actual current tag values with `npm view federal-register-ts dist-tags --json`. Installing by explicit version is recommended when reproducing a study.
 
 ---
 
@@ -44,7 +41,7 @@ npm install federal-register-ts@rc
 - **Multi-Lookup Partial Success:** Tolerant multi-document lookup handling where existing items resolve cleanly and missing IDs are safely returned in `errors.not_found`.
 - **Structured Error Hierarchy:** Client validation throws `RequestValidationError` (extending `Error` directly). HTTP errors preserve status and response-body evidence in the `FederalRegisterError` family. An upstream HTML 404 may be a `FederalRegisterRawResponseError`; specialized classes require their matching response shapes. HTTP 404 alone does not establish a resource's legal or semantic absence. See the API Reference for error and native fetch behavior.
 - **JSONP Companion Methods:** 44 of 54 canonical operations support JSONP companion methods (`*Jsonp`); the 10 excluded operations are CSV, RSS, `clippings.current`, and `topics.list`.
-- **Modern Runtime Support:** Verified in CI on Node.js 22 LTS and 24 LTS on `ubuntu-latest`. Verified against exact TypeScript compiler points `5.0.4` through `7.0.2`.
+- **Modern Runtime Support:** Node.js 22 LTS and 24 LTS are the supported CI matrix. TypeScript compatibility is tested at exact compiler points `5.0.4` through `7.0.2`.
 
 ---
 
