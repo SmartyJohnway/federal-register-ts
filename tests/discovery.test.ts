@@ -67,6 +67,12 @@ const citCases:[unknown,typeof single|typeof batch,CitationOutcomeState,Citation
 ];
 describe('Discovery citation — all evidence preserved',()=>{
   test.each(['91 FR 69532',' 91 fr 69532\t','91 fR\t69532'])('parse %s',s=>expect(parse(s)).toEqual(q));
+  test('parser returns a fresh mutable core request and analysis copies it',()=>{
+    const a=parse('91 FR 69532');a.page=69533;expect(a.page).toBe(69533);
+    expect(parse('91 FR 69532').page).toBe(69532);
+    const result=cite({count:0,results:[]},a,single);a.page=69534;
+    expect(result.citation.page).toBe(69533);expect(Object.isFrozen(result.citation)).toBe(true);
+  });
   test('positive safe integer boundary',()=>expect(parse('9007199254740991 FR 1')).toEqual({volume:Number.MAX_SAFE_INTEGER,page:1}));
   test.each([123,'91 FR 069532','0 FR 1','9007199254740993 FR 1','91 FR 1e3','91 FR 1\n','91 FR -1','91\u00a0FR 1','9'.repeat(129)+' FR 1','91 FR 1.0','91 FR 1\0','91 FR +1','91 FR 1\r','91 FR 1\u2028'])('reject malformed %#',s=>{
     try{parse(s as string);throw Error('accepted');}catch(e){expect(e).toBeInstanceOf(RequestValidationError);expect((e as RequestValidationError).value).toBeUndefined();}

@@ -113,3 +113,5 @@ export async function commentCandidates(client: FederalRegisterClient, term: str
 Helper 只用自有資料屬性讀取所需欄位，拒不合法 options，不執行 getter。分析無效 provider 形狀回不確定狀態，陣列須密集。純分析最多10,000列，超限標 limit_exceeded UNKNOWN 而非偷偷截斷。非合作 Proxy trap 不屬安全沙箱承諾；不保證整體記憶體或法律全集。凍結自身建立的衍生結構，不凍結來源，保留原 reference；呼叫後如果修改 source，分析即過期。source、provider message、sourceRef 並非 log sanitizer。建議僅記錄選定 state/reason/count，另依授權保存原始證據。
 
 不新增預設請求限制、queue、timeout、retry、錯誤子類或上游監控。參閱[生產指引](PRODUCTION_GUIDE.zh-TW.md)及[證據與研究](EVIDENCE_RESEARCH.md)採有界使用；實際來源、操作與資料型別證據優先，不把未知當事實。
+
+解析函式回傳全新可修改的 Core 引用查詢參數；分析函式複製並凍結自身的引用證據。

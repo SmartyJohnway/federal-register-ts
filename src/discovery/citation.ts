@@ -8,7 +8,7 @@ export function parseFrCitation(input: string): FederalRegisterCitation {
   if (!m || m[0].length !== input.length) return invalidInput('citation');
   const volume = Number(m[1]), page = Number(m[2]);
   if (!positive(volume) || !positive(page)) return invalidInput('citation');
-  return Object.freeze({volume,page});
+  return {volume,page};
 }
 function copyCitation(input: unknown): Readonly<FederalRegisterCitation> {
   const a = exactInput(input, ['volume','page'], 'citation');
