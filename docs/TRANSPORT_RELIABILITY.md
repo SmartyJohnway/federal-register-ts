@@ -1,5 +1,7 @@
 # Opt-in transport reliability (Phase 3B)
 
+For a bounded production client, safe logging and caller-owned sequential pacing, see the [repository Production Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/PRODUCTION_GUIDE.md). The SDK does not provide a global request queue or a verified provider rate limit.
+
 ```ts
 import {FederalRegisterClient} from 'federal-register-ts';
 import {classifyHttpFailure,getTransportFailureDetails} from 'federal-register-ts/dist/reliability';

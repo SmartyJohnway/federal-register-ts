@@ -34,6 +34,10 @@ Registry availability is checked independently of the source tree or package doc
 
 ---
 
+## Production guidance
+
+For production use, see the [repository Production Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/PRODUCTION_GUIDE.md) for an explicit bounded client, paced serial retrieval, 429/503 diagnostics, agency ID reconciliation, and honest search coverage. These are application-level patterns, not SDK default behavior or changes to the published artifact.
+
 ## Key Features
 
 - **Governed Capability Parity:** Coverage across the historical frozen 120-capability baseline (`r2_07_oracle_120.json`, 120/120 records immutable) and validated post-release capability extensions (CAP-001 Topic Catalog `client.topics.list()`, totaling 54 canonical operations across 14 namespaces). Note: E-CAP-001 three Document field names are admitted in 2.0 (direct raw proof for documents.find; other routes retain provider-dependent bounds); E-CAP-002 search_after_cursor remains deferred. Complete upstream parity is not claimed.

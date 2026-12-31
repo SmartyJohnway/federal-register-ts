@@ -13,6 +13,7 @@ A **zero-runtime-dependency TypeScript SDK** for the [FederalRegister.gov API](h
 | Goal | Where to start |
 | --- | --- |
 | Install stable | [v2.0.0 on npm](https://www.npmjs.com/package/federal-register-ts/v/2.0.0) |
+| Production usage | [Production guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/PRODUCTION_GUIDE.md) |
 | Upgrade from 1.2.0 | [2.0 migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/MIGRATION_2_0.md) |
 | Learn the API | [Quick Start](#quick-start) · [API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/API_REFERENCE.md) |
 | Understand responses and evidence | [Wire contract](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/V2_CONTRACT.md) · [Evidence & Research](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/EVIDENCE_RESEARCH.md) |
@@ -34,7 +35,8 @@ As of 2026-12-31, npm `latest` is **2.0.0**. The historical `rc` tag remains **1
 import { FederalRegisterClient } from 'federal-register-ts';
 
 const client = new FederalRegisterClient({
-  transport: { timeoutMs: 5000, maxRequestUrlBytes: 16384, maxResponseBytes: 8 * 1024 * 1024 },
+  transport: { timeoutMs: 5000, maxRequestUrlBytes: 16384, maxResponseBytes: 8 * 1024 * 1024,
+    retry: { maxAttempts: 2, maxElapsedMs: 12000, baseDelayMs: 500, maxDelayMs: 3000 } },
 });
 
 async function main() {
@@ -48,6 +50,8 @@ async function main() {
 }
 main().catch(console.error);
 ```
+
+This example opts into finite transport budgets. Defaults do not retry, queue or impose a timeout/byte cap. Use a paced, serial caller queue and stop on throttling or unavailability; see the [production guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/PRODUCTION_GUIDE.md).
 
 Field selection is inferred by the root client. Requested fields can still be missing; explicit `null` is not the same as absence. For CFR part, narrow a string/number/null/undefined value and retain leading zeros. Read the [migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/MIGRATION_2_0.md) for the explicit `rawResponses` escape.
 
