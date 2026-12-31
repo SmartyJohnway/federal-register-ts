@@ -1,8 +1,8 @@
-# Version guide: stable 1.1.1 and the 1.2 preview
+# Version guide: stable 1.2.0 and migration from 1.1.1
 
-**Status (2026-12-30):** 1.1.1 is the published stable version. 1.2.0-rc.3 passed release qualification and is published as the npm `rc` prerelease. npm `latest` remains 1.1.1. Do not use a mutable tag to reproduce a qualification run.
+**Status (2026-12-31):** 1.2.0 is the published stable version under npm `latest`. 1.2.0-rc.3 remains the historical npm `rc` preview. Pin exact versions for qualification and reproduction.
 
-| Area | Stable 1.1.1 | Published 1.2.0-rc.3 (preview) |
+| Area | Historical stable 1.1.1 | Stable 1.2.0 |
 | --- | --- | --- |
 | Core queries / errors | Existing public API and valid-input behavior preserved | Same default Core behavior; additive options |
 | Path safety | Security closure | Inherits closure; invalid request data and numeric/Unicode boundaries hardened |
@@ -16,20 +16,20 @@
 ## Stable installation and migration
 
 ```bash
-npm install federal-register-ts@1.1.1
+npm install federal-register-ts@1.2.0
 npm view federal-register-ts dist-tags --json
 ```
 
 Existing consumers need not adopt an optional interface. Re-test application-level assumptions about missing fields, error classes, raw responses and valid dynamic identifiers. Invalid exact dot segments, malformed Unicode, ambiguous multi-lookup commas and base URLs containing query/fragment delimiters are rejected before fetch in 1.1.1.
 
-The following examples require the **1.2 preview**, not stable 1.1.1. Install the exact published version. For archival reproduction, the independently qualified tarball SHA256 is `f6d15ff217f329163dc01fc7a46d7bf10fb3a72921843459c914548ca9ecf350`. [GitHub prerelease](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.3).
+The following examples require **1.2.0**, not historical 1.1.1. The published tarball SHA256 is `1d4d42cb88d2d29adce7208c3508a2005e5b48b3bcb101cbb6e7e2650c993969`. [GitHub stable release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0).
 
 ```bash
-npm install federal-register-ts@1.2.0-rc.3
+npm install federal-register-ts@1.2.0
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-## Preview example: observe fields and enable reliability
+## Example: observe fields and enable reliability
 
 These TypeScript examples use the same CommonJS compilation and package entrypoints as the qualified consumer tests.
 
@@ -56,9 +56,9 @@ async function main() {
 main().catch(console.error);
 ```
 
-Missing fields stay missing; CFR part may be a string. Opt-in validation checks observed structure, not every possible upstream field. Retry is limited to 429/503, obeying policy and Retry-After; network errors are not retried. Details: [observed projections](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0-rc.3/docs/OBSERVED_PROJECTIONS.md), [validation](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0-rc.3/docs/RESPONSE_VALIDATION.md), [transport](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0-rc.3/docs/TRANSPORT_RELIABILITY.md).
+Missing fields stay missing; CFR part may be a string. Opt-in validation checks observed structure, not every possible upstream field. Retry is limited to 429/503, obeying policy and Retry-After; network errors are not retried. Details: [observed projections](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0/docs/OBSERVED_PROJECTIONS.md), [validation](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0/docs/RESPONSE_VALIDATION.md), [transport](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0/docs/TRANSPORT_RELIABILITY.md).
 
-## Preview example: bounded regulatory research
+## Example: bounded regulatory research
 
 ```typescript
 import { researchDocuments } from 'federal-register-ts/dist/research';
@@ -69,7 +69,7 @@ async function main() {
     maxPages: 3,
     maxItems: 30,
     maxElapsedMs: 10000,
-  }, { sdkVersion: '1.2.0-rc.3' });
+  }, { sdkVersion: '1.2.0' });
 
   console.log(result.stopReason, result.complete, result.reportedCount);
 }
@@ -78,15 +78,15 @@ main().catch(console.error);
 
 The Evidence schema separates **ObservedFact** (actual fetch observations), **NormalizedFact** (decoded values, missing/null/present and transformation records) and **DerivedFinding** (research criteria, assumptions and coverage). Evidence V1 is independently versioned. Body capture is opt-in; public raw bodies are not content-redacted. Never put secrets in queries or URLs. No implicit storage/upload or general log sanitization is promised.
 
-Research follows only qualifying, unmodified provider next links and stops at explicit budgets or ambiguity. It deduplicates document numbers; `complete` is bounded reconciliation with the observed query, not proof of all legal records. Unknown navigation keys (including `search_after_cursor`) fail closed. The full contract is in [Evidence & Research](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0-rc.3/docs/EVIDENCE_RESEARCH.md).
+Research follows only qualifying, unmodified provider next links and stops at explicit budgets or ambiguity. It deduplicates document numbers; `complete` is bounded reconciliation with the observed query, not proof of all legal records. Unknown navigation keys (including `search_after_cursor`) fail closed. The full contract is in [Evidence & Research](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0/docs/EVIDENCE_RESEARCH.md).
 
-## RC.3 hardening and limits
+## 1.2.0 hardening and limits
 
 - With explicit transport policy, Retry-After accepts integer seconds (not fractional seconds) and the three RFC 9110 HTTP-date forms. Invalid, cap-exceeding or budget-exceeding values stop with diagnostic reasons. Decoder outcome is distinct from transport completion.
 - Optional strict base URL policy and maxRequestUrlBytes / maxResponseBytes bound final encoded request URL and decoded body bytes, not process memory or every intermediate allocation.
 - Evidence rejects unexpected effective URLs under its admission rules; redaction is limited to its documented policy, never a universal secret detector.
 - Legacy root CFR part declarations can be incorrect at runtime (wire strings occur); default field projections can both overpromise presence and omit real fields. Observed projections express optional/missing fields and string/number/null values more conservatively. No coercion or incompatible root type change is claimed.
-- Fresh independent RC.3 black-box review remains pending. [Release and qualification evidence](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.3).
+- External 1.2.0 stable-install review reported 31 PASS / 0 FAIL / 3 OBSERVE and strict TypeScript checks. F3 remains disclosed, not fixed; full major-version wire/type audit is planned. Raw external scripts not replayed. [Release evidence](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0).
 
 ## Compatibility and known boundaries
 
@@ -96,4 +96,4 @@ Research follows only qualifying, unmodified provider next links and stops at ex
 - Selective structural tests and finite historical observations are not legal-data guarantees.
 - No major version change is inferred from optional features. Any unavoidable incompatible contract requires a separate decision.
 
-[Stable API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/API_REFERENCE.md) · [Preview API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0-rc.3/docs/API_REFERENCE.md) · [Preview usage](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0-rc.3/docs/USAGE.md) · [Changelog](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CHANGELOG.md).
+[Historical 1.1.1 API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.1.1/docs/API_REFERENCE.md) · [1.2.0 API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0/docs/API_REFERENCE.md) · [1.2.0 usage](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0/docs/USAGE.md) · [Changelog](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CHANGELOG.md).

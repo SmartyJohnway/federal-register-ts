@@ -18,7 +18,7 @@ This index distinguishes published releases from qualified but unpublished candi
 - rc.2 corrects bundled documentation and qualification checks; runtime and declaration files are byte-identical to rc.1.
 - Qualification: 1,808 regression tests, independent rc.1 black-box evidence reproduced against rc.2, installed consumers, seven compiler points, Windows/Linux exact package identity, documentation and Showcase checks. Upstream drift remains bounded, not universally proven.
 - [Version guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) · [Frozen candidate source](https://github.com/SmartyJohnway/federal-register-ts/tree/ba8bf9e1fdd02128878bc967d9296f3df42eafed) · [CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52726977178) · [Release qualification (publish=false)](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52726981925).
-- Published tarball 188,253 bytes; SHA256 `0255ee25598dc620e888f644a9b40e8e35b263d41edd8893523c9c02970afb05`. Published under npm `rc`; `latest` remains 1.1.1. Exact release commit `33144565f36558adbd88cb56f1ed660ebcb37b11`. [GitHub prerelease](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.2) · [npm preview](https://www.npmjs.com/package/federal-register-ts/v/1.2.0-rc.2) · [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52749969517) · [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52750196397).
+- Published tarball 188,253 bytes; SHA256 `0255ee25598dc620e888f644a9b40e8e35b263d41edd8893523c9c02970afb05`. Published under npm `rc`; at that release, `latest` was 1.1.1. Exact release commit `33144565f36558adbd88cb56f1ed660ebcb37b11`. [GitHub prerelease](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.2) · [npm preview](https://www.npmjs.com/package/federal-register-ts/v/1.2.0-rc.2) · [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52749969517) · [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52750196397).
 
 ## 1.2.0-rc.3 — 2026-12-30 — prerelease, published
 
@@ -26,9 +26,18 @@ This index distinguishes published releases from qualified but unpublished candi
 - Retry-After follows RFC 9110 integer seconds and three HTTP-date forms; invalid or over-budget values stop with diagnostic reasons, not premature retries.
 - Optional strict base URL and request URL/decoded response byte limits; credential-safe invalid-URL errors, effective URL Evidence admission and expanded sensitive-value heuristics.
 - Decoder outcome diagnostics separate HTTP transport completion from operation success. Legacy root type mismatches (notably CFR part and default projection fields) remain explicit limitations; observed projections are the recommended alternative.
-- Qualification: 1,884 regression tests per supported Node runtime, seven compiler versions, preserved 98-method wire comparison, corrected adversarial oracles and earlier independent reviewer scripts; fresh RC.3 independent review pending.
-- Exact release commit: 41a3d3ea8a05e50eefa89e9c34052e73ce9ea1ec; published tarball 198,316 bytes; SHA256 f6d15ff217f329163dc01fc7a46d7bf10fb3a72921843459c914548ca9ecf350. Published under npm rc; latest remains 1.1.1.
+- Qualification: 1,884 regression tests per supported Node runtime, seven compiler versions, preserved 98-method wire comparison, corrected adversarial oracles and earlier independent reviewer scripts; fresh RC.3 reports were subsequently received with bounded findings; raw scripts not replayed.
+- Exact release commit: 41a3d3ea8a05e50eefa89e9c34052e73ce9ea1ec; published tarball 198,316 bytes; SHA256 f6d15ff217f329163dc01fc7a46d7bf10fb3a72921843459c914548ca9ecf350. Published under npm rc; at that release, latest was 1.1.1.
 - [GitHub prerelease](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0-rc.3) · [npm preview](https://www.npmjs.com/package/federal-register-ts/v/1.2.0-rc.3) · [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52771500753) · [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52771750551).
+
+## 1.2.0 - 2026-12-31 - stable, published
+
+- Compatibility transition from RC.3: all 312 distributed runtime/declaration entries byte-identical, package version and bundled explanatory documentation updated.
+- Opt-in observed projections, structural validation, transport reliability and byte budgets, Evidence V1 and bounded Research. Zero runtime dependencies. Preserves valid legacy wire/default behavior.
+- Known F3 legacy type defect explicitly disclosed; observed projections recommended. Full major-version wire/type contract work planned, not released.
+- Qualification: 1,884 regression tests per supported Node runtime, seven TypeScript compiler versions; installed public Node 22/24 consumers verified, exact public package digest, CI 12/12 and protected publish successful. External stable review reported 31 PASS / 0 FAIL / 3 OBSERVE (raw scripts not independently replayed).
+- Published tarball 198,580 bytes; SHA256 `1d4d42cb88d2d29adce7208c3508a2005e5b48b3bcb101cbb6e7e2650c993969`; commit `52032c52986cc5b8d176d3cdac20c759115d6b9d`. npm latest=1.2.0, historical rc=1.2.0-rc.3.
+- [GitHub release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v1.2.0) | [npm 1.2.0](https://www.npmjs.com/package/federal-register-ts/v/1.2.0) | [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52881672046) | [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52881856999).
 
 ## Earlier releases
 
