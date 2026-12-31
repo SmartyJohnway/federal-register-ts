@@ -12,22 +12,22 @@ A **zero-runtime-dependency TypeScript SDK** for the [FederalRegister.gov API](h
 
 | Goal | Where to start |
 | --- | --- |
-| Install stable | [v2.0.0 on npm](https://www.npmjs.com/package/federal-register-ts/v/2.0.0) |
-| Production usage | [Production guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/PRODUCTION_GUIDE.md) |
-| Upgrade from 1.2.0 | [2.0 migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/MIGRATION_2_0.md) |
-| Learn the API | [Quick Start](#quick-start) · [API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/API_REFERENCE.md) |
-| Understand responses and evidence | [Wire contract](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/V2_CONTRACT.md) · [Evidence & Research](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/EVIDENCE_RESEARCH.md) |
+| Install stable | [v2.0.1 on npm](https://www.npmjs.com/package/federal-register-ts/v/2.0.1) |
+| Production usage | [English](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/PRODUCTION_GUIDE.md) · [繁體中文](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/PRODUCTION_GUIDE.zh-TW.md) |
+| Upgrade from 1.2.0 | [2.0 migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/MIGRATION_2_0.md) |
+| Learn the API | [Quick Start](#quick-start) · [API Reference](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/API_REFERENCE.md) |
+| Understand responses and evidence | [Wire contract](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/V2_CONTRACT.md) · [Evidence & Research](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/EVIDENCE_RESEARCH.md) |
 | Compare releases | [Version guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/VERSION_GUIDE.md) · [Changelog](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/CHANGELOG.md) · [GitHub Releases](https://github.com/SmartyJohnway/federal-register-ts/releases) |
 | Explore the API interactively | [Live Showcase](https://federal-register-ts.netlify.app) (separate, older deployment) |
 
 ## Install
 
 ```bash
-npm install federal-register-ts@2.0.0
+npm install federal-register-ts@2.0.1
 npm view federal-register-ts dist-tags --json
 ```
 
-As of 2026-12-31, npm `latest` is **2.0.0**. The historical `rc` tag remains **1.2.0-rc.3**. The 1.2.0 compatibility release remains available by exact version. 2.0 is an intentional major change; review the migration guide before upgrading. Pin an exact version for reproducibility.
+As of 2026-12-31, npm `latest` is **2.0.1**. The historical `rc` tag remains **1.2.0-rc.3**. The 1.2.0 compatibility release remains available by exact version. 2.0.1 is a documentation-only patch: the published 332 dist files are byte-identical to 2.0.0. Both English and Traditional Chinese production guides are bundled. 2.0 is an intentional major change; review the migration guide before upgrading. Pin an exact version for reproducibility.
 
 ## Quick Start
 
@@ -48,12 +48,12 @@ async function main() {
   console.log('Provider-reported count:', result.count);
   for (const doc of result.results ?? []) console.log(doc.document_number, doc.title);
 }
-main().catch(console.error);
+main().catch(() => console.error('Request failed; see the production guide for safe diagnostic classification.'));
 ```
 
-This example opts into finite transport budgets. Defaults do not retry, queue or impose a timeout/byte cap. Use a paced, serial caller queue and stop on throttling or unavailability; see the [production guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/PRODUCTION_GUIDE.md).
+This example opts into finite transport budgets. Defaults do not retry, queue or impose a timeout/byte cap. Use a paced, serial caller queue and stop on throttling or unavailability; see the [production guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/PRODUCTION_GUIDE.md).
 
-Field selection is inferred by the root client. Requested fields can still be missing; explicit `null` is not the same as absence. For CFR part, narrow a string/number/null/undefined value and retain leading zeros. Read the [migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/MIGRATION_2_0.md) for the explicit `rawResponses` escape.
+Field selection is inferred by the root client. Requested fields can still be missing; explicit `null` is not the same as absence. For CFR part, narrow a string/number/null/undefined value and retain leading zeros. Read the [migration guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/MIGRATION_2_0.md) for the explicit `rawResponses` escape.
 
 ## Architecture and version boundary
 
@@ -77,17 +77,19 @@ flowchart TB
 
 ## Release qualification and compatibility
 
+- **2.0.1 (current stable)**: documentation-only; 332/332 dist files byte-identical to public 2.0.0. 49 suites, 2,135/2,135 tests per Node 22/24; 7 compiler versions; bilingual guide 6 snippets × 7 compilers × 3 modern resolution modes, 20/20 offline guide mocks per runtime, 349/349 exact public consumer files. Tarball 229,817 bytes; SHA256 `9cf25338154f6dbf7420be37ee4d7de400160b334b69d3416c823ecd74e1e7b1`. [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52933667148) · [Protected publication](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52933846662) · [2.0.1 Release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.1).
+
 - **2.0.0**: 2,131/2,131 regression tests each on Node 22 and 24, seven exact TypeScript compiler points, 151 archived official specimens across three modes, 411 CJS/ESM resolution paths. Independent RC.1 review and original script replay against stable, 332 identical dist files. Public tarball 221,216 bytes; SHA256 `8f3546ec08a33b04e105e4e9490a43933e7575d586bb3729b422cbe07b2fc2fc`.
 - [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52920391731) · [Protected publication](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52920557358) · [2.0.0 Release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.0). Qualification remains bounded: 16 unconfirmed shapes are not invented and 24 live obligations remain bounded. No universal upstream or legal correctness guarantee.
 - Node 22 and 24 are supported. TypeScript tested at 5.0.4, 5.2.2, 5.4.5, 5.6.3, 5.9.3, 6.0.3, 7.0.2. CommonJS distribution with verified native Node ESM consumption; no separate native dual ESM or browser compatibility claim.
-- [Compatibility](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/COMPATIBILITY.md) · [Usage](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/USAGE.md) · [Search](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/SEARCH.md) · [Capabilities](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/docs/CAPABILITIES.md).
+- [Compatibility](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/COMPATIBILITY.md) · [Usage](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/USAGE.md) · [Search](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/SEARCH.md) · [Capabilities](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/docs/CAPABILITIES.md).
 
 ## Live Showcase
 
-[Open the API workbench](https://federal-register-ts.netlify.app). This is a separate deployment, not a 2.0.0 demonstration: the 2026-12-31 [health observation](https://federal-register-ts.netlify.app/api/health) reported SDK 1.1.0, 54 allowed operations and 42 runnable operations. Local 2.0 Showcase tests passed 200/200; deployment has not been performed as part of this release.
+[Open the API workbench](https://federal-register-ts.netlify.app). This is a separate deployment, not a 2.0.x demonstration: the 2026-12-31 [health observation](https://federal-register-ts.netlify.app/api/health) reported SDK 1.1.0, 54 allowed operations and 42 runnable operations. Local 2.0 Showcase tests passed 200/200; deployment has not been performed as part of this release.
 
 ## Development
 
 See [Contributing](https://github.com/SmartyJohnway/federal-register-ts/blob/main/CONTRIBUTING.md) and [report issues](https://github.com/SmartyJohnway/federal-register-ts/issues). Run `npm ci`, `npm run typecheck`, `npm run build` and `npm run test:ci`. Use exact release tags; the main branch may contain post-release documentation updates.
 
-[MIT License](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.0/LICENSE) © 2025 SmartyJohnway
+[MIT License](https://github.com/SmartyJohnway/federal-register-ts/blob/v2.0.1/LICENSE) © 2025 SmartyJohnway
