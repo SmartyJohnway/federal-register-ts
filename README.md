@@ -17,16 +17,16 @@ Interactive browser showcase and API developer workbench (separate deployment, n
 
 ## Installation
 
-This package documentation targets exact version `2.0.0`. The [published stable release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.0) is available from npm as of 2026-12-31. If upgrading from 1.x, read the [migration guide](docs/MIGRATION_2_0.md) first.
+This package documentation targets exact version `2.0.1`. Confirm registry availability before installing; this documentation-only patch retains the 2.0.0 runtime and type contracts. The [2.0.0 release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.0) is the prior baseline. If upgrading from 1.x, read the [migration guide](docs/MIGRATION_2_0.md) first.
 
 ```bash
-npm install federal-register-ts@2.0.0
+npm install federal-register-ts@2.0.1
 ```
 
 For independent qualification, obtain the exact reviewed tarball and verify its SHA-256 against the qualification receipt before installing:
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-2.0.0.tgz
+npm install --ignore-scripts ./federal-register-ts-2.0.1.tgz
 node -p "require('federal-register-ts/package.json').version"
 ```
 
@@ -36,7 +36,7 @@ Registry availability is checked independently of the source tree or package doc
 
 ## Production guidance
 
-For production use, see the [repository Production Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/0c1e6c256ee172a4d22be5f9681ffd6f5c75f25e/docs/PRODUCTION_GUIDE.md) for an explicit bounded client, paced serial retrieval, 429/503 diagnostics, agency ID reconciliation, and honest search coverage. These are application-level patterns, not SDK default behavior or changes to the published artifact.
+For production use, see the [Production Guide](docs/PRODUCTION_GUIDE.md) for an explicit bounded client, paced serial retrieval, 429/503 diagnostics, agency ID reconciliation, and honest search coverage. These are application-level patterns, not SDK default behavior. Both language guides are included in this exact package. See [繁體中文生產指引](docs/PRODUCTION_GUIDE.zh-TW.md).
 
 ## Key Features
 

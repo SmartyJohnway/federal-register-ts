@@ -1,5 +1,5 @@
-# federal-register-ts 1.2.0 → 2.0 migration guide (2.0.0 exact package contract)
-1.2.0 is the migration baseline. Confirm exact 2.0.0 registry availability before registry installation. These changes are intentional major compatibility changes; migration examples are tested against the exact qualified artifact.
+# federal-register-ts 1.2.0 → 2.0 migration guide (2.0.x package contract)
+1.2.0 is the migration baseline. Confirm exact target-version registry availability before registry installation. These changes are intentional major compatibility changes; migration examples are tested against the exact qualified artifact.
 ## 1. Field inference instead of explicit generic claims
 Old unsafe `client.documents.find<"title">({ documentNumber: id, fields: ["abstract"] })` could compile while requesting abstract. In 2.0 use:
 ```ts

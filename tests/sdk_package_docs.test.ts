@@ -28,3 +28,19 @@ describe('package documentation contract',()=>{
   expect(ci).not.toContain('DISALLOWED=$(grep');
  });
 });
+
+describe('production guides',()=>{
+ test('both exact guides are mandatory and reachable from README',()=>{
+  const links=validatePackageDocs(pkg,texts(),files());
+  for(const f of ['docs/PRODUCTION_GUIDE.md','docs/PRODUCTION_GUIDE.zh-TW.md']){
+   expect(PUBLIC_DOCS).toContain(f);expect(links).toContainEqual({source:'README.md',target:f});
+   const missing=files();missing.delete(f);
+   expect(()=>validatePackageDocs(pkg,texts(),missing)).toThrow(/Missing mandatory/);
+  }
+ });
+ test('translated TS snippets are identical',()=>{
+  const t=texts(); const get=(f:string)=>t.get(f)!.match(/```ts\n[\s\S]*?```/g);
+  expect(get('docs/PRODUCTION_GUIDE.md')).toHaveLength(3);
+  expect(get('docs/PRODUCTION_GUIDE.zh-TW.md')).toEqual(get('docs/PRODUCTION_GUIDE.md'));
+ });
+});

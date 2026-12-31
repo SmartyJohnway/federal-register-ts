@@ -1,6 +1,6 @@
 {
   "name": "federal-register-ts",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Independent, type-safe TypeScript SDK for the FederalRegister.gov API.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -17,7 +17,9 @@
     "docs/USAGE.md",
     "docs/USAGE.zh-TW.md",
     "docs/MIGRATION_2_0.md",
-    "docs/V2_CONTRACT.md"
+    "docs/V2_CONTRACT.md",
+    "docs/PRODUCTION_GUIDE.md",
+    "docs/PRODUCTION_GUIDE.zh-TW.md"
   ],
   "scripts": {
     "build": "npm run generate:wire && tsc",

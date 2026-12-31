@@ -1,9 +1,9 @@
-# Production usage guide — federal-register-ts 2.0.0
+# Production usage guide — federal-register-ts 2.0.1
 
-Practical, opt-in operational guidance for the exact published SDK. This guide is maintained on the repository; it does not change 2.0.0's runtime defaults, published tarball, or supported runtime matrix. Review the [migration guide](MIGRATION_2_0.md) when upgrading from 1.x.
+Practical, opt-in guidance bundled with the 2.0.1 documentation-only patch. It does not change the 2.0.0 runtime defaults, types, or supported runtime matrix. Confirm registry availability before installation. See the [migration guide](MIGRATION_2_0.md) for 1.x upgrades and the [Traditional Chinese guide](PRODUCTION_GUIDE.zh-TW.md).
 
 ```bash
-npm install federal-register-ts@2.0.0
+npm install federal-register-ts@2.0.1
 ```
 
 **Start slowly.** FederalRegister.gov is a public service, not an unrestricted bulk-download or stress-test target. There is no verified universal safe requests-per-second limit. Use one in-flight operation by default in your application, small pages, explicit budgets, and caching where appropriate. Do not use unrestricted `Promise.all` for arbitrary retrievals. Do load/adversarial testing with an offline mock, not the public service. If you see throttling, an IP deactivation notice, 403 or persistent service unavailability, stop; do not retry via a different address or route.
@@ -11,6 +11,10 @@ npm install federal-register-ts@2.0.0
 ## 1. A bounded client, with safe error summaries
 
 The SDK default performs one attempt and has no default timeout, request-URL limit, response-body cap or queue. For production use, choose explicit settings. This example is a starting policy, not an official provider quota or a guarantee of memory use. Pass a caller-owned `AbortSignal` if needed.
+
+For canonical subpath imports such as `federal-register-ts/reliability`, use TypeScript moduleResolution Node16, NodeNext or Bundler with the corresponding module setting. Legacy node/node10 resolution does not follow package exports; if migration is impractical, the historical `federal-register-ts/dist/reliability` path remains available. TypeScript compilation does not itself certify a bundler runtime.
+
+Validate the chosen policy per operation before using it globally. Structural validation adds envelope and format checks and can reject new upstream shapes; the mandatory default typed guard remains available without the added structural checks. Strict URL policy rejects redirects and mismatched effective origins; legitimate enterprise proxy redirects may therefore fail. Investigate rather than blindly disabling policy or bypassing the typed gate.
 
 ```ts
 import { FederalRegisterClient } from 'federal-register-ts';
@@ -152,9 +156,5 @@ Prefer the separate, bounded `researchDocuments` helper when you need paged retr
 Known present fields are type-checked in the default JSON mode. An object containing only unknown keys can still pass that mode; `responseValidation: 'structural'` adds required envelope and format checks (for example, a search must have count). Missing, explicit null and unknown differ. With explicit `rawResponses`, JSON is unknown and still subject to HTTP and request/transport policy; there is no hidden fallback. JSONP remains a string, never execute it; structural mode checks supported wrapper/JSON patterns.
 
 Upstream contracts can drift. A bounded 2026-12-31 observation confirmed `topics.suggestions` HTTP 500 (also observed 2026-09-22); no claim of permanent outage. An archived known image identifier `TRUMP` succeeded with the `.json` route and added timestamp fields in the latest sample; this does not establish every image identifier or a new SDK typed field. Site notification successful deployed identifier remained unconfirmed. OpenAPI enums, bounds and live responses may differ; do not treat a provider sample as an exhaustive schema. Use pinned versions and retain source/context provenance.
-
-## 繁體中文快速操作重點
-
-正式環境請明確設定 timeout、URL／response byte 上限與最多兩次嘗試的有限重試；呼叫端預設單一工作序列，遇限流或服務暫時停用即停止，不要大量丟 `Promise.all`。429／503 看 HTTP status 與實際診斷，避免直接記錄完整 error 或 rawText。機構批次需選取 id 並自行對帳，未觀測到不是證明不存在。metadata-only 回報數量不是已讀取資料，更不是完整法規集合。詳細契約見 [使用指南](USAGE.zh-TW.md)、[遷移指南](MIGRATION_2_0.md) 與 [V2 contract](V2_CONTRACT.md)。
 
 These examples are operational recommendations, not changes to the SDK public contract. No empirical low-rate guarantee, legal completeness, or upstream SLA is claimed.

@@ -7,10 +7,10 @@
 ## 安裝
 
 ```bash
-npm install federal-register-ts@2.0.0
+npm install federal-register-ts@2.0.1
 ```
 
-正式使用請參閱 [Production Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/0c1e6c256ee172a4d22be5f9681ffd6f5c75f25e/docs/PRODUCTION_GUIDE.md)，包含有限重試、呼叫端序列控制、429／503 診斷、機構批次對帳與搜尋覆蓋率。精確驗收時，可另以 SHA 核對 tarball 並使用 `npm install --ignore-scripts ./federal-register-ts-2.0.0.tgz`。
+正式使用請參閱 [Production Guide](PRODUCTION_GUIDE.zh-TW.md)，包含有限重試、呼叫端序列控制、429／503 診斷、機構批次對帳與搜尋覆蓋率。精確驗收時，可另以 SHA 核對 tarball 並使用 `npm install --ignore-scripts ./federal-register-ts-2.0.1.tgz`。
 
 ---
 

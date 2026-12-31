@@ -4,7 +4,8 @@ const PUBLIC_DOCS = Object.freeze([
   'docs/API_REFERENCE.md','docs/CAPABILITIES.md','docs/COMPATIBILITY.md',
   'docs/EVIDENCE_RESEARCH.md','docs/OBSERVED_PROJECTIONS.md',
   'docs/RESPONSE_VALIDATION.md','docs/SEARCH.md','docs/TRANSPORT_RELIABILITY.md',
-  'docs/USAGE.md','docs/USAGE.zh-TW.md','docs/MIGRATION_2_0.md','docs/V2_CONTRACT.md'
+  'docs/USAGE.md','docs/USAGE.zh-TW.md','docs/MIGRATION_2_0.md','docs/V2_CONTRACT.md',
+  'docs/PRODUCTION_GUIDE.md','docs/PRODUCTION_GUIDE.zh-TW.md'
 ]);
 const REQUIRED_FILES = Object.freeze(['package.json','README.md','LICENSE',...PUBLIC_DOCS]);
 const allowedEntry = entry => /^package\/(?:README\.md|LICENSE|package\.json|dist\/.+)$/.test(entry) || PUBLIC_DOCS.some(doc => entry === 'package/'+doc);

@@ -9,10 +9,10 @@ This guide illustrates real-world usage patterns for `federal-register-ts`, an i
 ### Installation
 
 ```bash
-npm install federal-register-ts@2.0.0
+npm install federal-register-ts@2.0.1
 ```
 
-For independent qualification, install the exact SHA-verified tarball with `npm install --ignore-scripts ./federal-register-ts-2.0.0.tgz`. For production configuration, pacing, error diagnostics and agency reconciliation, see the [repository Production Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/0c1e6c256ee172a4d22be5f9681ffd6f5c75f25e/docs/PRODUCTION_GUIDE.md).
+For independent qualification, install the exact SHA-verified tarball with `npm install --ignore-scripts ./federal-register-ts-2.0.1.tgz`. For production configuration, pacing, error diagnostics and agency reconciliation, see the [repository Production Guide](PRODUCTION_GUIDE.md).
 
 ### Creating a Client
 
