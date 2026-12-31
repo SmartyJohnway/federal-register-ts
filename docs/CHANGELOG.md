@@ -51,8 +51,16 @@ This index distinguishes published releases from qualified but unpublished candi
 - Documentation-only patch: 332/332 dist files byte-identical to published 2.0.0; no API/type/runtime or default behavior changes.
 - Both English and Traditional Chinese Production Guides included and linked from the package README; bounded client, pacing, safe diagnostics, agency reconciliation and count/completeness. Canonical subpath resolution and strict/structural tradeoffs clarified.
 - 49 suites and 2,135 checks per Node22/24; seven TypeScript points, 126 bilingual guide compile cases, 20 offline guide mocks per runtime, exact public consumer 349/349 files each. All artifact SHA256 values match; prior upstream bounds unchanged.
-- Published 2026-12-31 08:51:26 UTC, 229,817 bytes, SHA256 `9cf25338154f6dbf7420be37ee4d7de400160b334b69d3416c823ecd74e1e7b1`; exact release commit `e15b5ca79b1a27e1548243c900011a009ca89ce2`. npm latest=2.0.1; historical rc=1.2.0-rc.3. Four newly released commits attributed to SmartyJohnway.
+- Published 2026-12-31 08:51:26 UTC, 229,817 bytes, SHA256 `9cf25338154f6dbf7420be37ee4d7de400160b334b69d3416c823ecd74e1e7b1`; exact release commit `e15b5ca79b1a27e1548243c900011a009ca89ce2`. At this release, npm latest=2.0.1; historical rc=1.2.0-rc.3. Four newly released commits attributed to SmartyJohnway.
 - [GitHub release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.1) | [npm 2.0.1](https://www.npmjs.com/package/federal-register-ts/v/2.0.1) | [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52933667148) | [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52933846662) | [English guide](PRODUCTION_GUIDE.md) | [繁體中文](PRODUCTION_GUIDE.zh-TW.md).
+
+## 2.1.0 - 2026-12-31 - stable, published
+
+- Additive, pure Discovery subpath with four helpers and two import aliases: Public Inspection evidence state, citation parse/grouping and caller-supplied agency catalog ranking.
+- 332/332 previous dist entries byte-identical. No new Core route or default behavior, no implicit fetch, no runtime dependency. English / Traditional Chinese Discovery guides include exact observed PI wire field and bounds.
+- Final qualification: 49 groups, 2,235/2,235 each Node22/24; seven compiler points, 22 approved declarations, 21 positive and 441 expected negative type diagnostics; Yoshi 58 and Angry Cat 63 independent passes, one documentation observation resolved with two-doc delta only, all 356 dist identical and original reviewer scripts replayed. No public API call in T17-T19 qualification or public RC.
+- Published 2026-12-31 12:31:10 UTC, 253,511 bytes, SHA256 `f6bfc7c60cd1b728c0d3e7c8c8e58a9a6a92d8942978d0dbd02ea6070c95a73e`, commit `43fa3aa9b983f7fd0a69d017657863d5980a427d`; at this release npm latest=2.1.0 and historical rc=1.2.0-rc.3. Five newly released commits attributed to SmartyJohnway. Public Node consumers 375/375 each.
+- [GitHub release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.1.0) | [npm](https://www.npmjs.com/package/federal-register-ts/v/2.1.0) | [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52964398362) | [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52964609715) | [Discovery](DISCOVERY.md) | [繁體中文](DISCOVERY.zh-TW.md).
 
 ## Earlier releases
 

@@ -17,7 +17,7 @@ Interactive browser showcase and API developer workbench (separate deployment, n
 
 ## Installation
 
-This package documentation targets exact version `2.1.0`. This additive version makes no claim of registry publication merely by appearing in source or package documentation. The [2.0.1 release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.1) is the previous stable baseline. If upgrading from 1.x, read the [migration guide](docs/MIGRATION_2_0.md) first.
+This package documentation targets exact version `2.1.0`. The [2.1.0 release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.1.0) was published on 2026-12-31; four optional Discovery helpers are additive. The [2.0.1 release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.1) is the previous stable baseline. If upgrading from 1.x, read the [migration guide](docs/MIGRATION_2_0.md) first.
 
 ```bash
 npm install federal-register-ts@2.1.0
@@ -30,7 +30,7 @@ npm install --ignore-scripts ./federal-register-ts-2.1.0.tgz
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-Registry availability is checked independently of the source tree or package documentation. The verified public 2.0.1 tarball is 229,817 bytes, SHA256 `9cf25338154f6dbf7420be37ee4d7de400160b334b69d3416c823ecd74e1e7b1`; 332 dist files are byte-identical to 2.0.0. This version does not alter the historical published baseline tarball. Confirm registry availability before installing by version. Use the exact version above, not an unpinned dist-tag, for reproducibility. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
+Registry availability is checked independently of the source tree or package documentation. The verified public 2.1.0 tarball is 253,511 bytes, SHA256 `f6bfc7c60cd1b728c0d3e7c8c8e58a9a6a92d8942978d0dbd02ea6070c95a73e`; all 332 previous 2.0.1 dist files are byte-identical. This repository status update does not alter the published tarball. Use the exact version above, not an unpinned dist-tag, for reproducibility. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
 
 ---
 

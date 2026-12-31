@@ -1,8 +1,8 @@
-# Version guide: 2.0.1 stable and migration from 1.x
+# Version guide: 2.1.0 stable and migration from 1.x
 
-**Status (2026-12-31):** npm `latest` is 2.0.1, with `rc` still pointing to the historical 1.2.0-rc.3 preview. 1.2.0 and earlier releases remain available by exact version. Use pinned release tags and tarballs for reproducible qualification.
+**Status (2026-12-31):** npm `latest` is 2.1.0, with `rc` still pointing to the historical 1.2.0-rc.3 preview. 1.2.0 and earlier releases remain available by exact version. Use pinned release tags and tarballs for reproducible qualification.
 
-| Area | 1.1.1 (historical) | 1.2.0 (compatibility baseline) | 2.0.x (2.0.1 current stable) |
+| Area | 1.1.1 (historical) | 1.2.0 (compatibility baseline) | 2.x (2.1.0 current stable) |
 | --- | --- | --- | --- |
 | Method routes | 54 canonical + 44 JSONP | Same; additive opt-in features | 98 routes retained |
 | Field contract | Legacy explicit generics | Optional observed projections | Root infers selected fields; optional missing, explicit null, unknown distinguished |
@@ -11,17 +11,20 @@
 | Request safety | Path encoding and dot-segment closure | Hardening and optional strict modes | Strict own-data inputs, canonical credential-free URL, safe JSONP by default |
 | Transport | One-fetch legacy behavior | Opt-in timeout/abort/retry/limits | Opt-in retained; explicit strict redirect policy and effective URL check |
 | Evidence / research | Caller responsibility | Evidence V1 and bounded Research opt-in | Same separate, opt-in contracts |
+| Discovery helpers | Not included | Not included | 2.1 opt-in pure PI, citation and agency analysis; no new routes or implicit calls |
 | Runtime dependencies | Zero | Zero | Zero |
 
 ## Installation
 
 ```bash
-npm install federal-register-ts@2.0.1
+npm install federal-register-ts@2.1.0
 node -p "require('federal-register-ts/package.json').version"
 npm view federal-register-ts dist-tags --json
 ```
 
-Published 2.0.1 tarball: 229,817 bytes; SHA256 `9cf25338154f6dbf7420be37ee4d7de400160b334b69d3416c823ecd74e1e7b1`. [Release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.1) · [npm](https://www.npmjs.com/package/federal-register-ts/v/2.0.1). The 332 dist files are unchanged; both production guides are bundled: [English](PRODUCTION_GUIDE.md) · [繁體中文](PRODUCTION_GUIDE.zh-TW.md).
+Published 2.1.0 tarball: 253,511 bytes; SHA256 `f6bfc7c60cd1b728c0d3e7c8c8e58a9a6a92d8942978d0dbd02ea6070c95a73e`. [Release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.1.0) · [npm](https://www.npmjs.com/package/federal-register-ts/v/2.1.0). All 332 previous dist files are unchanged; optional [Discovery](DISCOVERY.md) and [繁體中文](DISCOVERY.zh-TW.md) are bundled. No public 2.1 RC.
+
+Historical published 2.0.1 tarball: 229,817 bytes; SHA256 `9cf25338154f6dbf7420be37ee4d7de400160b334b69d3416c823ecd74e1e7b1`. [Release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.1) · [npm](https://www.npmjs.com/package/federal-register-ts/v/2.0.1). The 332 dist files are unchanged; both production guides are bundled: [English](PRODUCTION_GUIDE.md) · [繁體中文](PRODUCTION_GUIDE.zh-TW.md).
 
 Historical published 2.0.0 tarball: 221,216 bytes; SHA256 `8f3546ec08a33b04e105e4e9490a43933e7575d586bb3729b422cbe07b2fc2fc`. [Release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.0) · [npm](https://www.npmjs.com/package/federal-register-ts/v/2.0.0). For 1.x applications, pin the old version while migrating and consult its [historical 1.2.0 guide](https://github.com/SmartyJohnway/federal-register-ts/blob/v1.2.0/docs/USAGE.md).
 
@@ -64,7 +67,7 @@ async function main() {
   const result = await researchDocuments({
     search: { conditions: { term: 'steel' }, perPage: 10 },
     maxPages: 3, maxItems: 30, maxElapsedMs: 10000,
-  }, { sdkVersion: '2.0.1' });
+  }, { sdkVersion: '2.1.0' });
   console.log(result.stopReason, result.complete, result.reportedCount);
 }
 main().catch(() => console.error('Request failed; see the production guide for safe diagnostic classification.'));
@@ -74,7 +77,9 @@ Evidence V1 separates ObservedFact, NormalizedFact and DerivedFinding; the schem
 
 ## Qualification and known boundaries
 
-- 2.0.1 documentation-only qualification: 2,135/2,135 per Node22/24; 49 package snippets across seven compiler points, six extracted bilingual guide snippets across three modern resolver modes (126 compilations), 20 actual offline guide mocks per runtime, 349/349 exact public install files, 332/332 dist unchanged. [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52933667148) · [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52933846662).
+- **2.1.0 (current stable)**: additive pure Discovery helpers with 332/332 prior dist files unchanged; 49 local qualification groups, 2,235 tests per Node 22/24, seven compiler points, independent 58 + 63 assertions with zero failures on original candidate, one documentation observation closed with two-doc delta only and both scripts replayed on exact final tar. Public 375/375 files verified; 253,511 bytes, SHA256 `f6bfc7c60cd1b728c0d3e7c8c8e58a9a6a92d8942978d0dbd02ea6070c95a73e`. [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52964398362) · [Protected publication](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52964609715) · [Release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.1.0).
+
+- Historical 2.0.1 documentation-only qualification: 2,135/2,135 per Node22/24; 49 package snippets across seven compiler points, six extracted bilingual guide snippets across three modern resolver modes (126 compilations), 20 actual offline guide mocks per runtime, 349/349 exact public install files, 332/332 dist unchanged. [Main CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52933667148) · [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52933846662).
 
 - Historical 2.0.0: 2,131/2,131 regression checks per supported Node runtime, seven compiler points, 151 archived specimens replayed in three modes, 411 CJS/ESM import resolutions, and 200 local Showcase tests. Two independent RC.1 reviews, original scripted replays against stable, 332 byte-identical dist files. [CI](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52920391731) · [Protected publish](https://github.com/SmartyJohnway/federal-register-ts/actions/runs/52920557358).
 - Historical 2.0.0 published package installation verified on Node 22 and 24, 347/347 exact files each, CommonJS and native Node ESM. See [Compatibility](COMPATIBILITY.md); no native dual ESM or browser claim.
