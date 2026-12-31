@@ -27,7 +27,7 @@ describe("R3-POSTGA-01 PR-2 — Runtime / Type Contract Parity", () => {
           count: 1,
           results: [mockDoc],
         });
-        expect(res.results[0].document_number).toBe("2024-00001");
+        expect(res.results?.[0]?.document_number).toBe("2024-00001");
       });
 
       test("Case 2: 1 fake ID -> preserves empty envelope with not_found errors (resolved, not thrown)", async () => {
@@ -105,7 +105,7 @@ describe("R3-POSTGA-01 PR-2 — Runtime / Type Contract Parity", () => {
 
         expect(res).toEqual(mockEnvelope);
         expect(res.count).toBe(2);
-        expect(res.results.length).toBe(2);
+        expect(res.results?.length).toBe(2);
       });
 
       test("Case 4: 1 real + 1 fake ID -> preserves partial-success envelope with results and errors.not_found", async () => {
@@ -130,7 +130,7 @@ describe("R3-POSTGA-01 PR-2 — Runtime / Type Contract Parity", () => {
 
         expect(res).toEqual(mockEnvelope);
         expect(res.count).toBe(1);
-        expect(res.results[0].document_number).toBe("2024-00001");
+        expect(res.results?.[0]?.document_number).toBe("2024-00001");
         expect(res.errors?.not_found).toEqual(["2024-99999"]);
       });
     });
@@ -159,7 +159,7 @@ describe("R3-POSTGA-01 PR-2 — Runtime / Type Contract Parity", () => {
           count: 1,
           results: [mockPiDoc],
         });
-        expect(res.results[0].document_number).toBe("2024-00003");
+        expect(res.results?.[0]?.document_number).toBe("2024-00003");
       });
 
       test("Case 2: 1 fake ID -> preserves empty envelope with not_found errors (resolved, not thrown)", async () => {
@@ -237,7 +237,7 @@ describe("R3-POSTGA-01 PR-2 — Runtime / Type Contract Parity", () => {
 
         expect(res).toEqual(mockEnvelope);
         expect(res.count).toBe(2);
-        expect(res.results.length).toBe(2);
+        expect(res.results?.length).toBe(2);
       });
 
       test("Case 4: 1 real + 1 fake ID -> preserves partial-success envelope with results and errors.not_found", async () => {
@@ -262,7 +262,7 @@ describe("R3-POSTGA-01 PR-2 — Runtime / Type Contract Parity", () => {
 
         expect(res).toEqual(mockEnvelope);
         expect(res.count).toBe(1);
-        expect(res.results[0].document_number).toBe("2024-00001");
+        expect(res.results?.[0]?.document_number).toBe("2024-00001");
         expect(res.errors?.not_found).toEqual(["2024-99999"]);
       });
     });

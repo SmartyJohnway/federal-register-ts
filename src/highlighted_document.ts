@@ -21,11 +21,11 @@ export class PhotoCredit {
 }
 
 export class HighlightedDocument extends Base {
-  public get curated_abstract(): string | undefined { return this.getAttribute("curated_abstract"); }
-  public get curated_title(): string | undefined { return this.getAttribute("curated_title"); }
-  public get document_number(): string | undefined { return this.getAttribute("document_number"); }
-  public get html_url(): string | undefined { return this.getAttribute("html_url"); }
-  public get photo(): any | undefined { return this.getAttribute("photo"); }
+  public get curated_abstract(): unknown { return this.getAttribute("curated_abstract"); }
+  public get curated_title(): unknown { return this.getAttribute("curated_title"); }
+  public get document_number(): unknown { return this.getAttribute("document_number"); }
+  public get html_url(): unknown { return this.getAttribute("html_url"); }
+  public get photo(): unknown { return this.getAttribute("photo"); }
 
   private static VALID_PHOTO_SIZES = [
     'full_size',

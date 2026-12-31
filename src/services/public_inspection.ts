@@ -1,3 +1,4 @@
+import type {ProjectionParameters, ProjectionResult, FieldUniverse, Exact} from "./projection-contract";
 import { encodePathIdentifier, encodePathList } from "../request/path";
 /**
  * R0-07B / R2-04 Public Inspection Service
@@ -109,13 +110,16 @@ export class PublicInspectionService {
    * 1. Public Inspection search with structured conditions and full-text search.
    * Path: /public-inspection-documents
    */
-  async search<K extends PublicInspectionField = PublicInspectionField>(
-    params?: PublicInspectionSearchParams
-  ): Promise<SearchResultEnvelope<PublicInspectionSearchItem<K>>> {
+  search<const F extends readonly [FieldUniverse["publicInspection.search"],...FieldUniverse["publicInspection.search"][]]>(params: Omit<ProjectionParameters["publicInspection.search"], "fields" | "metadataOnly"> & { readonly fields:F; readonly metadataOnly:true }): Promise<ProjectionResult<"publicInspection.search",{readonly fields:F; readonly metadataOnly:true}>>;
+  search<const F extends readonly [FieldUniverse["publicInspection.search"],...FieldUniverse["publicInspection.search"][]]>(params: Omit<ProjectionParameters["publicInspection.search"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"publicInspection.search",{readonly fields:F}>>;
+  search<const A extends ProjectionParameters["publicInspection.search"]>(params: Exact<A,ProjectionParameters["publicInspection.search"]>): Promise<ProjectionResult<"publicInspection.search",A>>;
+  search(params?: undefined): Promise<ProjectionResult<"publicInspection.search",undefined>>;
+  search(params: ProjectionParameters["publicInspection.search"] | undefined): Promise<ProjectionResult<"publicInspection.search",ProjectionParameters["publicInspection.search"] | undefined>>;
+  async search(params?: ProjectionParameters["publicInspection.search"]): Promise<unknown> {
     const entries = params ? QuerySerializer.serializePublicInspectionSearchParams(params) : [];
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<SearchResultEnvelope<PublicInspectionSearchItem<K>>>(
+    return runtime.execute<unknown>(
       "/public-inspection-documents",
       qs,
       searchDecoder, "publicInspection.search"
@@ -127,13 +131,13 @@ export class PublicInspectionService {
    * Path: /public-inspection-documents?conditions[available_on]=YYYY-MM-DD
    * Returns PublicInspectionIssueDocumentsEnvelope.
    */
-  async availableOn<K extends PublicInspectionField = PublicInspectionField>(
-    params: PublicInspectionAvailableOnParams
-  ): Promise<PublicInspectionIssueDocumentsEnvelope<PublicInspectionIssueItem<K>>> {
+  availableOn<const F extends readonly [FieldUniverse["publicInspection.availableOn"],...FieldUniverse["publicInspection.availableOn"][]]>(params: Omit<ProjectionParameters["publicInspection.availableOn"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"publicInspection.availableOn",{readonly fields:F}>>;
+  availableOn<const A extends ProjectionParameters["publicInspection.availableOn"]>(params: Exact<A,ProjectionParameters["publicInspection.availableOn"]>): Promise<ProjectionResult<"publicInspection.availableOn",A>>;
+  async availableOn(params: ProjectionParameters["publicInspection.availableOn"]): Promise<unknown> {
     const entries = QuerySerializer.serializePublicInspectionAvailableOnParams(params);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<PublicInspectionIssueDocumentsEnvelope<PublicInspectionIssueItem<K>>>(
+    return runtime.execute<unknown>(
       "/public-inspection-documents",
       qs,
       decodeJsonResponse, "publicInspection.availableOn"
@@ -145,13 +149,15 @@ export class PublicInspectionService {
    * Path: /public-inspection-documents/current
    * Returns PublicInspectionIssueDocumentsEnvelope.
    */
-  async current<K extends PublicInspectionField = PublicInspectionField>(
-    params?: PublicInspectionCurrentParams
-  ): Promise<PublicInspectionIssueDocumentsEnvelope<PublicInspectionIssueItem<K>>> {
+  current<const F extends readonly [FieldUniverse["publicInspection.current"],...FieldUniverse["publicInspection.current"][]]>(params: Omit<ProjectionParameters["publicInspection.current"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"publicInspection.current",{readonly fields:F}>>;
+  current<const A extends ProjectionParameters["publicInspection.current"]>(params: Exact<A,ProjectionParameters["publicInspection.current"]>): Promise<ProjectionResult<"publicInspection.current",A>>;
+  current(params?: undefined): Promise<ProjectionResult<"publicInspection.current",undefined>>;
+  current(params: ProjectionParameters["publicInspection.current"] | undefined): Promise<ProjectionResult<"publicInspection.current",ProjectionParameters["publicInspection.current"] | undefined>>;
+  async current(params?: ProjectionParameters["publicInspection.current"]): Promise<unknown> {
     const entries = params ? QuerySerializer.serializePublicInspectionCurrentParams(params) : [];
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<PublicInspectionIssueDocumentsEnvelope<PublicInspectionIssueItem<K>>>(
+    return runtime.execute<unknown>(
       "/public-inspection-documents/current",
       qs,
       decodeJsonResponse, "publicInspection.current"
@@ -162,14 +168,14 @@ export class PublicInspectionService {
    * 4. Single Public Inspection document lookup by document number.
    * Path: /public-inspection-documents/{documentNumber}
    */
-  async find<K extends PublicInspectionField = PublicInspectionShowDefaultField>(
-    params: PublicInspectionFindParams
-  ): Promise<PublicInspectionShow<K>> {
+  find<const F extends readonly [FieldUniverse["publicInspection.find"],...FieldUniverse["publicInspection.find"][]]>(params: Omit<ProjectionParameters["publicInspection.find"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"publicInspection.find",{readonly fields:F}>>;
+  find<const A extends ProjectionParameters["publicInspection.find"]>(params: Exact<A,ProjectionParameters["publicInspection.find"]>): Promise<ProjectionResult<"publicInspection.find",A>>;
+  async find(params: ProjectionParameters["publicInspection.find"]): Promise<unknown> {
     const entries = QuerySerializer.serializePublicInspectionFindQuery(params);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedDocNumber = encodePathIdentifier(params.documentNumber, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<PublicInspectionShow<K>>(
+    return runtime.execute<unknown>(
       `/public-inspection-documents/${encodedDocNumber}`,
       qs,
       decodeJsonResponse, "publicInspection.find"
@@ -181,14 +187,14 @@ export class PublicInspectionService {
    * Path: /public-inspection-documents/{documentNumbers}
    * Returns MultiLookupEnvelope. Partial success with not_found errors is resolved, NOT thrown.
    */
-  async findMany<K extends PublicInspectionField = PublicInspectionShowDefaultField>(
-    params: PublicInspectionFindManyParams
-  ): Promise<MultiLookupEnvelope<PublicInspectionShow<K>>> {
+  findMany<const F extends readonly [FieldUniverse["publicInspection.findMany"],...FieldUniverse["publicInspection.findMany"][]]>(params: Omit<ProjectionParameters["publicInspection.findMany"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"publicInspection.findMany",{readonly fields:F}>>;
+  findMany<const A extends ProjectionParameters["publicInspection.findMany"]>(params: Exact<A,ProjectionParameters["publicInspection.findMany"]>): Promise<ProjectionResult<"publicInspection.findMany",A>>;
+  async findMany(params: ProjectionParameters["publicInspection.findMany"]): Promise<unknown> {
     const { entries } = QuerySerializer.serializePublicInspectionFindMany(params);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedPathSegment = encodePathList(params.documentNumbers, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<MultiLookupEnvelope<PublicInspectionShow<K>>>(
+    return runtime.execute<unknown>(
       `/public-inspection-documents/${encodedPathSegment}`,
       qs,
       decodePublicInspectionMultiLookupResponse, "publicInspection.findMany"

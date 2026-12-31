@@ -463,7 +463,7 @@ describe("R2-04 Core Resource Families (17 Operations) Suite", () => {
 
       const fetchB: typeof fetch = jest.fn().mockImplementation(async (url: any) => {
         callsB.push(url.toString());
-        return new Response(JSON.stringify({ client: "B", count: 1, results: [] }), { status: 200 });
+        return new Response(JSON.stringify([{client:"B"}]), { status: 200 });
       });
 
       const clientA = new FederalRegisterClient({ baseUrl: "https://api-a.example.com", fetch: fetchA });
@@ -473,7 +473,7 @@ describe("R2-04 Core Resource Families (17 Operations) Suite", () => {
       const resB = await clientB.agencies.list();
 
       expect((resA as any).client).toBe("A");
-      expect((resB as any).client).toBe("B");
+      expect(resB[0] && (resB[0] as {client?:string}).client).toBe("B");
 
       expect(callsA[0]).toContain("https://api-a.example.com/documents");
       expect(callsA[0]).not.toContain("/documents.json");

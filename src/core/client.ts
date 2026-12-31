@@ -33,15 +33,15 @@ import { ClippingsService } from "../services/clippings";
 export interface FederalRegisterClientOptions {
   readonly baseUrl?: string;
   readonly fetch?: typeof globalThis.fetch;
-  /** Opt-in structural response checks; omitted retains legacy behavior. */
-  readonly responseValidation?: "structural";
+  /** Default typed wire-domain validation; structural adds format and route checks. */
+  readonly responseValidation?: "typed" | "structural";
   /** Explicit transport behavior; omission preserves legacy calls. */
   readonly transport?: FederalRegisterTransportPolicy;
-  /** Reject unknown own keys, symbols and inherited options only when enabled. */
-  readonly strictOptions?: boolean;
-  /** Opt-in canonical credential-free base URL and same-origin opaque navigation. */
+  /** Mandatory own-data option validation; false is no longer accepted. */
+  readonly strictOptions?: true;
+  /** Canonical credential-free URL is mandatory; explicit strict policy also controls redirects and effective URLs. */
   readonly baseUrlPolicy?: "strict";
-  /** Select a conservative ASCII JavaScript member-path callback grammar. */
+  /** Mandatory conservative ASCII JavaScript member-path callback grammar. */
   readonly jsonpCallbackValidation?: "safe";
 }
 
@@ -72,7 +72,7 @@ function validateFetchFn(fetchFn: any): typeof globalThis.fetch {
   }
   if (typeof fetchFn !== "function") {
     throw new RequestValidationError(
-      `fetch option must be a function. Received: ${JSON.stringify(fetchFn)}`,
+      "fetch option must be a function.",
       "fetch",
       fetchFn
     );
@@ -155,37 +155,25 @@ export class FederalRegisterClient {
   readonly clippings: ClippingsService;
 
   constructor(options?: FederalRegisterClientOptions) {
-    if (options !== undefined && (typeof options !== "object" || options === null || Array.isArray(options))) {
-      throw new RequestValidationError(
-        `FederalRegisterClient constructor options must be an object. Received: ${JSON.stringify(options)}`,
-        "options",
-        options
-      );
+    if(options!==undefined){
+      if(typeof options!=="object"||options===null||Array.isArray(options))throw new RequestValidationError("Client options must be an object","options");
+      const proto=Object.getPrototypeOf(options),allowed=new Set(["baseUrl","fetch","responseValidation","transport","strictOptions","jsonpCallbackValidation","baseUrlPolicy"]);
+      if((proto!==Object.prototype&&proto!==null)||Reflect.ownKeys(options).some(k=>{const d=Object.getOwnPropertyDescriptor(options,k);return typeof k!=="string"||!allowed.has(k)||!d?.enumerable||!("value" in d);}))throw new RequestValidationError("Client options must be known own enumerable data properties","options");
     }
-
-    if(options&&Object.getOwnPropertyDescriptor(options,"strictOptions")&&!Object.prototype.hasOwnProperty.call(Object.getOwnPropertyDescriptor(options,"strictOptions"),"value"))throw new RequestValidationError("strictOptions must be an own data option","strictOptions");
-    if(options?.strictOptions!==undefined&&typeof options.strictOptions!=="boolean")throw new RequestValidationError("strictOptions must be boolean","strictOptions",undefined);
-    if(options?.strictOptions){
-      const proto=Object.getPrototypeOf(options);const allowed=["baseUrl","fetch","responseValidation","transport","strictOptions","jsonpCallbackValidation","baseUrlPolicy"];
-      if((proto!==Object.prototype&&proto!==null)||Reflect.ownKeys(options).some(k=>{const d=Object.getOwnPropertyDescriptor(options,k);return typeof k!=="string"||!allowed.includes(k)||!d?.enumerable||!("value" in d);}))throw new RequestValidationError("strictOptions rejects unknown or inherited client options","options",undefined);
-    }
-    if(options?.jsonpCallbackValidation!==undefined&&options.jsonpCallbackValidation!=="safe")throw new RequestValidationError("jsonpCallbackValidation must be safe","jsonpCallbackValidation",undefined);
+    if(options?.strictOptions!==undefined&&options.strictOptions!==true)throw new RequestValidationError("strictOptions:false is no longer supported","strictOptions");
+    if(options?.jsonpCallbackValidation!==undefined&&options.jsonpCallbackValidation!=="safe")throw new RequestValidationError("jsonpCallbackValidation must be safe","jsonpCallbackValidation");
     const transport=validateTransportPolicy(options?.transport);
-    if (options?.responseValidation !== undefined && options.responseValidation !== "structural") {
-      throw new RequestValidationError("responseValidation must be structural when specified", "responseValidation", options.responseValidation);
-    }
+    if(options?.responseValidation!==undefined&&options.responseValidation!=="typed"&&options.responseValidation!=="structural")throw new RequestValidationError("responseValidation must be typed or structural","responseValidation");
     if(options?.baseUrlPolicy!==undefined&&options.baseUrlPolicy!=="strict")throw new RequestValidationError("baseUrlPolicy must be strict","baseUrlPolicy");
-    if(options?.baseUrlPolicy==="strict"&&options.baseUrl!==undefined&&!Object.prototype.hasOwnProperty.call(options,"baseUrl"))throw new RequestValidationError("Strict baseUrl must be an own option","baseUrl");
-    const baseUrl = validateBaseUrl(options?.baseUrl,options?.baseUrlPolicy==="strict");
-    const fetchFn = validateFetchFn(options?.fetch);
-
+    const baseUrl=validateBaseUrl(options?.baseUrl,true);
+    const fetchFn=validateFetchFn(options?.fetch);
     this.#baseUrl = baseUrl;
     this.#fetch = fetchFn;
 
     // Register this instance's transport in the internal runtime bridge.
     // The runtime closure captures baseUrl and fetchFn by value —
     // no process-global mutable state is involved.
-    initializeClientRuntime(this, { baseUrl, fetch: fetchFn, responseValidation: options?.responseValidation, transport, jsonpCallbackValidation: options?.jsonpCallbackValidation, strictUrl: options?.baseUrlPolicy==="strict" });
+    initializeClientRuntime(this, { baseUrl, fetch: fetchFn, responseValidation: options?.responseValidation, transport, jsonpCallbackValidation: "safe", strictUrl: options?.baseUrlPolicy==="strict" });
 
     // Initialize core resource service namespaces bound to this client instance
     this.documents = new DocumentsService(this);

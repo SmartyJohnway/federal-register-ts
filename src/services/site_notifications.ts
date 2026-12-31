@@ -3,7 +3,7 @@ import { encodePathIdentifier } from "../request/path";
  * R0-07B / R2-06 Site Notifications Service
  *
  * Implements:
- * 1. fr.siteNotifications.find(params: SiteNotificationFindParams): Promise<ActiveSiteNotification | InactiveSiteNotification>
+ * 1. fr.siteNotifications.find(params: SiteNotificationFindParams): Promise<SiteNotificationWire>
  *    Path: /site_notifications/{id}
  *
  * Tri-state response contract:
@@ -23,14 +23,13 @@ import { FederalRegisterHttpError } from "../core/errors";
 import { QuerySerializer } from "../request/serializer";
 import type { SiteNotificationFindParams, JsonpCallbackParams } from "../request/types";
 import type {
-  ActiveSiteNotification,
-  InactiveSiteNotification,
+  SiteNotificationWire,
   JsonpText,
 } from "./models";
 
 function decodeSiteNotificationResponse(
   decoded: DecodedResponse
-): ActiveSiteNotification | InactiveSiteNotification {
+): SiteNotificationWire {
   if (decoded.status >= 200 && decoded.status < 300) {
     const parsed = decodeJsonResponse(decoded);
     if (Array.isArray(parsed)) {
@@ -44,9 +43,9 @@ function decodeSiteNotificationResponse(
       );
     }
     if (Object.keys(parsed).length === 0) {
-      return parsed as InactiveSiteNotification;
+      return parsed as SiteNotificationWire;
     }
-    return parsed as ActiveSiteNotification;
+    return parsed as SiteNotificationWire;
   }
   throw classifyGenericHttpError(decoded);
 }
@@ -64,10 +63,10 @@ export class SiteNotificationsService {
    */
   async find(
     params: SiteNotificationFindParams
-  ): Promise<ActiveSiteNotification | InactiveSiteNotification> {
+  ): Promise<SiteNotificationWire> {
     const identifier = QuerySerializer.serializeSiteNotificationFind(params);
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<ActiveSiteNotification | InactiveSiteNotification>(
+    return runtime.execute<SiteNotificationWire>(
       `/site_notifications/${encodePathIdentifier(identifier, "identifier")}`,
       undefined,
       decodeSiteNotificationResponse, "siteNotifications.find"

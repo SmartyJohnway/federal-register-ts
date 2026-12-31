@@ -17,37 +17,35 @@ Interactive browser showcase and API developer workbench (separate deployment, n
 
 ## Installation
 
-This package documentation targets exact version `1.2.0`.
+This package documentation targets exact version `2.0.0-rc.1`.
 
 For independent qualification, obtain the exact reviewed tarball and verify its SHA-256 against the qualification receipt before installing:
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-1.2.0.tgz
+npm install --ignore-scripts ./federal-register-ts-2.0.0-rc.1.tgz
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-For registry installation, pin `npm install federal-register-ts@1.2.0` after confirming availability. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
+This candidate is not presumed published. For registry installation, pin `npm install federal-register-ts@2.0.0-rc.1` after confirming availability. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
 
 ---
 
 ## Key Features
 
-- **Governed Capability Parity:** Coverage across the historical frozen 120-capability baseline (`r2_07_oracle_120.json`, 120/120 records immutable) and validated post-release capability extensions (CAP-001 Topic Catalog `client.topics.list()`, totaling 54 canonical operations across 14 namespaces). Note: Known current upstream capability gaps—specifically E-CAP-001 Document projection fields (`amendatory_instructions`, `cfr_topics`, `related_documents`) and E-CAP-002 `search_after_cursor` deep-pagination request support—are tracked for future releases (complete current upstream parity is not claimed while these gaps remain open).
-- **Typed Request & Response Contracts:** TypeScript declarations for queries, filters, envelopes, models, and response projections, with runtime request validation. Explicit `fields` projections may require a matching generic type argument; declarations do not guarantee runtime presence of every projected field or full response-schema validation.
+- **Governed Capability Parity:** Coverage across the historical frozen 120-capability baseline (`r2_07_oracle_120.json`, 120/120 records immutable) and validated post-release capability extensions (CAP-001 Topic Catalog `client.topics.list()`, totaling 54 canonical operations across 14 namespaces). Note: E-CAP-001 three Document field names are admitted in this candidate (direct raw proof for documents.find; other routes retain provider-dependent bounds); E-CAP-002 search_after_cursor remains deferred. Complete upstream parity is not claimed.
+- **Typed Request & Response Contracts:** Root methods infer selected fields, distinguish absent/null/unknown and validate known present JSON domains by default. Use rawResponses explicitly for unvalidated JSON content (unknown).
 - **Correct Search Semantics:** Strict adherence to upstream OpenSearch query semantics, preserving canonical `conditions[term]` search, same-field OR, and cross-field AND filtering.
 - **Multi-Lookup Partial Success:** Tolerant multi-document lookup handling where existing items resolve cleanly and missing IDs are safely returned in `errors.not_found`.
 - **Structured Error Hierarchy:** Client validation throws `RequestValidationError` (extending `Error` directly). HTTP errors preserve status and response-body evidence in the `FederalRegisterError` family. An upstream HTML 404 may be a `FederalRegisterRawResponseError`; specialized classes require their matching response shapes. HTTP 404 alone does not establish a resource's legal or semantic absence. See the API Reference for error and native fetch behavior.
 - **JSONP Companion Methods:** 44 of 54 canonical operations support JSONP companion methods (`*Jsonp`); the 10 excluded operations are CSV, RSS, `clippings.current`, and `topics.list`. JSONP methods return raw strings, never execute them; opt-in structural validation checks the matching wrapper and JSON before returning the string.
-- **Optional reliability & evidence:** In 1.2, explicit `responseValidation`, `transport`, `strictOptions` and `jsonpCallbackValidation` are additive. Default transport for valid legacy inputs remains single-fetch with original error hierarchy and no byte caps; RC.3 rejects unsafe integers, inherited/non-data request parameters and unknown nested selector keys. Optional `dist/projections`, `dist/validation`, `dist/reliability`, `dist/evidence` and `dist/research` entrypoints provide observed field inference, structural validation, bounded transport, provenance and guarded provider pagination. See [usage](docs/USAGE.md) and [evidence/research](docs/EVIDENCE_RESEARCH.md).
+- **Reliability and evidence:** Explicit transport policies retain opt-in timeouts, retries and byte limits; Evidence V1 and Research remain separate. The 2.0 default rejects unknown options, noncanonical/credentialed base URLs and unsafe JSONP callbacks. See [usage](docs/USAGE.md) and [migration](docs/MIGRATION_2_0.md).
 - **Modern Runtime Support:** Node.js 22 LTS and 24 LTS are the supported CI matrix. TypeScript compatibility is tested at exact compiler points `5.0.4` through `7.0.2`.
 
 ---
 
-## 1.2 compatibility notes
-
-The optional HTTP 404 classifier is `isHttpNotFound` in `federal-register-ts/dist/reliability` (not `isHttp404`). It describes observed HTTP status, not legal or semantic absence. Version 1.2.0 hardens input validation, Retry-After HTTP-date handling, sensitive diagnostics and Evidence admission, with optional request/response byte limits and strict URL policy.
-
-**Known legacy type limitation (F3):** the root default projection may declare absent fields or omit available fields, and the historical CFR part declaration can be narrower than actual wire data. For example, a wire value "060" remains a string, despite the legacy number/null declaration. Use the opt-in [observed projections](docs/OBSERVED_PROJECTIONS.md) and handle missing/null/string explicitly. This 1.2 compatibility line does not correct breaking legacy declarations or promise complete runtime schema conformance. A separately versioned major migration is planned; no release date is implied.
+## 2.0 candidate compatibility notes
+This major candidate corrects the legacy false type guarantees without converting government values. Known and unknown fields are distinct, JSON return contracts are checked by default, and raw text remains text. 1.2.0 remains the published compatibility line until an approved release.
+See [migration guide](docs/MIGRATION_2_0.md), [contract](docs/V2_CONTRACT.md) and [response validation](docs/RESPONSE_VALIDATION.md). The optional HTTP classifier is isHttpNotFound in federal-register-ts/reliability; it does not prove semantic absence.
 
 ## Quick Start
 
@@ -82,7 +80,7 @@ async function run() {
   });
 
   console.log(`Found ${results.count} documents matching query.`);
-  if ('results' in results) {
+  if (results.results) {
     for (const doc of results.results) {
       console.log(`- [${doc.document_number}] ${doc.title}`);
     }
@@ -119,8 +117,8 @@ const client = new FederalRegisterClient();
 
 async function getTopics() {
   const catalog = await client.topics.list();
-  console.log(`Thesaurus topics: ${catalog.results.thesaurus.length}`);
-  console.log(`Ad-hoc topics: ${catalog.results.ad_hoc.length}`);
+  console.log(`Thesaurus topics: ${catalog.results?.thesaurus?.length}`);
+  console.log(`Ad-hoc topics: ${catalog.results?.ad_hoc?.length}`);
 }
 ```
 
@@ -167,8 +165,8 @@ For detailed search behavior, see [docs/SEARCH.md](docs/SEARCH.md).
 
 ## Compatibility
 
-- **Node.js:** Verified in CI on Node.js 22 LTS (Maintenance) and 24 LTS (Active) on `ubuntu-latest`. (Node.js 20 is an EOL historical technical-pass observation, not a supported prerequisite).
-- **TypeScript:** Verified against exact compiler versions `5.0.4`, `5.2.2`, `5.4.5`, `5.6.3`, `5.9.3`, `6.0.3`, and `7.0.2`.
+- **Node.js:** Required in CI on Node.js 22 LTS (Maintenance) and 24 LTS (Active) on `ubuntu-latest`. (Node.js 20 is an EOL historical technical-pass observation, not a supported prerequisite).
+- **TypeScript:** Qualification targets exact compiler versions `5.0.4`, `5.2.2`, `5.4.5`, `5.6.3`, `5.9.3`, `6.0.3`, and `7.0.2`.
 - **Module Format:** Distributed as a CommonJS library (`"main": "dist/index.js"`). For Node.js ESM applications, the verified interoperability pattern is default import followed by destructuring:
   ```javascript
   import federalRegisterPkg from 'federal-register-ts';

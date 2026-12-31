@@ -1,3 +1,4 @@
+import {rawResponses} from "../src";
 /**
  * R3-POSTGA-02-I Runtime Domain Validation Regression Tests
  *
@@ -259,14 +260,14 @@ describe("I-CORR-004 — Numeric ID-array Runtime Validation", () => {
 describe("I-CORR-005 — suggestedSearches.listBySections sections Element Validation", () => {
   test("valid single section ['money'] -> accepted", async () => {
     const { client, fetchCalls } = createMockClient();
-    await client.suggestedSearches.listBySections({ sections: ["money"] });
+    await rawResponses(client).request("suggestedSearches.listBySections",{sections:["money"]});
     expect(fetchCalls.length).toBe(1);
     expect(fetchCalls[0].url).toContain("conditions%5Bsections%5D%5B%5D=money");
   });
 
   test("valid multiple sections ['money', 'environment'] -> accepted", async () => {
     const { client, fetchCalls } = createMockClient();
-    await client.suggestedSearches.listBySections({ sections: ["money", "environment"] });
+    await rawResponses(client).request("suggestedSearches.listBySections",{sections:["money","environment"]});
     expect(fetchCalls.length).toBe(1);
     expect(fetchCalls[0].url).toContain("conditions%5Bsections%5D%5B%5D=money");
     expect(fetchCalls[0].url).toContain("conditions%5Bsections%5D%5B%5D=environment");

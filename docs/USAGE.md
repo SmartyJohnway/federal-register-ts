@@ -9,7 +9,7 @@ This guide illustrates real-world usage patterns for `federal-register-ts`, an i
 ### Installation
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-1.2.0.tgz
+npm install --ignore-scripts ./federal-register-ts-2.0.0-rc.1.tgz
 ```
 
 ### Creating a Client
@@ -46,8 +46,8 @@ async function searchEnvironmentalRules() {
   });
 
   console.log(`Total matching documents: ${response.count}`);
-  if ('results' in response) {
-    for (const doc of response.results) {
+  if (response.results) {
+    for (const doc of response.results ?? []) {
       console.log(`- [${doc.document_number}] ${doc.title} (${doc.publication_date})`);
     }
   }
@@ -89,7 +89,7 @@ async function getBatch() {
   });
 
   console.log(`Found ${batch.count} documents.`);
-  for (const doc of batch.results) {
+  for (const doc of batch.results ?? []) {
     console.log(`Found: ${doc.document_number}`);
   }
 
@@ -112,7 +112,7 @@ async function getCitation() {
     citation: { volume: 89, page: 12345 },
   });
 
-  for (const doc of lookup.results) {
+  for (const doc of lookup.results ?? []) {
     console.log(`Citation result: ${doc.title}`);
   }
 }
@@ -138,7 +138,7 @@ async function getAgencyCounts() {
   });
 
   for (const [agencySlug, entry] of Object.entries(counts)) {
-    console.log(`${agencySlug} (${entry.name}): ${entry.count} documents`);
+    console.log(`${agencySlug} (${entry?.name}): ${entry?.count} documents`);
   }
 }
 ```
@@ -158,8 +158,8 @@ async function checkCurrentPublicInspection() {
   const current = await client.publicInspection.current();
 
   console.log(`Filed for inspection: ${current.count} documents`);
-  if ('results' in current) {
-    for (const doc of current.results) {
+  if (current.results) {
+    for (const doc of current.results ?? []) {
       console.log(`- [${doc.document_number}] ${doc.title}`);
     }
   }
@@ -178,8 +178,8 @@ const client = new FederalRegisterClient();
 async function listAgencies() {
   const agencies = await client.agencies.list();
 
-  console.log(`Loaded ${agencies.length} federal agencies.`);
-  const epa = agencies.find(a => a.slug === 'environmental-protection-agency');
+  console.log(`Loaded ${Object.keys(agencies).length} federal agencies.`);
+  const epa = Object.values(agencies).find(a => a?.slug === 'environmental-protection-agency');
   if (epa) {
     console.log(`EPA ID: ${epa.id}, Website: ${epa.url}`);
   }
@@ -226,11 +226,5 @@ async function safeSearch() {
 ```
 
 
-## Optional 1.2 interfaces
-Existing clients continue with the original runtime and explicit generic type contract. For new source-traceable work, use [observed projections](OBSERVED_PROJECTIONS.md), [structural validation](RESPONSE_VALIDATION.md), [transport reliability](TRANSPORT_RELIABILITY.md), and [Evidence/Research](EVIDENCE_RESEARCH.md). These interfaces are opt-in deep entrypoints; absent projected fields are optional, not invented nulls. 404 classification does not establish semantic absence; automatically retry only explicit 429/503 budgets. This guide targets 1.2.0. Use the exact verified tarball for qualification or pin npm install federal-register-ts@1.2.0 after confirming registry availability; inspect dist-tags and the exact release receipt. The legacy CFR part and default projection declarations remain known type defects retained for compatibility: use observed projections for new work. A separate major migration is planned.
-
-### URL credentials and legacy JSONP boundary
-
-Use a credential-free HTTP(S) `baseUrl`. Do not place credentials or secrets in URLs: a caller-supplied legacy fetch may receive URL userinfo unchanged, standard Fetch/Request rejects such a URL, and caller logs/legacy raw error properties are not guaranteed redacted. Use a caller-controlled fetch for specialized authentication; Evidence redaction is not a general log sanitizer. Research rejects userinfo before calling fetch. Legacy JSONP methods return the unparsed, unvalidated raw string and never execute it. Opt-in `responseValidation: "structural"` validates matching callback wrapper, JSON and documented response structure while still returning a string. `jsonpCallbackValidation: "safe"` separately validates the requested callback name. Never execute or eval upstream JSONP.
-
-RC.3 hardening controls and optional error imports are explained in [Transport reliability](TRANSPORT_RELIABILITY.md). For source-traceable field typing, use [observed projections](OBSERVED_PROJECTIONS.md), including provider CFR part string/number/null and optional returned fields.
+## 2.0 candidate
+Root field inference and default typed JSON validation are now mandatory. Explicit rawResponses returns unknown JSON or decoded text. Canonical credential-free base URL and safe JSONP callback inputs are mandatory. Transport policy, Evidence V1, Research and structural checks remain opt-in. See [migration](MIGRATION_2_0.md), [contract](V2_CONTRACT.md) and [transport](TRANSPORT_RELIABILITY.md).

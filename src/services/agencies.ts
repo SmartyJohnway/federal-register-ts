@@ -1,3 +1,4 @@
+import type {ProjectionParameters, ProjectionResult, FieldUniverse, Exact} from "./projection-contract";
 import { encodePathIdentifier, encodePathList } from "../request/path";
 /**
  * R0-07B / R2-04 Agencies Service
@@ -69,13 +70,15 @@ export class AgenciesService {
    * Path: /agencies
    * Note: Always augmented with json_url on each agency index item.
    */
-  async list<K extends AgencyField = AgencyField>(
-    params?: AgencyListParams
-  ): Promise<AgencyIndexItem<K>[]> {
+  list<const F extends readonly [FieldUniverse["agencies.list"],...FieldUniverse["agencies.list"][]]>(params: Omit<ProjectionParameters["agencies.list"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"agencies.list",{readonly fields:F}>>;
+  list<const A extends ProjectionParameters["agencies.list"]>(params: Exact<A,ProjectionParameters["agencies.list"]>): Promise<ProjectionResult<"agencies.list",A>>;
+  list(params?: undefined): Promise<ProjectionResult<"agencies.list",undefined>>;
+  list(params: ProjectionParameters["agencies.list"] | undefined): Promise<ProjectionResult<"agencies.list",ProjectionParameters["agencies.list"] | undefined>>;
+  async list(params?: ProjectionParameters["agencies.list"]): Promise<unknown> {
     const entries = params ? QuerySerializer.serializeAgencyListParams(params) : [];
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<AgencyIndexItem<K>[]>(
+    return runtime.execute<unknown>(
       "/agencies",
       qs,
       decodeJsonResponse, "agencies.list"
@@ -87,14 +90,14 @@ export class AgenciesService {
    * Path: /agencies/{idOrSlug}
    * Throws FederalRegisterAgencyNotFoundError on 404 { error: 404 }.
    */
-  async find<K extends AgencyField = AgencyField>(
-    params: AgencyFindParams
-  ): Promise<AgencyProjection<K>> {
+  find<const F extends readonly [FieldUniverse["agencies.find"],...FieldUniverse["agencies.find"][]]>(params: Omit<ProjectionParameters["agencies.find"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"agencies.find",{readonly fields:F}>>;
+  find<const A extends ProjectionParameters["agencies.find"]>(params: Exact<A,ProjectionParameters["agencies.find"]>): Promise<ProjectionResult<"agencies.find",A>>;
+  async find(params: ProjectionParameters["agencies.find"]): Promise<unknown> {
     const { pathSegment, entries } = QuerySerializer.serializeAgencyFind(params);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedPath = encodePathIdentifier(pathSegment, "idOrSlug");
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<AgencyProjection<K>>(
+    return runtime.execute<unknown>(
       `/agencies/${encodedPath}`,
       qs,
       agencyFindDecoder, "agencies.find"
@@ -107,14 +110,14 @@ export class AgenciesService {
    * Upstream returns plain AgencyProjection<K>[] omitting missing IDs.
    * Does NOT return a MultiLookupEnvelope.
    */
-  async findMany<K extends AgencyField = AgencyField>(
-    params: AgencyFindManyParams
-  ): Promise<AgencyProjection<K>[]> {
+  findMany<const F extends readonly [FieldUniverse["agencies.findMany"],...FieldUniverse["agencies.findMany"][]]>(params: Omit<ProjectionParameters["agencies.findMany"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"agencies.findMany",{readonly fields:F}>>;
+  findMany<const A extends ProjectionParameters["agencies.findMany"]>(params: Exact<A,ProjectionParameters["agencies.findMany"]>): Promise<ProjectionResult<"agencies.findMany",A>>;
+  async findMany(params: ProjectionParameters["agencies.findMany"]): Promise<unknown> {
     const { entries } = QuerySerializer.serializeAgencyFindMany(params);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedPath = encodePathList(params.ids.map(String), "id");
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<AgencyProjection<K>[]>(
+    return runtime.execute<unknown>(
       `/agencies/${encodedPath}`,
       qs,
       decodeAgencyListResponse, "agencies.findMany"
@@ -126,13 +129,13 @@ export class AgenciesService {
    * Path: /agencies/suggestions
    * Returns AgencyProjection<K>[].
    */
-  async suggestions<K extends AgencyField = AgencyField>(
-    params: AgencySuggestionsParams
-  ): Promise<AgencyProjection<K>[]> {
+  suggestions<const F extends readonly [FieldUniverse["agencies.suggestions"],...FieldUniverse["agencies.suggestions"][]]>(params: Omit<ProjectionParameters["agencies.suggestions"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"agencies.suggestions",{readonly fields:F}>>;
+  suggestions<const A extends ProjectionParameters["agencies.suggestions"]>(params: Exact<A,ProjectionParameters["agencies.suggestions"]>): Promise<ProjectionResult<"agencies.suggestions",A>>;
+  async suggestions(params: ProjectionParameters["agencies.suggestions"]): Promise<unknown> {
     const entries = QuerySerializer.serializeAgencySuggestionsParams(params);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<AgencyProjection<K>[]>(
+    return runtime.execute<unknown>(
       "/agencies/suggestions",
       qs,
       decodeJsonResponse, "agencies.suggestions"

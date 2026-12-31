@@ -29,6 +29,8 @@ export interface DecodedResponse {
   readonly bodyKind: BodyKind;
   readonly parsedJson: any;
   readonly rawText: string | null;
+  /** Full decoded body text (including whitespace); internal evidence separate from legacy rawText. */
+  readonly decodedText?: string;
 }
 
 

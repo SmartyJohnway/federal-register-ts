@@ -25,12 +25,13 @@ const customClient = new FederalRegisterClient({
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `baseUrl` | `string` | `"https://www.federalregister.gov/api/v1"` | Base URL for API requests. Trailing slashes are automatically normalized. |
+| `baseUrl` | `string` | `"https://www.federalregister.gov/api/v1"` | Canonical credential-free HTTP(S) base; trailing slashes normalized. |
 | `fetch` | `typeof globalThis.fetch` | `globalThis.fetch` | Custom Fetch API implementation for environments requiring specialized HTTP transport. |
-| `responseValidation` | `'structural'` | omitted | Opt-in operation-aware, bounded structural response checks. |
+| `responseValidation` | `'typed'` or `'structural'` | typed | Default wire-domain checks; structural adds operation-aware checks. |
 | `transport` | `FederalRegisterTransportPolicy` | omitted | Opt-in timeout, cancellation, explicit retry budget, response evidence and diagnostic preview. |
-| `strictOptions` | `boolean` | `false` | Reject unknown or inherited client options only when explicitly enabled. |
-| `jsonpCallbackValidation` | `'safe'` | omitted | Opt-in conservative callback grammar; the SDK never executes callbacks. |
+| `strictOptions` | `true` | true | Unknown/inherited/non-data options rejected. False retired. |
+| `baseUrlPolicy` | `'strict'` | omitted | Explicit redirect and observed effective URL checks; canonical credential-free base is mandatory regardless. |
+| `jsonpCallbackValidation` | `'safe'` | safe | Conservative callback grammar; never execute callbacks. |
 
 For the exact defaults, constraints and error fidelity, see [transport reliability](TRANSPORT_RELIABILITY.md), [response validation](RESPONSE_VALIDATION.md), [observed projections](OBSERVED_PROJECTIONS.md), and [Evidence/Research](EVIDENCE_RESEARCH.md). Optional module entrypoints do not expand the 54 canonical operation inventory.
 
@@ -76,7 +77,7 @@ Search published Federal Register documents with structured conditions and full-
   - `perPage?: number` —Results per page (1..2000 SDK validation; upstream range/acceptance is separate).
   - `page?: number` —Page number (1..50).
   - `order?: DocumentOrderInput` —Sort order (`"newest"`, `"oldest"`, `"relevance"`, `"executive_order_number"`, `"proclamation_number"`, `"id"`, `"date"`).
-- **Returns:** `Promise<SearchResultEnvelope<DocumentSearchItem<K>>>`
+- **Returns:** `Promise<ProjectionResult<"documents.search", P>>`; P inferred from the actual params, known selected keys optional.
 
 ```typescript
 const result = await client.documents.search({
@@ -96,7 +97,7 @@ Retrieve a single published document by its document number.
 - **Parameters:** `DocumentFindParams`
   - `documentNumber: string` —Opaque document number (e.g. `"2024-01234"`).
   - `fields?: readonly DocumentField[]` —Requested response fields.
-- **Returns:** `Promise<DocumentShow<K>>`
+- **Returns:** `Promise<ProjectionResult<"documents.find", P>>`; P inferred from the actual params, known selected keys optional.
 
 ```typescript
 const doc = await client.documents.find({
@@ -112,7 +113,7 @@ Retrieve multiple published documents by document numbers. Partial success (when
 - **Parameters:** `DocumentFindManyParams`
   - `documentNumbers: readonly [string, ...string[]]` —Non-empty array of document numbers.
   - `fields?: readonly DocumentField[]` —Requested response fields.
-- **Returns:** `Promise<MultiLookupEnvelope<DocumentShow<K>>>`
+- **Returns:** `Promise<ProjectionResult<"documents.findMany", P>>`; P inferred from the actual params, known selected keys optional.
 
 ```typescript
 const batch = await client.documents.findMany({
@@ -129,7 +130,7 @@ Retrieve a document by its official Federal Register citation (volume and page n
 - **Parameters:** `DocumentCitationFindParams`
   - `citation: FederalRegisterCitation` —Federal Register citation object (`{ volume: PositiveInteger, page: PositiveInteger }`).
   - `fields?: readonly DocumentField[]` —Requested response fields.
-- **Returns:** `Promise<MultiLookupEnvelope<DocumentShow<K | "citation">>>`
+- **Returns:** `Promise<ProjectionResult<"documents.findByCitation", P>>`; P inferred from the actual params, known selected keys optional.
 
 ```typescript
 const citation = await client.documents.findByCitation({
@@ -144,7 +145,7 @@ Retrieve multiple documents by citations.
 - **Parameters:** `DocumentCitationFindManyParams`
   - `citations: NonEmptyReadonlyArray<FederalRegisterCitation>` —Non-empty list of citations (`{ volume, page }`).
   - `fields?: readonly DocumentField[]` —Requested response fields.
-- **Returns:** `Promise<MultiLookupEnvelope<DocumentShow<K | "citation">>>`
+- **Returns:** `Promise<ProjectionResult<"documents.findManyByCitation", P>>`; P inferred from the actual params, known selected keys optional.
 
 ### `client.documents.autocomplete(params)`
 Retrieve search autocomplete suggestions matching a partial term.
@@ -226,7 +227,7 @@ Search current and historical public inspection documents.
   - `perPage?: number` —Results per page (1..2000 SDK validation; upstream range/acceptance is separate).
   - `fields?: readonly PublicInspectionField[]` —Requested response fields.
   - `conditions?: PublicInspectionSearchConditions` —Structured filter conditions.
-- **Returns:** `Promise<SearchResultEnvelope<PublicInspectionSearchItem<K>>>`
+- **Returns:** `Promise<ProjectionResult<"publicInspection.search", P>>`; P inferred from the actual params, known selected keys optional.
 
 ### `client.publicInspection.availableOn(params)`
 Retrieve public inspection documents available on a specific calendar date.
@@ -235,7 +236,7 @@ Retrieve public inspection documents available on a specific calendar date.
 - **Parameters:** `PublicInspectionAvailableOnParams`
   - `availableOn: IsoDateString` —Calendar date (`YYYY-MM-DD`).
   - `fields?: readonly PublicInspectionField[]` —Requested response fields.
-- **Returns:** `Promise<PublicInspectionIssueDocumentsEnvelope<PublicInspectionIssueItem<K>>>`
+- **Returns:** `Promise<ProjectionResult<"publicInspection.availableOn", P>>`; P inferred from the actual params, known selected keys optional.
 
 ### `client.publicInspection.current(params?)`
 Retrieve the current filed public inspection documents.
@@ -243,7 +244,7 @@ Retrieve the current filed public inspection documents.
 - **Wire Route:** `GET /public-inspection-documents/current`
 - **Parameters:** `PublicInspectionCurrentParams` (optional)
   - `fields?: readonly PublicInspectionField[]` —Requested response fields.
-- **Returns:** `Promise<PublicInspectionIssueDocumentsEnvelope<PublicInspectionIssueItem<K>>>`
+- **Returns:** `Promise<ProjectionResult<"publicInspection.current", P>>`; P inferred from the actual params, known selected keys optional.
 
 ### `client.publicInspection.find(params)`
 Retrieve a single public inspection document by document number.
@@ -252,7 +253,7 @@ Retrieve a single public inspection document by document number.
 - **Parameters:** `PublicInspectionFindParams`
   - `documentNumber: DocumentNumber` —Opaque document number string.
   - `fields?: readonly PublicInspectionField[]` —Requested response fields.
-- **Returns:** `Promise<PublicInspectionShow<K>>`
+- **Returns:** `Promise<ProjectionResult<"publicInspection.find", P>>`; P inferred from the actual params, known selected keys optional.
 
 ### `client.publicInspection.findMany(params)`
 Retrieve multiple public inspection documents by document numbers.
@@ -261,7 +262,7 @@ Retrieve multiple public inspection documents by document numbers.
 - **Parameters:** `PublicInspectionFindManyParams`
   - `documentNumbers: NonEmptyReadonlyArray<DocumentNumber>` —Non-empty array of document numbers.
   - `fields?: readonly PublicInspectionField[]` —Requested response fields.
-- **Returns:** `Promise<MultiLookupEnvelope<PublicInspectionShow<K>>>`
+- **Returns:** `Promise<ProjectionResult<"publicInspection.findMany", P>>`; P inferred from the actual params, known selected keys optional.
 
 ### `client.publicInspection.searchDetails(params?)`
 Retrieve search query breakdown and suggestions for a public inspection search.
@@ -325,7 +326,7 @@ Retrieve the directory of federal agencies.
 - **Wire Route:** `GET /agencies`
 - **Parameters:** `AgencyListParams` (optional)
   - `fields?: readonly AgencyField[]` —Requested response fields.
-- **Returns:** `Promise<AgencyIndexItem<K>[]>`
+- **Returns:** `Promise<ProjectionResult<"agencies.list", P>>`; P inferred from the actual params, known selected keys optional.
 
 ```typescript
 const agencies = await client.agencies.list();
@@ -338,7 +339,7 @@ Retrieve detailed information for a single agency by slug or numeric ID.
 - **Parameters:** `AgencyFindParams`
   - `idOrSlug: PositiveInteger | string` —Agency identifier (e.g. `"environmental-protection-agency"` or `492`).
   - `fields?: readonly AgencyField[]` —Requested response fields.
-- **Returns:** `Promise<AgencyProjection<K>>`
+- **Returns:** `Promise<ProjectionResult<"agencies.find", P>>`; P inferred from the actual params, known selected keys optional.
 
 ```typescript
 const epa = await client.agencies.find({ idOrSlug: 'environmental-protection-agency' });
@@ -351,7 +352,7 @@ Retrieve multiple agencies by numeric identifiers.
 - **Parameters:** `AgencyFindManyParams`
   - `ids: NonEmptyReadonlyArray<PositiveInteger>` —Non-empty array of numeric agency IDs.
   - `fields?: readonly AgencyField[]` —Requested response fields.
-- **Returns:** `Promise<AgencyProjection<K>[]>` (Note: returns array directly, omitting missing IDs; not a MultiLookupEnvelope)
+- **Returns:** `Promise<ProjectionResult<"agencies.findMany", P>>`; P inferred from the actual params, known selected keys optional.
 
 ### `client.agencies.suggestions(params)`
 Retrieve agency suggestions based on query text.
@@ -360,7 +361,7 @@ Retrieve agency suggestions based on query text.
 - **Parameters:** `AgencySuggestionsParams`
   - `term: string` —Query term.
   - `fields?: readonly AgencyField[]` —Requested response fields.
-- **Returns:** `Promise<AgencyProjection<K>[]>`
+- **Returns:** `Promise<ProjectionResult<"agencies.suggestions", P>>`; P inferred from the actual params, known selected keys optional.
 
 ---
 
@@ -488,11 +489,110 @@ const jsonpResult = await client.documents.searchJsonp({
 > The SDK preserves raw server response text via `JsonpText` (`string`) without fabricating artificial client-side wrapper layers.
 
 
-## Optional 1.2 modules and compatibility boundary
-The root exports and legacy explicit generic projection behavior remain unchanged. `federal-register-ts/dist/projections` adds `observedProjections(client)` on the 15 field-selecting operations, with requested-key inference and optional presence. The provider can omit a requested field (`explanation` not guaranteed); `null` differs from missing. Observed CFR part supports string/number/null without coercion (two archived official samples returned strings). `dist/validation` exports the optional structural response error; `dist/reliability` exports transport diagnostics/classification, not a unified breaking error hierarchy. `dist/evidence` and `dist/research` provide independently versioned, bounded opt-in research/provenance. These are separately documented interfaces, not mandatory dependencies of Core. No new canonical upstream operations or `search_after_cursor` request support in this candidate. Batch IDs reject ambiguous comma and exact dot segments before wire; provider maximum batch size is not asserted. Executive Order CSV SDK perPage range 1..10000, ordinary 1..2000; source observations support ordinary min=1 only. Year filter selector 1700..2200; ISO calendar date validation separate.
+## 2.0 candidate: public interfaces and compatibility
+Root infers actual requested fields; all known present JSON types validated by default. Explicit rawResponses(client).request(operation, params) returns unknown JSON or text string without bypassing request or transport safety. Existing documented dist subpaths are compatible aliases; canonical imports use /projections, /validation, /reliability, /evidence and /research. See [migration](MIGRATION_2_0.md), [response validation](RESPONSE_VALIDATION.md), [transport](TRANSPORT_RELIABILITY.md), and [contract](V2_CONTRACT.md). Provider limits, feature availability, and legal validity are not inferred. No new canonical operations or deep cursor capability.
 
-### URL credentials and legacy JSONP boundary
+## Complete operation dispatch inventory (98)
 
-Use a credential-free HTTP(S) `baseUrl`. Do not place credentials or secrets in URLs: a caller-supplied legacy fetch may receive URL userinfo unchanged, standard Fetch/Request rejects such a URL, and caller logs/legacy raw error properties are not guaranteed redacted. Use a caller-controlled fetch for specialized authentication; Evidence redaction is not a general log sanitizer. Research rejects userinfo before calling fetch. Legacy JSONP methods return the unparsed, unvalidated raw string and never execute it. Opt-in `responseValidation: "structural"` validates matching callback wrapper, JSON and documented response structure while still returning a string. `jsonpCallbackValidation: "safe"` separately validates the requested callback name. Never execute or eval upstream JSONP.
+All canonical and JSONP methods are available as listed. Raw return is unknown JSON or decoded string; the normal method uses the typed or text contract. Exact request parameters are defined by installed declarations and validated serializers. No new endpoint is implied.
 
-RC.3 optional input/output controls: see [Transport reliability](TRANSPORT_RELIABILITY.md) for baseUrlPolicy: 'strict', maxRequestUrlBytes, maxResponseBytes, FederalRegisterResponseLimitError, getTransportFailureDetails and operationOutcome. The root export surface remains frozen. Legacy default fields and CFR part declarations remain the historic type contract, not a guarantee of present fields or runtime scalar types; use [observed projections](OBSERVED_PROJECTIONS.md) when the provider returns string CFR parts or extra/missing fields. Legacy types are not silently widened in this candidate.
+| Operation | Response class | Raw return |
+|---|---|---|
+| `agencies.find` | json | unknown |
+| `agencies.findJsonp` | jsonp | string |
+| `agencies.findMany` | json | unknown |
+| `agencies.findManyJsonp` | jsonp | string |
+| `agencies.list` | json | unknown |
+| `agencies.listJsonp` | jsonp | string |
+| `agencies.suggestions` | json | unknown |
+| `agencies.suggestionsJsonp` | jsonp | string |
+| `categoryCounts.documentTypeCsv` | csv | string |
+| `categoryCounts.pageCountCsv` | csv | string |
+| `clippings.current` | json | unknown |
+| `documentation.fetchOpenApi` | json | unknown |
+| `documentation.fetchOpenApiJsonp` | jsonp | string |
+| `documents.autocomplete` | json | unknown |
+| `documents.autocompleteJsonp` | jsonp | string |
+| `documents.facets.agency` | json | unknown |
+| `documents.facets.agencyJsonp` | jsonp | string |
+| `documents.facets.daily` | json | unknown |
+| `documents.facets.dailyJsonp` | jsonp | string |
+| `documents.facets.monthly` | json | unknown |
+| `documents.facets.monthlyJsonp` | jsonp | string |
+| `documents.facets.quarterly` | json | unknown |
+| `documents.facets.quarterlyJsonp` | jsonp | string |
+| `documents.facets.section` | json | unknown |
+| `documents.facets.sectionJsonp` | jsonp | string |
+| `documents.facets.subtype` | json | unknown |
+| `documents.facets.subtypeJsonp` | jsonp | string |
+| `documents.facets.topic` | json | unknown |
+| `documents.facets.topicJsonp` | jsonp | string |
+| `documents.facets.type` | json | unknown |
+| `documents.facets.typeJsonp` | jsonp | string |
+| `documents.facets.weekly` | json | unknown |
+| `documents.facets.weeklyJsonp` | jsonp | string |
+| `documents.facets.yearly` | json | unknown |
+| `documents.facets.yearlyJsonp` | jsonp | string |
+| `documents.find` | json | unknown |
+| `documents.findByCitation` | json | unknown |
+| `documents.findByCitationJsonp` | jsonp | string |
+| `documents.findCsv` | csv | string |
+| `documents.findJsonp` | jsonp | string |
+| `documents.findMany` | json | unknown |
+| `documents.findManyByCitation` | json | unknown |
+| `documents.findManyByCitationJsonp` | jsonp | string |
+| `documents.findManyJsonp` | jsonp | string |
+| `documents.search` | json | unknown |
+| `documents.searchCsv` | csv | string |
+| `documents.searchDetails` | json | unknown |
+| `documents.searchDetailsJsonp` | jsonp | string |
+| `documents.searchJsonp` | jsonp | string |
+| `documents.searchRss` | rss | string |
+| `effectiveDates.calculate` | json | unknown |
+| `effectiveDates.calculateJsonp` | jsonp | string |
+| `holidays.list` | json | unknown |
+| `holidays.listJsonp` | jsonp | string |
+| `images.find` | json | unknown |
+| `images.findJsonp` | jsonp | string |
+| `issues.current` | json | unknown |
+| `issues.currentJsonp` | jsonp | string |
+| `issues.find` | json | unknown |
+| `issues.findJsonp` | jsonp | string |
+| `publicInspection.availableOn` | json | unknown |
+| `publicInspection.availableOnJsonp` | jsonp | string |
+| `publicInspection.current` | json | unknown |
+| `publicInspection.currentCsv` | csv | string |
+| `publicInspection.currentJsonp` | jsonp | string |
+| `publicInspection.facets.agencies` | json | unknown |
+| `publicInspection.facets.agenciesJsonp` | jsonp | string |
+| `publicInspection.facets.agency` | json | unknown |
+| `publicInspection.facets.agencyJsonp` | jsonp | string |
+| `publicInspection.facets.type` | json | unknown |
+| `publicInspection.facets.typeJsonp` | jsonp | string |
+| `publicInspection.find` | json | unknown |
+| `publicInspection.findJsonp` | jsonp | string |
+| `publicInspection.findMany` | json | unknown |
+| `publicInspection.findManyJsonp` | jsonp | string |
+| `publicInspection.issues.facets.daily` | json | unknown |
+| `publicInspection.issues.facets.dailyJsonp` | jsonp | string |
+| `publicInspection.issues.facets.type` | json | unknown |
+| `publicInspection.issues.facets.typeJsonp` | jsonp | string |
+| `publicInspection.search` | json | unknown |
+| `publicInspection.searchCsv` | csv | string |
+| `publicInspection.searchDetails` | json | unknown |
+| `publicInspection.searchDetailsJsonp` | jsonp | string |
+| `publicInspection.searchJsonp` | jsonp | string |
+| `publicInspection.searchRss` | rss | string |
+| `sections.list` | json | unknown |
+| `sections.listJsonp` | jsonp | string |
+| `siteNotifications.find` | json | unknown |
+| `siteNotifications.findJsonp` | jsonp | string |
+| `suggestedSearches.find` | json | unknown |
+| `suggestedSearches.findJsonp` | jsonp | string |
+| `suggestedSearches.list` | json | unknown |
+| `suggestedSearches.listBySections` | json | unknown |
+| `suggestedSearches.listBySectionsJsonp` | jsonp | string |
+| `suggestedSearches.listJsonp` | jsonp | string |
+| `topics.list` | json | unknown |
+| `topics.suggestions` | json | unknown |
+| `topics.suggestionsJsonp` | jsonp | string |

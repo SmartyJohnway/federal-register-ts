@@ -365,7 +365,7 @@ describe("R2-07 Canonical Surface & 120-Capability Closure Tests", () => {
       const testClient = new FederalRegisterClient({ fetch: mockFetch });
       const res = await testClient.documents.findMany({ documentNumbers: ["2024-001", "2024-999"] });
 
-      expect(res.results.length).toBe(1);
+      expect(res.results?.length).toBe(1);
       expect(res.errors).toBeDefined();
       expect(res.errors?.not_found).toEqual(["2024-999"]);
     });
@@ -571,7 +571,7 @@ describe("R2-07 Canonical Surface & 120-Capability Closure Tests", () => {
   // 8. Forbidden / Stale Surface Negatives (R0-07F / Section 10)
   // =========================================================================
   describe("8. Forbidden / Stale Surface Negatives (R0-07F / Section 10)", () => {
-    test("8.1 Package-root runtime exports match exactly the 12 canonical symbols", () => {
+    test("8.1 Package-root runtime exports match exactly the 16 approved v2 canonical symbols", () => {
       const expectedRuntimeExports = [
         "FederalRegisterAgencyNotFoundError",
         "FederalRegisterClient",
@@ -585,11 +585,15 @@ describe("R2-07 Canonical Surface & 120-Capability Closure Tests", () => {
         "FederalRegisterStatusMessageError",
         "PublicInspectionIssueConditionError",
         "RequestValidationError",
+        "FederalRegisterResponseShapeError",
+        "FederalRegisterTransportError",
+        "FederalRegisterResponseLimitError",
+        "rawResponses",
       ].sort();
 
       const actualExports = Object.keys(pkg).sort();
       expect(actualExports).toEqual(expectedRuntimeExports);
-      expect(actualExports.length).toBe(12);
+      expect(actualExports.length).toBe(16);
     });
 
     test("8.2 Stale root operation functions are strictly absent from package root", () => {

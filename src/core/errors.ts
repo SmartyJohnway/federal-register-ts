@@ -9,12 +9,12 @@
 export type BodyKind = "json" | "text" | "empty";
 
 export interface ApiStatusMessageError {
-  readonly status: 400 | 404 | 405 | 500;
+  readonly status: number;
   readonly message: string;
 }
 
 export interface SearchValidationError {
-  readonly errors: Record<string, string>;
+  readonly errors: Readonly<Partial<Record<string,unknown>>>;
 }
 
 export interface AgencyNotFoundError {

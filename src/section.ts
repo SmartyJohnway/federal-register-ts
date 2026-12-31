@@ -5,15 +5,12 @@ import { Base } from "./base";
 import { Client } from "./client";
 import { HighlightedDocument } from "./highlighted_document";
 
-export interface ISectionAttributes {
-  name: string;
-  slug?: string;
-  highlighted_documents?: any[]; // Will be HighlightedDocument objects
-}
+/** @deprecated Unvalidated legacy attributes; use the canonical wire model. */
+export type ISectionAttributes = Record<string,unknown>;
 
 export class Section extends Base {
-  public get name(): string { return this.getAttribute("name"); }
-  public get slug(): string | undefined { return this.getAttribute("slug"); }
+  public get name(): unknown { return this.getAttribute("name"); }
+  public get slug(): unknown { return this.getAttribute("slug"); }
 
   // Corresponds to FederalRegister::Section.search
   public static async search(args: Record<string, any> = {}): Promise<Record<string, Section>> {

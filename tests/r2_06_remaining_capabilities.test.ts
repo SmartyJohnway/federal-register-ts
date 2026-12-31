@@ -301,7 +301,7 @@ describe("R2-06 Remaining Capability Families (21 Operations) Suite", () => {
         "https://www.federalregister.gov/api/v1/effective-dates?start_date=2026-09-16&end_date=2026-09-30"
       );
       expect(res).toEqual(mockCalc);
-      expect(res["2026-09-16"]["30"].delay_reasons).toContain("weekend");
+      expect(res["2026-09-16"]?.["30"]?.delay_reasons).toContain("weekend");
     });
 
     test("7.2 fr.effectiveDates.calculate - throws FederalRegisterEffectiveDateRangeError on 400 range error", async () => {
@@ -471,8 +471,8 @@ describe("R2-06 Remaining Capability Families (21 Operations) Suite", () => {
       const res: ImageMetadataMap = await client.images.find({ identifier: "EP16SE26.001" });
       expect(capturedUrls[0]).toBe("https://www.federalregister.gov/api/v1/images/EP16SE26.001");
       expect(res).toEqual(mockImageMap);
-      expect(res.medium.identifier).toBe("EP16SE26.001");
-      expect(res.medium.width).toBe(800);
+      expect(res.medium?.identifier).toBe("EP16SE26.001");
+      expect(res.medium?.width).toBe(800);
     });
 
     test("9.2 fr.images.find - maps HTTP 404 with body {} to FederalRegisterEmptyJsonError", async () => {
@@ -601,9 +601,9 @@ describe("R2-06 Remaining Capability Families (21 Operations) Suite", () => {
       expect(capturedUrls[0]).toBe("https://www.federalregister.gov/api/v1/clippings");
       expect(res).toEqual(mockClippings);
       expect(res.clippings).toHaveLength(0);
-      expect(res.folders[0].name).toBe("My Clipboard");
-      expect(res.folders[0].slug).toBe("my-clippings");
-      expect(res.folders[0].doc_count).toBe(0);
+      expect(res.folders?.[0]?.name).toBe("My Clipboard");
+      expect(res.folders?.[0]?.slug).toBe("my-clippings");
+      expect(res.folders?.[0]?.doc_count).toBe(0);
     });
   });
 

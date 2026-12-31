@@ -8,7 +8,7 @@ import { Base } from "./base";
  * The attributes for this class are an array: [identifier, {size: url, ...}]
  */
 export class DocumentImage extends Base {
-  private get rawIdentifier(): string {
+  private get rawIdentifier(): unknown {
     return this.attributes[0];
   }
 
@@ -19,7 +19,7 @@ export class DocumentImage extends Base {
   /**
    * The identifier for the image.
    */
-  public identifier(): string {
+  public identifier(): unknown {
     return this.rawIdentifier;
   }
 
@@ -35,7 +35,7 @@ export class DocumentImage extends Base {
    * @param size The desired image size.
    * @returns The URL for the image, or undefined if the size is not available.
    */
-  public urlFor(size: string): string | undefined {
+  public urlFor(size: string): unknown {
     return this.rawSizes[size];
   }
 
@@ -43,7 +43,7 @@ export class DocumentImage extends Base {
    * Get the default URL for the image, preferring 'original_png' if available.
    * @returns The default image URL.
    */
-  public defaultUrl(): string | undefined {
+  public defaultUrl(): unknown {
     return this.sizes().includes('original_png') ? this.urlFor('original_png') : this.urlFor('original');
   }
 }

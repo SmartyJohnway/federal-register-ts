@@ -5,26 +5,18 @@ import { encodePathIdentifier } from "./request/path";
 import { Base } from "./base";
 import { Client } from "./client";
 
-export interface ISuggestedSearchAttributes {
-  description?: string;
-  documents_in_last_year?: number;
-  documents_with_open_comment_periods?: number;
-  position?: number;
-  search_conditions?: any;
-  section?: string;
-  slug: string;
-  title: string;
-}
+/** @deprecated Unvalidated legacy attributes; use the canonical wire model. */
+export type ISuggestedSearchAttributes = Record<string,unknown>;
 
 export class SuggestedSearch extends Base {
-  public get description(): string | undefined { return this.getAttribute("description"); }
-  public get documents_in_last_year(): number | undefined { return this.getAttribute("documents_in_last_year", { type: "integer" }); }
-  public get documents_with_open_comment_periods(): number | undefined { return this.getAttribute("documents_with_open_comment_periods", { type: "integer" }); }
-  public get position(): number | undefined { return this.getAttribute("position", { type: "integer" }); }
-  public get search_conditions(): any | undefined { return this.getAttribute("search_conditions"); }
-  public get section(): string | undefined { return this.getAttribute("section"); }
-  public get slug(): string { return this.getAttribute("slug"); }
-  public get title(): string { return this.getAttribute("title"); }
+  public get description(): unknown { return this.getAttribute("description"); }
+  public get documents_in_last_year(): number | null | undefined { return this.getAttribute("documents_in_last_year", { type: "integer" }); }
+  public get documents_with_open_comment_periods(): number | null | undefined { return this.getAttribute("documents_with_open_comment_periods", { type: "integer" }); }
+  public get position(): number | null | undefined { return this.getAttribute("position", { type: "integer" }); }
+  public get search_conditions(): unknown { return this.getAttribute("search_conditions"); }
+  public get section(): unknown { return this.getAttribute("section"); }
+  public get slug(): unknown { return this.getAttribute("slug"); }
+  public get title(): unknown { return this.getAttribute("title"); }
 
   // Corresponds to FederalRegister::SuggestedSearch.search
   public static async search(args: Record<string, any> = {}): Promise<Record<string, SuggestedSearch[]>> {

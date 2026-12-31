@@ -1,3 +1,4 @@
+import {rawResponses,FederalRegisterResponseShapeError} from "../src";
 import { FederalRegisterClient } from "../src/core/client";
 import {
   FederalRegisterSearchValidationError,
@@ -170,7 +171,7 @@ describe("R2-05 Facets & Aggregations (15 Operations) Contract Suite", () => {
       const res = await client.documents.facets.daily();
       expect(capturedUrls[0]).toBe("https://www.federalregister.gov/api/v1/documents/facets/daily");
       expect(res).toEqual(mockResult);
-      expect(res["2026-09-16"].count).toBe(0);
+      expect(res["2026-09-16"]?.count).toBe(0);
     });
 
     test("1.7 fr.documents.facets.weekly - suffixless route and Monday-oriented format", async () => {
@@ -241,8 +242,8 @@ describe("R2-05 Facets & Aggregations (15 Operations) Contract Suite", () => {
       };
       const client = createClient(quirkLikePayload, 200);
 
-      const res = await client.documents.facets.type();
-      expect(res).toEqual(quirkLikePayload);
+      await expect(client.documents.facets.type()).rejects.toBeInstanceOf(FederalRegisterResponseShapeError);
+      await expect(rawResponses(client).request("documents.facets.type")).resolves.toEqual(quirkLikePayload);
     });
   });
 
@@ -322,8 +323,8 @@ describe("R2-05 Facets & Aggregations (15 Operations) Contract Suite", () => {
       };
       const client = createClient(quirkLikePayload, 200);
 
-      const res = await client.publicInspection.facets.agency();
-      expect(res).toEqual(quirkLikePayload);
+      await expect(client.publicInspection.facets.agency()).rejects.toBeInstanceOf(FederalRegisterResponseShapeError);
+      await expect(rawResponses(client).request("publicInspection.facets.agency")).resolves.toEqual(quirkLikePayload);
     });
   });
 

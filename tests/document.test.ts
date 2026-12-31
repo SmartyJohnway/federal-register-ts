@@ -90,7 +90,7 @@ describe('Document', () => {
     it('should return page views data', () => {
       const doc = new Document(mockDocAttributes);
       const pageViews = doc.getPageViews();
-      expect(pageViews?.count).toBe(mockDocAttributes.page_views?.count);
+      expect(pageViews?.count).toBe(100); // exact fixture count; unvalidated input is unknown
       expect(pageViews?.last_updated).toBeInstanceOf(Date);
     });
   });

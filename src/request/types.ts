@@ -146,117 +146,25 @@ export interface ProjectionParams<TField extends string> {
  * 4.19 DocumentField
  * Exact 53-field public Document allowlist.
  */
-export type DocumentField =
-  | "abstract"
-  | "action"
-  | "agencies"
-  | "agency_names"
-  | "body_html_url"
-  | "cfr_references"
-  | "citation"
-  | "comment_url"
-  | "comments_close_on"
-  | "correction_of"
-  | "corrections"
-  | "dates"
-  | "disposition_notes"
-  | "docket_id"
-  | "docket_ids"
-  | "dockets"
-  | "document_number"
-  | "effective_on"
-  | "end_page"
-  | "excerpts"
-  | "executive_order_notes"
-  | "executive_order_number"
-  | "explanation"
-  | "full_text_xml_url"
-  | "html_url"
-  | "images"
-  | "images_metadata"
-  | "json_url"
-  | "mods_url"
-  | "not_received_for_publication"
-  | "page_length"
-  | "page_views"
-  | "pdf_url"
-  | "president"
-  | "presidential_document_number"
-  | "proclamation_number"
-  | "public_inspection_pdf_url"
-  | "publication_date"
-  | "raw_text_url"
-  | "regulation_id_number_info"
-  | "regulation_id_numbers"
-  | "regulations_dot_gov_info"
-  | "regulations_dot_gov_url"
-  | "significant"
-  | "signing_date"
-  | "start_page"
-  | "subtype"
-  | "title"
-  | "toc_doc"
-  | "toc_subject"
-  | "topics"
-  | "type"
-  | "volume";
+export type DocumentField = keyof import("../services/wire-models").DocumentRecord;
 
 /**
  * 4.20 PublicInspectionField
  * Exact 27-field Public Inspection allowlist.
  */
-export type PublicInspectionField =
-  | "agencies"
-  | "agency_letters"
-  | "agency_names"
-  | "docket_numbers"
-  | "document_number"
-  | "editorial_note"
-  | "excerpts"
-  | "filed_at"
-  | "filing_type"
-  | "html_url"
-  | "json_url"
-  | "last_public_inspection_issue"
-  | "num_pages"
-  | "page_views"
-  | "pdf_file_name"
-  | "pdf_file_size"
-  | "pdf_updated_at"
-  | "pdf_url"
-  | "publication_date"
-  | "raw_text_url"
-  | "subject_1"
-  | "subject_2"
-  | "subject_3"
-  | "title"
-  | "toc_doc"
-  | "toc_subject"
-  | "type";
+export type PublicInspectionField = keyof import("../services/wire-models").PublicInspectionRecord;
 
 /**
  * 4.21 AgencyField
  * Exact 12 base Agency projection fields.
  */
-export type AgencyField =
-  | "id"
-  | "parent_id"
-  | "child_ids"
-  | "child_slugs"
-  | "name"
-  | "short_name"
-  | "slug"
-  | "url"
-  | "agency_url"
-  | "description"
-  | "recent_articles_url"
-  | "logo";
+export type AgencyField = Exclude<keyof import("../services/wire-models").AgencyRecord,"json_url">;
 
 /**
  * 4.22 TopicField
  * Exact 3-field Topic projection allowlist.
  */
-export type TopicField = "name" | "slug" | "url";
+export type TopicField = keyof import("../services/wire-models").TopicRecord;
 
 /**
  * 4.23 DocumentSearchConditions

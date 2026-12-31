@@ -1,6 +1,6 @@
 {
   "name": "federal-register-ts",
-  "version": "1.2.0",
+  "version": "2.0.0-rc.1",
   "description": "Independent, type-safe TypeScript SDK for the FederalRegister.gov API.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -15,15 +15,18 @@
     "docs/SEARCH.md",
     "docs/TRANSPORT_RELIABILITY.md",
     "docs/USAGE.md",
-    "docs/USAGE.zh-TW.md"
+    "docs/USAGE.zh-TW.md",
+    "docs/MIGRATION_2_0.md",
+    "docs/V2_CONTRACT.md"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "npm run generate:wire && tsc",
     "prepublishOnly": "npm run build",
     "test": "jest",
     "test:ci": "jest --runInBand",
     "typecheck": "tsc --noEmit",
-    "examples": "node examples/run-all-examples.js"
+    "examples": "node examples/run-all-examples.js",
+    "generate:wire": "node scripts/generate-v2-wire.cjs"
   },
   "keywords": [
     "federal-register",
@@ -49,5 +52,1228 @@
     "jest": "^30.5.1",
     "ts-jest": "^29.4.12",
     "typescript": "^5.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./projections": {
+      "types": "./dist/projections.d.ts",
+      "import": "./dist/projections.js",
+      "require": "./dist/projections.js",
+      "default": "./dist/projections.js"
+    },
+    "./validation": {
+      "types": "./dist/validation.d.ts",
+      "import": "./dist/validation.js",
+      "require": "./dist/validation.js",
+      "default": "./dist/validation.js"
+    },
+    "./reliability": {
+      "types": "./dist/reliability.d.ts",
+      "import": "./dist/reliability.js",
+      "require": "./dist/reliability.js",
+      "default": "./dist/reliability.js"
+    },
+    "./evidence": {
+      "types": "./dist/evidence.d.ts",
+      "import": "./dist/evidence.js",
+      "require": "./dist/evidence.js",
+      "default": "./dist/evidence.js"
+    },
+    "./research": {
+      "types": "./dist/research.d.ts",
+      "import": "./dist/research.js",
+      "require": "./dist/research.js",
+      "default": "./dist/research.js"
+    },
+    "./dist/agency.d.ts": "./dist/agency.d.ts",
+    "./dist/agency.d.ts.map": "./dist/agency.d.ts.map",
+    "./dist/agency.js": {
+      "types": "./dist/agency.d.ts",
+      "import": "./dist/agency.js",
+      "require": "./dist/agency.js",
+      "default": "./dist/agency.js"
+    },
+    "./dist/agency": {
+      "types": "./dist/agency.d.ts",
+      "import": "./dist/agency.js",
+      "require": "./dist/agency.js",
+      "default": "./dist/agency.js"
+    },
+    "./dist/agency.js.map": "./dist/agency.js.map",
+    "./dist/aggregator.d.ts": "./dist/aggregator.d.ts",
+    "./dist/aggregator.d.ts.map": "./dist/aggregator.d.ts.map",
+    "./dist/aggregator.js": {
+      "types": "./dist/aggregator.d.ts",
+      "import": "./dist/aggregator.js",
+      "require": "./dist/aggregator.js",
+      "default": "./dist/aggregator.js"
+    },
+    "./dist/aggregator": {
+      "types": "./dist/aggregator.d.ts",
+      "import": "./dist/aggregator.js",
+      "require": "./dist/aggregator.js",
+      "default": "./dist/aggregator.js"
+    },
+    "./dist/aggregator.js.map": "./dist/aggregator.js.map",
+    "./dist/base.d.ts": "./dist/base.d.ts",
+    "./dist/base.d.ts.map": "./dist/base.d.ts.map",
+    "./dist/base.js": {
+      "types": "./dist/base.d.ts",
+      "import": "./dist/base.js",
+      "require": "./dist/base.js",
+      "default": "./dist/base.js"
+    },
+    "./dist/base": {
+      "types": "./dist/base.d.ts",
+      "import": "./dist/base.js",
+      "require": "./dist/base.js",
+      "default": "./dist/base.js"
+    },
+    "./dist/base.js.map": "./dist/base.js.map",
+    "./dist/client.d.ts": "./dist/client.d.ts",
+    "./dist/client.d.ts.map": "./dist/client.d.ts.map",
+    "./dist/client.js": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js",
+      "require": "./dist/client.js",
+      "default": "./dist/client.js"
+    },
+    "./dist/client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js",
+      "require": "./dist/client.js",
+      "default": "./dist/client.js"
+    },
+    "./dist/client.js.map": "./dist/client.js.map",
+    "./dist/core/client.d.ts": "./dist/core/client.d.ts",
+    "./dist/core/client.d.ts.map": "./dist/core/client.d.ts.map",
+    "./dist/core/client.js": {
+      "types": "./dist/core/client.d.ts",
+      "import": "./dist/core/client.js",
+      "require": "./dist/core/client.js",
+      "default": "./dist/core/client.js"
+    },
+    "./dist/core/client": {
+      "types": "./dist/core/client.d.ts",
+      "import": "./dist/core/client.js",
+      "require": "./dist/core/client.js",
+      "default": "./dist/core/client.js"
+    },
+    "./dist/core/client.js.map": "./dist/core/client.js.map",
+    "./dist/core/errors.d.ts": "./dist/core/errors.d.ts",
+    "./dist/core/errors.d.ts.map": "./dist/core/errors.d.ts.map",
+    "./dist/core/errors.js": {
+      "types": "./dist/core/errors.d.ts",
+      "import": "./dist/core/errors.js",
+      "require": "./dist/core/errors.js",
+      "default": "./dist/core/errors.js"
+    },
+    "./dist/core/errors": {
+      "types": "./dist/core/errors.d.ts",
+      "import": "./dist/core/errors.js",
+      "require": "./dist/core/errors.js",
+      "default": "./dist/core/errors.js"
+    },
+    "./dist/core/errors.js.map": "./dist/core/errors.js.map",
+    "./dist/core/index.d.ts": "./dist/core/index.d.ts",
+    "./dist/core/index.d.ts.map": "./dist/core/index.d.ts.map",
+    "./dist/core/index.js": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "require": "./dist/core/index.js",
+      "default": "./dist/core/index.js"
+    },
+    "./dist/core/index": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "require": "./dist/core/index.js",
+      "default": "./dist/core/index.js"
+    },
+    "./dist/core/index.js.map": "./dist/core/index.js.map",
+    "./dist/core/internal/decoded-text.d.ts": "./dist/core/internal/decoded-text.d.ts",
+    "./dist/core/internal/decoded-text.d.ts.map": "./dist/core/internal/decoded-text.d.ts.map",
+    "./dist/core/internal/decoded-text.js": {
+      "types": "./dist/core/internal/decoded-text.d.ts",
+      "import": "./dist/core/internal/decoded-text.js",
+      "require": "./dist/core/internal/decoded-text.js",
+      "default": "./dist/core/internal/decoded-text.js"
+    },
+    "./dist/core/internal/decoded-text": {
+      "types": "./dist/core/internal/decoded-text.d.ts",
+      "import": "./dist/core/internal/decoded-text.js",
+      "require": "./dist/core/internal/decoded-text.js",
+      "default": "./dist/core/internal/decoded-text.js"
+    },
+    "./dist/core/internal/decoded-text.js.map": "./dist/core/internal/decoded-text.js.map",
+    "./dist/core/internal/failure-evidence.d.ts": "./dist/core/internal/failure-evidence.d.ts",
+    "./dist/core/internal/failure-evidence.d.ts.map": "./dist/core/internal/failure-evidence.d.ts.map",
+    "./dist/core/internal/failure-evidence.js": {
+      "types": "./dist/core/internal/failure-evidence.d.ts",
+      "import": "./dist/core/internal/failure-evidence.js",
+      "require": "./dist/core/internal/failure-evidence.js",
+      "default": "./dist/core/internal/failure-evidence.js"
+    },
+    "./dist/core/internal/failure-evidence": {
+      "types": "./dist/core/internal/failure-evidence.d.ts",
+      "import": "./dist/core/internal/failure-evidence.js",
+      "require": "./dist/core/internal/failure-evidence.js",
+      "default": "./dist/core/internal/failure-evidence.js"
+    },
+    "./dist/core/internal/failure-evidence.js.map": "./dist/core/internal/failure-evidence.js.map",
+    "./dist/core/internal/http-date.d.ts": "./dist/core/internal/http-date.d.ts",
+    "./dist/core/internal/http-date.d.ts.map": "./dist/core/internal/http-date.d.ts.map",
+    "./dist/core/internal/http-date.js": {
+      "types": "./dist/core/internal/http-date.d.ts",
+      "import": "./dist/core/internal/http-date.js",
+      "require": "./dist/core/internal/http-date.js",
+      "default": "./dist/core/internal/http-date.js"
+    },
+    "./dist/core/internal/http-date": {
+      "types": "./dist/core/internal/http-date.d.ts",
+      "import": "./dist/core/internal/http-date.js",
+      "require": "./dist/core/internal/http-date.js",
+      "default": "./dist/core/internal/http-date.js"
+    },
+    "./dist/core/internal/http-date.js.map": "./dist/core/internal/http-date.js.map",
+    "./dist/core/internal/policy-execution.d.ts": "./dist/core/internal/policy-execution.d.ts",
+    "./dist/core/internal/policy-execution.d.ts.map": "./dist/core/internal/policy-execution.d.ts.map",
+    "./dist/core/internal/policy-execution.js": {
+      "types": "./dist/core/internal/policy-execution.d.ts",
+      "import": "./dist/core/internal/policy-execution.js",
+      "require": "./dist/core/internal/policy-execution.js",
+      "default": "./dist/core/internal/policy-execution.js"
+    },
+    "./dist/core/internal/policy-execution": {
+      "types": "./dist/core/internal/policy-execution.d.ts",
+      "import": "./dist/core/internal/policy-execution.js",
+      "require": "./dist/core/internal/policy-execution.js",
+      "default": "./dist/core/internal/policy-execution.js"
+    },
+    "./dist/core/internal/policy-execution.js.map": "./dist/core/internal/policy-execution.js.map",
+    "./dist/core/internal/response-contracts.d.ts": "./dist/core/internal/response-contracts.d.ts",
+    "./dist/core/internal/response-contracts.d.ts.map": "./dist/core/internal/response-contracts.d.ts.map",
+    "./dist/core/internal/response-contracts.js": {
+      "types": "./dist/core/internal/response-contracts.d.ts",
+      "import": "./dist/core/internal/response-contracts.js",
+      "require": "./dist/core/internal/response-contracts.js",
+      "default": "./dist/core/internal/response-contracts.js"
+    },
+    "./dist/core/internal/response-contracts": {
+      "types": "./dist/core/internal/response-contracts.d.ts",
+      "import": "./dist/core/internal/response-contracts.js",
+      "require": "./dist/core/internal/response-contracts.js",
+      "default": "./dist/core/internal/response-contracts.js"
+    },
+    "./dist/core/internal/response-contracts.js.map": "./dist/core/internal/response-contracts.js.map",
+    "./dist/core/internal/runtime.d.ts": "./dist/core/internal/runtime.d.ts",
+    "./dist/core/internal/runtime.d.ts.map": "./dist/core/internal/runtime.d.ts.map",
+    "./dist/core/internal/runtime.js": {
+      "types": "./dist/core/internal/runtime.d.ts",
+      "import": "./dist/core/internal/runtime.js",
+      "require": "./dist/core/internal/runtime.js",
+      "default": "./dist/core/internal/runtime.js"
+    },
+    "./dist/core/internal/runtime": {
+      "types": "./dist/core/internal/runtime.d.ts",
+      "import": "./dist/core/internal/runtime.js",
+      "require": "./dist/core/internal/runtime.js",
+      "default": "./dist/core/internal/runtime.js"
+    },
+    "./dist/core/internal/runtime.js.map": "./dist/core/internal/runtime.js.map",
+    "./dist/core/internal/validate-response-shape.d.ts": "./dist/core/internal/validate-response-shape.d.ts",
+    "./dist/core/internal/validate-response-shape.d.ts.map": "./dist/core/internal/validate-response-shape.d.ts.map",
+    "./dist/core/internal/validate-response-shape.js": {
+      "types": "./dist/core/internal/validate-response-shape.d.ts",
+      "import": "./dist/core/internal/validate-response-shape.js",
+      "require": "./dist/core/internal/validate-response-shape.js",
+      "default": "./dist/core/internal/validate-response-shape.js"
+    },
+    "./dist/core/internal/validate-response-shape": {
+      "types": "./dist/core/internal/validate-response-shape.d.ts",
+      "import": "./dist/core/internal/validate-response-shape.js",
+      "require": "./dist/core/internal/validate-response-shape.js",
+      "default": "./dist/core/internal/validate-response-shape.js"
+    },
+    "./dist/core/internal/validate-response-shape.js.map": "./dist/core/internal/validate-response-shape.js.map",
+    "./dist/core/policy.d.ts": "./dist/core/policy.d.ts",
+    "./dist/core/policy.d.ts.map": "./dist/core/policy.d.ts.map",
+    "./dist/core/policy.js": {
+      "types": "./dist/core/policy.d.ts",
+      "import": "./dist/core/policy.js",
+      "require": "./dist/core/policy.js",
+      "default": "./dist/core/policy.js"
+    },
+    "./dist/core/policy": {
+      "types": "./dist/core/policy.d.ts",
+      "import": "./dist/core/policy.js",
+      "require": "./dist/core/policy.js",
+      "default": "./dist/core/policy.js"
+    },
+    "./dist/core/policy.js.map": "./dist/core/policy.js.map",
+    "./dist/core/reliability.d.ts": "./dist/core/reliability.d.ts",
+    "./dist/core/reliability.d.ts.map": "./dist/core/reliability.d.ts.map",
+    "./dist/core/reliability.js": {
+      "types": "./dist/core/reliability.d.ts",
+      "import": "./dist/core/reliability.js",
+      "require": "./dist/core/reliability.js",
+      "default": "./dist/core/reliability.js"
+    },
+    "./dist/core/reliability": {
+      "types": "./dist/core/reliability.d.ts",
+      "import": "./dist/core/reliability.js",
+      "require": "./dist/core/reliability.js",
+      "default": "./dist/core/reliability.js"
+    },
+    "./dist/core/reliability.js.map": "./dist/core/reliability.js.map",
+    "./dist/core/transport.d.ts": "./dist/core/transport.d.ts",
+    "./dist/core/transport.d.ts.map": "./dist/core/transport.d.ts.map",
+    "./dist/core/transport.js": {
+      "types": "./dist/core/transport.d.ts",
+      "import": "./dist/core/transport.js",
+      "require": "./dist/core/transport.js",
+      "default": "./dist/core/transport.js"
+    },
+    "./dist/core/transport": {
+      "types": "./dist/core/transport.d.ts",
+      "import": "./dist/core/transport.js",
+      "require": "./dist/core/transport.js",
+      "default": "./dist/core/transport.js"
+    },
+    "./dist/core/transport.js.map": "./dist/core/transport.js.map",
+    "./dist/document.d.ts": "./dist/document.d.ts",
+    "./dist/document.d.ts.map": "./dist/document.d.ts.map",
+    "./dist/document.js": {
+      "types": "./dist/document.d.ts",
+      "import": "./dist/document.js",
+      "require": "./dist/document.js",
+      "default": "./dist/document.js"
+    },
+    "./dist/document": {
+      "types": "./dist/document.d.ts",
+      "import": "./dist/document.js",
+      "require": "./dist/document.js",
+      "default": "./dist/document.js"
+    },
+    "./dist/document.js.map": "./dist/document.js.map",
+    "./dist/document_image.d.ts": "./dist/document_image.d.ts",
+    "./dist/document_image.d.ts.map": "./dist/document_image.d.ts.map",
+    "./dist/document_image.js": {
+      "types": "./dist/document_image.d.ts",
+      "import": "./dist/document_image.js",
+      "require": "./dist/document_image.js",
+      "default": "./dist/document_image.js"
+    },
+    "./dist/document_image": {
+      "types": "./dist/document_image.d.ts",
+      "import": "./dist/document_image.js",
+      "require": "./dist/document_image.js",
+      "default": "./dist/document_image.js"
+    },
+    "./dist/document_image.js.map": "./dist/document_image.js.map",
+    "./dist/document_search_details.d.ts": "./dist/document_search_details.d.ts",
+    "./dist/document_search_details.d.ts.map": "./dist/document_search_details.d.ts.map",
+    "./dist/document_search_details.js": {
+      "types": "./dist/document_search_details.d.ts",
+      "import": "./dist/document_search_details.js",
+      "require": "./dist/document_search_details.js",
+      "default": "./dist/document_search_details.js"
+    },
+    "./dist/document_search_details": {
+      "types": "./dist/document_search_details.d.ts",
+      "import": "./dist/document_search_details.js",
+      "require": "./dist/document_search_details.js",
+      "default": "./dist/document_search_details.js"
+    },
+    "./dist/document_search_details.js.map": "./dist/document_search_details.js.map",
+    "./dist/evidence.d.ts": "./dist/evidence.d.ts",
+    "./dist/evidence.d.ts.map": "./dist/evidence.d.ts.map",
+    "./dist/evidence.js": {
+      "types": "./dist/evidence.d.ts",
+      "import": "./dist/evidence.js",
+      "require": "./dist/evidence.js",
+      "default": "./dist/evidence.js"
+    },
+    "./dist/evidence": {
+      "types": "./dist/evidence.d.ts",
+      "import": "./dist/evidence.js",
+      "require": "./dist/evidence.js",
+      "default": "./dist/evidence.js"
+    },
+    "./dist/evidence.js.map": "./dist/evidence.js.map",
+    "./dist/facet.d.ts": "./dist/facet.d.ts",
+    "./dist/facet.d.ts.map": "./dist/facet.d.ts.map",
+    "./dist/facet.js": {
+      "types": "./dist/facet.d.ts",
+      "import": "./dist/facet.js",
+      "require": "./dist/facet.js",
+      "default": "./dist/facet.js"
+    },
+    "./dist/facet": {
+      "types": "./dist/facet.d.ts",
+      "import": "./dist/facet.js",
+      "require": "./dist/facet.js",
+      "default": "./dist/facet.js"
+    },
+    "./dist/facet.js.map": "./dist/facet.js.map",
+    "./dist/facet_result_set.d.ts": "./dist/facet_result_set.d.ts",
+    "./dist/facet_result_set.d.ts.map": "./dist/facet_result_set.d.ts.map",
+    "./dist/facet_result_set.js": {
+      "types": "./dist/facet_result_set.d.ts",
+      "import": "./dist/facet_result_set.js",
+      "require": "./dist/facet_result_set.js",
+      "default": "./dist/facet_result_set.js"
+    },
+    "./dist/facet_result_set": {
+      "types": "./dist/facet_result_set.d.ts",
+      "import": "./dist/facet_result_set.js",
+      "require": "./dist/facet_result_set.js",
+      "default": "./dist/facet_result_set.js"
+    },
+    "./dist/facet_result_set.js.map": "./dist/facet_result_set.js.map",
+    "./dist/facets/document/agency.d.ts": "./dist/facets/document/agency.d.ts",
+    "./dist/facets/document/agency.d.ts.map": "./dist/facets/document/agency.d.ts.map",
+    "./dist/facets/document/agency.js": {
+      "types": "./dist/facets/document/agency.d.ts",
+      "import": "./dist/facets/document/agency.js",
+      "require": "./dist/facets/document/agency.js",
+      "default": "./dist/facets/document/agency.js"
+    },
+    "./dist/facets/document/agency": {
+      "types": "./dist/facets/document/agency.d.ts",
+      "import": "./dist/facets/document/agency.js",
+      "require": "./dist/facets/document/agency.js",
+      "default": "./dist/facets/document/agency.js"
+    },
+    "./dist/facets/document/agency.js.map": "./dist/facets/document/agency.js.map",
+    "./dist/facets/document/daily.d.ts": "./dist/facets/document/daily.d.ts",
+    "./dist/facets/document/daily.d.ts.map": "./dist/facets/document/daily.d.ts.map",
+    "./dist/facets/document/daily.js": {
+      "types": "./dist/facets/document/daily.d.ts",
+      "import": "./dist/facets/document/daily.js",
+      "require": "./dist/facets/document/daily.js",
+      "default": "./dist/facets/document/daily.js"
+    },
+    "./dist/facets/document/daily": {
+      "types": "./dist/facets/document/daily.d.ts",
+      "import": "./dist/facets/document/daily.js",
+      "require": "./dist/facets/document/daily.js",
+      "default": "./dist/facets/document/daily.js"
+    },
+    "./dist/facets/document/daily.js.map": "./dist/facets/document/daily.js.map",
+    "./dist/facets/document/frequency.d.ts": "./dist/facets/document/frequency.d.ts",
+    "./dist/facets/document/frequency.d.ts.map": "./dist/facets/document/frequency.d.ts.map",
+    "./dist/facets/document/frequency.js": {
+      "types": "./dist/facets/document/frequency.d.ts",
+      "import": "./dist/facets/document/frequency.js",
+      "require": "./dist/facets/document/frequency.js",
+      "default": "./dist/facets/document/frequency.js"
+    },
+    "./dist/facets/document/frequency": {
+      "types": "./dist/facets/document/frequency.d.ts",
+      "import": "./dist/facets/document/frequency.js",
+      "require": "./dist/facets/document/frequency.js",
+      "default": "./dist/facets/document/frequency.js"
+    },
+    "./dist/facets/document/frequency.js.map": "./dist/facets/document/frequency.js.map",
+    "./dist/facets/document/monthly.d.ts": "./dist/facets/document/monthly.d.ts",
+    "./dist/facets/document/monthly.d.ts.map": "./dist/facets/document/monthly.d.ts.map",
+    "./dist/facets/document/monthly.js": {
+      "types": "./dist/facets/document/monthly.d.ts",
+      "import": "./dist/facets/document/monthly.js",
+      "require": "./dist/facets/document/monthly.js",
+      "default": "./dist/facets/document/monthly.js"
+    },
+    "./dist/facets/document/monthly": {
+      "types": "./dist/facets/document/monthly.d.ts",
+      "import": "./dist/facets/document/monthly.js",
+      "require": "./dist/facets/document/monthly.js",
+      "default": "./dist/facets/document/monthly.js"
+    },
+    "./dist/facets/document/monthly.js.map": "./dist/facets/document/monthly.js.map",
+    "./dist/facets/document/quarterly.d.ts": "./dist/facets/document/quarterly.d.ts",
+    "./dist/facets/document/quarterly.d.ts.map": "./dist/facets/document/quarterly.d.ts.map",
+    "./dist/facets/document/quarterly.js": {
+      "types": "./dist/facets/document/quarterly.d.ts",
+      "import": "./dist/facets/document/quarterly.js",
+      "require": "./dist/facets/document/quarterly.js",
+      "default": "./dist/facets/document/quarterly.js"
+    },
+    "./dist/facets/document/quarterly": {
+      "types": "./dist/facets/document/quarterly.d.ts",
+      "import": "./dist/facets/document/quarterly.js",
+      "require": "./dist/facets/document/quarterly.js",
+      "default": "./dist/facets/document/quarterly.js"
+    },
+    "./dist/facets/document/quarterly.js.map": "./dist/facets/document/quarterly.js.map",
+    "./dist/facets/document/section.d.ts": "./dist/facets/document/section.d.ts",
+    "./dist/facets/document/section.d.ts.map": "./dist/facets/document/section.d.ts.map",
+    "./dist/facets/document/section.js": {
+      "types": "./dist/facets/document/section.d.ts",
+      "import": "./dist/facets/document/section.js",
+      "require": "./dist/facets/document/section.js",
+      "default": "./dist/facets/document/section.js"
+    },
+    "./dist/facets/document/section": {
+      "types": "./dist/facets/document/section.d.ts",
+      "import": "./dist/facets/document/section.js",
+      "require": "./dist/facets/document/section.js",
+      "default": "./dist/facets/document/section.js"
+    },
+    "./dist/facets/document/section.js.map": "./dist/facets/document/section.js.map",
+    "./dist/facets/document/topic.d.ts": "./dist/facets/document/topic.d.ts",
+    "./dist/facets/document/topic.d.ts.map": "./dist/facets/document/topic.d.ts.map",
+    "./dist/facets/document/topic.js": {
+      "types": "./dist/facets/document/topic.d.ts",
+      "import": "./dist/facets/document/topic.js",
+      "require": "./dist/facets/document/topic.js",
+      "default": "./dist/facets/document/topic.js"
+    },
+    "./dist/facets/document/topic": {
+      "types": "./dist/facets/document/topic.d.ts",
+      "import": "./dist/facets/document/topic.js",
+      "require": "./dist/facets/document/topic.js",
+      "default": "./dist/facets/document/topic.js"
+    },
+    "./dist/facets/document/topic.js.map": "./dist/facets/document/topic.js.map",
+    "./dist/facets/document/type.d.ts": "./dist/facets/document/type.d.ts",
+    "./dist/facets/document/type.d.ts.map": "./dist/facets/document/type.d.ts.map",
+    "./dist/facets/document/type.js": {
+      "types": "./dist/facets/document/type.d.ts",
+      "import": "./dist/facets/document/type.js",
+      "require": "./dist/facets/document/type.js",
+      "default": "./dist/facets/document/type.js"
+    },
+    "./dist/facets/document/type": {
+      "types": "./dist/facets/document/type.d.ts",
+      "import": "./dist/facets/document/type.js",
+      "require": "./dist/facets/document/type.js",
+      "default": "./dist/facets/document/type.js"
+    },
+    "./dist/facets/document/type.js.map": "./dist/facets/document/type.js.map",
+    "./dist/facets/document/weekly.d.ts": "./dist/facets/document/weekly.d.ts",
+    "./dist/facets/document/weekly.d.ts.map": "./dist/facets/document/weekly.d.ts.map",
+    "./dist/facets/document/weekly.js": {
+      "types": "./dist/facets/document/weekly.d.ts",
+      "import": "./dist/facets/document/weekly.js",
+      "require": "./dist/facets/document/weekly.js",
+      "default": "./dist/facets/document/weekly.js"
+    },
+    "./dist/facets/document/weekly": {
+      "types": "./dist/facets/document/weekly.d.ts",
+      "import": "./dist/facets/document/weekly.js",
+      "require": "./dist/facets/document/weekly.js",
+      "default": "./dist/facets/document/weekly.js"
+    },
+    "./dist/facets/document/weekly.js.map": "./dist/facets/document/weekly.js.map",
+    "./dist/facets/document/yearly.d.ts": "./dist/facets/document/yearly.d.ts",
+    "./dist/facets/document/yearly.d.ts.map": "./dist/facets/document/yearly.d.ts.map",
+    "./dist/facets/document/yearly.js": {
+      "types": "./dist/facets/document/yearly.d.ts",
+      "import": "./dist/facets/document/yearly.js",
+      "require": "./dist/facets/document/yearly.js",
+      "default": "./dist/facets/document/yearly.js"
+    },
+    "./dist/facets/document/yearly": {
+      "types": "./dist/facets/document/yearly.d.ts",
+      "import": "./dist/facets/document/yearly.js",
+      "require": "./dist/facets/document/yearly.js",
+      "default": "./dist/facets/document/yearly.js"
+    },
+    "./dist/facets/document/yearly.js.map": "./dist/facets/document/yearly.js.map",
+    "./dist/facets/presidential_document_type.d.ts": "./dist/facets/presidential_document_type.d.ts",
+    "./dist/facets/presidential_document_type.d.ts.map": "./dist/facets/presidential_document_type.d.ts.map",
+    "./dist/facets/presidential_document_type.js": {
+      "types": "./dist/facets/presidential_document_type.d.ts",
+      "import": "./dist/facets/presidential_document_type.js",
+      "require": "./dist/facets/presidential_document_type.js",
+      "default": "./dist/facets/presidential_document_type.js"
+    },
+    "./dist/facets/presidential_document_type": {
+      "types": "./dist/facets/presidential_document_type.d.ts",
+      "import": "./dist/facets/presidential_document_type.js",
+      "require": "./dist/facets/presidential_document_type.js",
+      "default": "./dist/facets/presidential_document_type.js"
+    },
+    "./dist/facets/presidential_document_type.js.map": "./dist/facets/presidential_document_type.js.map",
+    "./dist/facets/public_inspection_document/agencies.d.ts": "./dist/facets/public_inspection_document/agencies.d.ts",
+    "./dist/facets/public_inspection_document/agencies.d.ts.map": "./dist/facets/public_inspection_document/agencies.d.ts.map",
+    "./dist/facets/public_inspection_document/agencies.js": {
+      "types": "./dist/facets/public_inspection_document/agencies.d.ts",
+      "import": "./dist/facets/public_inspection_document/agencies.js",
+      "require": "./dist/facets/public_inspection_document/agencies.js",
+      "default": "./dist/facets/public_inspection_document/agencies.js"
+    },
+    "./dist/facets/public_inspection_document/agencies": {
+      "types": "./dist/facets/public_inspection_document/agencies.d.ts",
+      "import": "./dist/facets/public_inspection_document/agencies.js",
+      "require": "./dist/facets/public_inspection_document/agencies.js",
+      "default": "./dist/facets/public_inspection_document/agencies.js"
+    },
+    "./dist/facets/public_inspection_document/agencies.js.map": "./dist/facets/public_inspection_document/agencies.js.map",
+    "./dist/facets/public_inspection_document/agency.d.ts": "./dist/facets/public_inspection_document/agency.d.ts",
+    "./dist/facets/public_inspection_document/agency.d.ts.map": "./dist/facets/public_inspection_document/agency.d.ts.map",
+    "./dist/facets/public_inspection_document/agency.js": {
+      "types": "./dist/facets/public_inspection_document/agency.d.ts",
+      "import": "./dist/facets/public_inspection_document/agency.js",
+      "require": "./dist/facets/public_inspection_document/agency.js",
+      "default": "./dist/facets/public_inspection_document/agency.js"
+    },
+    "./dist/facets/public_inspection_document/agency": {
+      "types": "./dist/facets/public_inspection_document/agency.d.ts",
+      "import": "./dist/facets/public_inspection_document/agency.js",
+      "require": "./dist/facets/public_inspection_document/agency.js",
+      "default": "./dist/facets/public_inspection_document/agency.js"
+    },
+    "./dist/facets/public_inspection_document/agency.js.map": "./dist/facets/public_inspection_document/agency.js.map",
+    "./dist/facets/public_inspection_document/type.d.ts": "./dist/facets/public_inspection_document/type.d.ts",
+    "./dist/facets/public_inspection_document/type.d.ts.map": "./dist/facets/public_inspection_document/type.d.ts.map",
+    "./dist/facets/public_inspection_document/type.js": {
+      "types": "./dist/facets/public_inspection_document/type.d.ts",
+      "import": "./dist/facets/public_inspection_document/type.js",
+      "require": "./dist/facets/public_inspection_document/type.js",
+      "default": "./dist/facets/public_inspection_document/type.js"
+    },
+    "./dist/facets/public_inspection_document/type": {
+      "types": "./dist/facets/public_inspection_document/type.d.ts",
+      "import": "./dist/facets/public_inspection_document/type.js",
+      "require": "./dist/facets/public_inspection_document/type.js",
+      "default": "./dist/facets/public_inspection_document/type.js"
+    },
+    "./dist/facets/public_inspection_document/type.js.map": "./dist/facets/public_inspection_document/type.js.map",
+    "./dist/facets/public_inspection_issue/daily.d.ts": "./dist/facets/public_inspection_issue/daily.d.ts",
+    "./dist/facets/public_inspection_issue/daily.d.ts.map": "./dist/facets/public_inspection_issue/daily.d.ts.map",
+    "./dist/facets/public_inspection_issue/daily.js": {
+      "types": "./dist/facets/public_inspection_issue/daily.d.ts",
+      "import": "./dist/facets/public_inspection_issue/daily.js",
+      "require": "./dist/facets/public_inspection_issue/daily.js",
+      "default": "./dist/facets/public_inspection_issue/daily.js"
+    },
+    "./dist/facets/public_inspection_issue/daily": {
+      "types": "./dist/facets/public_inspection_issue/daily.d.ts",
+      "import": "./dist/facets/public_inspection_issue/daily.js",
+      "require": "./dist/facets/public_inspection_issue/daily.js",
+      "default": "./dist/facets/public_inspection_issue/daily.js"
+    },
+    "./dist/facets/public_inspection_issue/daily.js.map": "./dist/facets/public_inspection_issue/daily.js.map",
+    "./dist/facets/public_inspection_issue/daily_filing.d.ts": "./dist/facets/public_inspection_issue/daily_filing.d.ts",
+    "./dist/facets/public_inspection_issue/daily_filing.d.ts.map": "./dist/facets/public_inspection_issue/daily_filing.d.ts.map",
+    "./dist/facets/public_inspection_issue/daily_filing.js": {
+      "types": "./dist/facets/public_inspection_issue/daily_filing.d.ts",
+      "import": "./dist/facets/public_inspection_issue/daily_filing.js",
+      "require": "./dist/facets/public_inspection_issue/daily_filing.js",
+      "default": "./dist/facets/public_inspection_issue/daily_filing.js"
+    },
+    "./dist/facets/public_inspection_issue/daily_filing": {
+      "types": "./dist/facets/public_inspection_issue/daily_filing.d.ts",
+      "import": "./dist/facets/public_inspection_issue/daily_filing.js",
+      "require": "./dist/facets/public_inspection_issue/daily_filing.js",
+      "default": "./dist/facets/public_inspection_issue/daily_filing.js"
+    },
+    "./dist/facets/public_inspection_issue/daily_filing.js.map": "./dist/facets/public_inspection_issue/daily_filing.js.map",
+    "./dist/facets/public_inspection_issue/type.d.ts": "./dist/facets/public_inspection_issue/type.d.ts",
+    "./dist/facets/public_inspection_issue/type.d.ts.map": "./dist/facets/public_inspection_issue/type.d.ts.map",
+    "./dist/facets/public_inspection_issue/type.js": {
+      "types": "./dist/facets/public_inspection_issue/type.d.ts",
+      "import": "./dist/facets/public_inspection_issue/type.js",
+      "require": "./dist/facets/public_inspection_issue/type.js",
+      "default": "./dist/facets/public_inspection_issue/type.js"
+    },
+    "./dist/facets/public_inspection_issue/type": {
+      "types": "./dist/facets/public_inspection_issue/type.d.ts",
+      "import": "./dist/facets/public_inspection_issue/type.js",
+      "require": "./dist/facets/public_inspection_issue/type.js",
+      "default": "./dist/facets/public_inspection_issue/type.js"
+    },
+    "./dist/facets/public_inspection_issue/type.js.map": "./dist/facets/public_inspection_issue/type.js.map",
+    "./dist/facets/public_inspection_issue/type_filing.d.ts": "./dist/facets/public_inspection_issue/type_filing.d.ts",
+    "./dist/facets/public_inspection_issue/type_filing.d.ts.map": "./dist/facets/public_inspection_issue/type_filing.d.ts.map",
+    "./dist/facets/public_inspection_issue/type_filing.js": {
+      "types": "./dist/facets/public_inspection_issue/type_filing.d.ts",
+      "import": "./dist/facets/public_inspection_issue/type_filing.js",
+      "require": "./dist/facets/public_inspection_issue/type_filing.js",
+      "default": "./dist/facets/public_inspection_issue/type_filing.js"
+    },
+    "./dist/facets/public_inspection_issue/type_filing": {
+      "types": "./dist/facets/public_inspection_issue/type_filing.d.ts",
+      "import": "./dist/facets/public_inspection_issue/type_filing.js",
+      "require": "./dist/facets/public_inspection_issue/type_filing.js",
+      "default": "./dist/facets/public_inspection_issue/type_filing.js"
+    },
+    "./dist/facets/public_inspection_issue/type_filing.js.map": "./dist/facets/public_inspection_issue/type_filing.js.map",
+    "./dist/facets/topic.d.ts": "./dist/facets/topic.d.ts",
+    "./dist/facets/topic.d.ts.map": "./dist/facets/topic.d.ts.map",
+    "./dist/facets/topic.js": {
+      "types": "./dist/facets/topic.d.ts",
+      "import": "./dist/facets/topic.js",
+      "require": "./dist/facets/topic.js",
+      "default": "./dist/facets/topic.js"
+    },
+    "./dist/facets/topic": {
+      "types": "./dist/facets/topic.d.ts",
+      "import": "./dist/facets/topic.js",
+      "require": "./dist/facets/topic.js",
+      "default": "./dist/facets/topic.js"
+    },
+    "./dist/facets/topic.js.map": "./dist/facets/topic.js.map",
+    "./dist/highlighted_document.d.ts": "./dist/highlighted_document.d.ts",
+    "./dist/highlighted_document.d.ts.map": "./dist/highlighted_document.d.ts.map",
+    "./dist/highlighted_document.js": {
+      "types": "./dist/highlighted_document.d.ts",
+      "import": "./dist/highlighted_document.js",
+      "require": "./dist/highlighted_document.js",
+      "default": "./dist/highlighted_document.js"
+    },
+    "./dist/highlighted_document": {
+      "types": "./dist/highlighted_document.d.ts",
+      "import": "./dist/highlighted_document.js",
+      "require": "./dist/highlighted_document.js",
+      "default": "./dist/highlighted_document.js"
+    },
+    "./dist/highlighted_document.js.map": "./dist/highlighted_document.js.map",
+    "./dist/index.d.ts": "./dist/index.d.ts",
+    "./dist/index.d.ts.map": "./dist/index.d.ts.map",
+    "./dist/index.js": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./dist/index": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./dist/index.js.map": "./dist/index.js.map",
+    "./dist/interfaces/document_search_details_interfaces.d.ts": "./dist/interfaces/document_search_details_interfaces.d.ts",
+    "./dist/interfaces/document_search_details_interfaces.d.ts.map": "./dist/interfaces/document_search_details_interfaces.d.ts.map",
+    "./dist/interfaces/document_search_details_interfaces.js": {
+      "types": "./dist/interfaces/document_search_details_interfaces.d.ts",
+      "import": "./dist/interfaces/document_search_details_interfaces.js",
+      "require": "./dist/interfaces/document_search_details_interfaces.js",
+      "default": "./dist/interfaces/document_search_details_interfaces.js"
+    },
+    "./dist/interfaces/document_search_details_interfaces": {
+      "types": "./dist/interfaces/document_search_details_interfaces.d.ts",
+      "import": "./dist/interfaces/document_search_details_interfaces.js",
+      "require": "./dist/interfaces/document_search_details_interfaces.js",
+      "default": "./dist/interfaces/document_search_details_interfaces.js"
+    },
+    "./dist/interfaces/document_search_details_interfaces.js.map": "./dist/interfaces/document_search_details_interfaces.js.map",
+    "./dist/projections.d.ts": "./dist/projections.d.ts",
+    "./dist/projections.d.ts.map": "./dist/projections.d.ts.map",
+    "./dist/projections.js": {
+      "types": "./dist/projections.d.ts",
+      "import": "./dist/projections.js",
+      "require": "./dist/projections.js",
+      "default": "./dist/projections.js"
+    },
+    "./dist/projections": {
+      "types": "./dist/projections.d.ts",
+      "import": "./dist/projections.js",
+      "require": "./dist/projections.js",
+      "default": "./dist/projections.js"
+    },
+    "./dist/projections.js.map": "./dist/projections.js.map",
+    "./dist/public_inspection_document.d.ts": "./dist/public_inspection_document.d.ts",
+    "./dist/public_inspection_document.d.ts.map": "./dist/public_inspection_document.d.ts.map",
+    "./dist/public_inspection_document.js": {
+      "types": "./dist/public_inspection_document.d.ts",
+      "import": "./dist/public_inspection_document.js",
+      "require": "./dist/public_inspection_document.js",
+      "default": "./dist/public_inspection_document.js"
+    },
+    "./dist/public_inspection_document": {
+      "types": "./dist/public_inspection_document.d.ts",
+      "import": "./dist/public_inspection_document.js",
+      "require": "./dist/public_inspection_document.js",
+      "default": "./dist/public_inspection_document.js"
+    },
+    "./dist/public_inspection_document.js.map": "./dist/public_inspection_document.js.map",
+    "./dist/public_inspection_document_search_details.d.ts": "./dist/public_inspection_document_search_details.d.ts",
+    "./dist/public_inspection_document_search_details.d.ts.map": "./dist/public_inspection_document_search_details.d.ts.map",
+    "./dist/public_inspection_document_search_details.js": {
+      "types": "./dist/public_inspection_document_search_details.d.ts",
+      "import": "./dist/public_inspection_document_search_details.js",
+      "require": "./dist/public_inspection_document_search_details.js",
+      "default": "./dist/public_inspection_document_search_details.js"
+    },
+    "./dist/public_inspection_document_search_details": {
+      "types": "./dist/public_inspection_document_search_details.d.ts",
+      "import": "./dist/public_inspection_document_search_details.js",
+      "require": "./dist/public_inspection_document_search_details.js",
+      "default": "./dist/public_inspection_document_search_details.js"
+    },
+    "./dist/public_inspection_document_search_details.js.map": "./dist/public_inspection_document_search_details.js.map",
+    "./dist/reliability.d.ts": "./dist/reliability.d.ts",
+    "./dist/reliability.d.ts.map": "./dist/reliability.d.ts.map",
+    "./dist/reliability.js": {
+      "types": "./dist/reliability.d.ts",
+      "import": "./dist/reliability.js",
+      "require": "./dist/reliability.js",
+      "default": "./dist/reliability.js"
+    },
+    "./dist/reliability": {
+      "types": "./dist/reliability.d.ts",
+      "import": "./dist/reliability.js",
+      "require": "./dist/reliability.js",
+      "default": "./dist/reliability.js"
+    },
+    "./dist/reliability.js.map": "./dist/reliability.js.map",
+    "./dist/request/index.d.ts": "./dist/request/index.d.ts",
+    "./dist/request/index.d.ts.map": "./dist/request/index.d.ts.map",
+    "./dist/request/index.js": {
+      "types": "./dist/request/index.d.ts",
+      "import": "./dist/request/index.js",
+      "require": "./dist/request/index.js",
+      "default": "./dist/request/index.js"
+    },
+    "./dist/request/index": {
+      "types": "./dist/request/index.d.ts",
+      "import": "./dist/request/index.js",
+      "require": "./dist/request/index.js",
+      "default": "./dist/request/index.js"
+    },
+    "./dist/request/index.js.map": "./dist/request/index.js.map",
+    "./dist/request/path.d.ts": "./dist/request/path.d.ts",
+    "./dist/request/path.d.ts.map": "./dist/request/path.d.ts.map",
+    "./dist/request/path.js": {
+      "types": "./dist/request/path.d.ts",
+      "import": "./dist/request/path.js",
+      "require": "./dist/request/path.js",
+      "default": "./dist/request/path.js"
+    },
+    "./dist/request/path": {
+      "types": "./dist/request/path.d.ts",
+      "import": "./dist/request/path.js",
+      "require": "./dist/request/path.js",
+      "default": "./dist/request/path.js"
+    },
+    "./dist/request/path.js.map": "./dist/request/path.js.map",
+    "./dist/request/serializer.d.ts": "./dist/request/serializer.d.ts",
+    "./dist/request/serializer.d.ts.map": "./dist/request/serializer.d.ts.map",
+    "./dist/request/serializer.js": {
+      "types": "./dist/request/serializer.d.ts",
+      "import": "./dist/request/serializer.js",
+      "require": "./dist/request/serializer.js",
+      "default": "./dist/request/serializer.js"
+    },
+    "./dist/request/serializer": {
+      "types": "./dist/request/serializer.d.ts",
+      "import": "./dist/request/serializer.js",
+      "require": "./dist/request/serializer.js",
+      "default": "./dist/request/serializer.js"
+    },
+    "./dist/request/serializer.js.map": "./dist/request/serializer.js.map",
+    "./dist/request/types.d.ts": "./dist/request/types.d.ts",
+    "./dist/request/types.d.ts.map": "./dist/request/types.d.ts.map",
+    "./dist/request/types.js": {
+      "types": "./dist/request/types.d.ts",
+      "import": "./dist/request/types.js",
+      "require": "./dist/request/types.js",
+      "default": "./dist/request/types.js"
+    },
+    "./dist/request/types": {
+      "types": "./dist/request/types.d.ts",
+      "import": "./dist/request/types.js",
+      "require": "./dist/request/types.js",
+      "default": "./dist/request/types.js"
+    },
+    "./dist/request/types.js.map": "./dist/request/types.js.map",
+    "./dist/request/validation.d.ts": "./dist/request/validation.d.ts",
+    "./dist/request/validation.d.ts.map": "./dist/request/validation.d.ts.map",
+    "./dist/request/validation.js": {
+      "types": "./dist/request/validation.d.ts",
+      "import": "./dist/request/validation.js",
+      "require": "./dist/request/validation.js",
+      "default": "./dist/request/validation.js"
+    },
+    "./dist/request/validation": {
+      "types": "./dist/request/validation.d.ts",
+      "import": "./dist/request/validation.js",
+      "require": "./dist/request/validation.js",
+      "default": "./dist/request/validation.js"
+    },
+    "./dist/request/validation.js.map": "./dist/request/validation.js.map",
+    "./dist/research.d.ts": "./dist/research.d.ts",
+    "./dist/research.d.ts.map": "./dist/research.d.ts.map",
+    "./dist/research.js": {
+      "types": "./dist/research.d.ts",
+      "import": "./dist/research.js",
+      "require": "./dist/research.js",
+      "default": "./dist/research.js"
+    },
+    "./dist/research": {
+      "types": "./dist/research.d.ts",
+      "import": "./dist/research.js",
+      "require": "./dist/research.js",
+      "default": "./dist/research.js"
+    },
+    "./dist/research.js.map": "./dist/research.js.map",
+    "./dist/result_set.d.ts": "./dist/result_set.d.ts",
+    "./dist/result_set.d.ts.map": "./dist/result_set.d.ts.map",
+    "./dist/result_set.js": {
+      "types": "./dist/result_set.d.ts",
+      "import": "./dist/result_set.js",
+      "require": "./dist/result_set.js",
+      "default": "./dist/result_set.js"
+    },
+    "./dist/result_set": {
+      "types": "./dist/result_set.d.ts",
+      "import": "./dist/result_set.js",
+      "require": "./dist/result_set.js",
+      "default": "./dist/result_set.js"
+    },
+    "./dist/result_set.js.map": "./dist/result_set.js.map",
+    "./dist/section.d.ts": "./dist/section.d.ts",
+    "./dist/section.d.ts.map": "./dist/section.d.ts.map",
+    "./dist/section.js": {
+      "types": "./dist/section.d.ts",
+      "import": "./dist/section.js",
+      "require": "./dist/section.js",
+      "default": "./dist/section.js"
+    },
+    "./dist/section": {
+      "types": "./dist/section.d.ts",
+      "import": "./dist/section.js",
+      "require": "./dist/section.js",
+      "default": "./dist/section.js"
+    },
+    "./dist/section.js.map": "./dist/section.js.map",
+    "./dist/services/agencies.d.ts": "./dist/services/agencies.d.ts",
+    "./dist/services/agencies.d.ts.map": "./dist/services/agencies.d.ts.map",
+    "./dist/services/agencies.js": {
+      "types": "./dist/services/agencies.d.ts",
+      "import": "./dist/services/agencies.js",
+      "require": "./dist/services/agencies.js",
+      "default": "./dist/services/agencies.js"
+    },
+    "./dist/services/agencies": {
+      "types": "./dist/services/agencies.d.ts",
+      "import": "./dist/services/agencies.js",
+      "require": "./dist/services/agencies.js",
+      "default": "./dist/services/agencies.js"
+    },
+    "./dist/services/agencies.js.map": "./dist/services/agencies.js.map",
+    "./dist/services/category_counts.d.ts": "./dist/services/category_counts.d.ts",
+    "./dist/services/category_counts.d.ts.map": "./dist/services/category_counts.d.ts.map",
+    "./dist/services/category_counts.js": {
+      "types": "./dist/services/category_counts.d.ts",
+      "import": "./dist/services/category_counts.js",
+      "require": "./dist/services/category_counts.js",
+      "default": "./dist/services/category_counts.js"
+    },
+    "./dist/services/category_counts": {
+      "types": "./dist/services/category_counts.d.ts",
+      "import": "./dist/services/category_counts.js",
+      "require": "./dist/services/category_counts.js",
+      "default": "./dist/services/category_counts.js"
+    },
+    "./dist/services/category_counts.js.map": "./dist/services/category_counts.js.map",
+    "./dist/services/clippings.d.ts": "./dist/services/clippings.d.ts",
+    "./dist/services/clippings.d.ts.map": "./dist/services/clippings.d.ts.map",
+    "./dist/services/clippings.js": {
+      "types": "./dist/services/clippings.d.ts",
+      "import": "./dist/services/clippings.js",
+      "require": "./dist/services/clippings.js",
+      "default": "./dist/services/clippings.js"
+    },
+    "./dist/services/clippings": {
+      "types": "./dist/services/clippings.d.ts",
+      "import": "./dist/services/clippings.js",
+      "require": "./dist/services/clippings.js",
+      "default": "./dist/services/clippings.js"
+    },
+    "./dist/services/clippings.js.map": "./dist/services/clippings.js.map",
+    "./dist/services/documentation.d.ts": "./dist/services/documentation.d.ts",
+    "./dist/services/documentation.d.ts.map": "./dist/services/documentation.d.ts.map",
+    "./dist/services/documentation.js": {
+      "types": "./dist/services/documentation.d.ts",
+      "import": "./dist/services/documentation.js",
+      "require": "./dist/services/documentation.js",
+      "default": "./dist/services/documentation.js"
+    },
+    "./dist/services/documentation": {
+      "types": "./dist/services/documentation.d.ts",
+      "import": "./dist/services/documentation.js",
+      "require": "./dist/services/documentation.js",
+      "default": "./dist/services/documentation.js"
+    },
+    "./dist/services/documentation.js.map": "./dist/services/documentation.js.map",
+    "./dist/services/documents.d.ts": "./dist/services/documents.d.ts",
+    "./dist/services/documents.d.ts.map": "./dist/services/documents.d.ts.map",
+    "./dist/services/documents.js": {
+      "types": "./dist/services/documents.d.ts",
+      "import": "./dist/services/documents.js",
+      "require": "./dist/services/documents.js",
+      "default": "./dist/services/documents.js"
+    },
+    "./dist/services/documents": {
+      "types": "./dist/services/documents.d.ts",
+      "import": "./dist/services/documents.js",
+      "require": "./dist/services/documents.js",
+      "default": "./dist/services/documents.js"
+    },
+    "./dist/services/documents.js.map": "./dist/services/documents.js.map",
+    "./dist/services/effective_dates.d.ts": "./dist/services/effective_dates.d.ts",
+    "./dist/services/effective_dates.d.ts.map": "./dist/services/effective_dates.d.ts.map",
+    "./dist/services/effective_dates.js": {
+      "types": "./dist/services/effective_dates.d.ts",
+      "import": "./dist/services/effective_dates.js",
+      "require": "./dist/services/effective_dates.js",
+      "default": "./dist/services/effective_dates.js"
+    },
+    "./dist/services/effective_dates": {
+      "types": "./dist/services/effective_dates.d.ts",
+      "import": "./dist/services/effective_dates.js",
+      "require": "./dist/services/effective_dates.js",
+      "default": "./dist/services/effective_dates.js"
+    },
+    "./dist/services/effective_dates.js.map": "./dist/services/effective_dates.js.map",
+    "./dist/services/facets.d.ts": "./dist/services/facets.d.ts",
+    "./dist/services/facets.d.ts.map": "./dist/services/facets.d.ts.map",
+    "./dist/services/facets.js": {
+      "types": "./dist/services/facets.d.ts",
+      "import": "./dist/services/facets.js",
+      "require": "./dist/services/facets.js",
+      "default": "./dist/services/facets.js"
+    },
+    "./dist/services/facets": {
+      "types": "./dist/services/facets.d.ts",
+      "import": "./dist/services/facets.js",
+      "require": "./dist/services/facets.js",
+      "default": "./dist/services/facets.js"
+    },
+    "./dist/services/facets.js.map": "./dist/services/facets.js.map",
+    "./dist/services/holidays.d.ts": "./dist/services/holidays.d.ts",
+    "./dist/services/holidays.d.ts.map": "./dist/services/holidays.d.ts.map",
+    "./dist/services/holidays.js": {
+      "types": "./dist/services/holidays.d.ts",
+      "import": "./dist/services/holidays.js",
+      "require": "./dist/services/holidays.js",
+      "default": "./dist/services/holidays.js"
+    },
+    "./dist/services/holidays": {
+      "types": "./dist/services/holidays.d.ts",
+      "import": "./dist/services/holidays.js",
+      "require": "./dist/services/holidays.js",
+      "default": "./dist/services/holidays.js"
+    },
+    "./dist/services/holidays.js.map": "./dist/services/holidays.js.map",
+    "./dist/services/images.d.ts": "./dist/services/images.d.ts",
+    "./dist/services/images.d.ts.map": "./dist/services/images.d.ts.map",
+    "./dist/services/images.js": {
+      "types": "./dist/services/images.d.ts",
+      "import": "./dist/services/images.js",
+      "require": "./dist/services/images.js",
+      "default": "./dist/services/images.js"
+    },
+    "./dist/services/images": {
+      "types": "./dist/services/images.d.ts",
+      "import": "./dist/services/images.js",
+      "require": "./dist/services/images.js",
+      "default": "./dist/services/images.js"
+    },
+    "./dist/services/images.js.map": "./dist/services/images.js.map",
+    "./dist/services/issues.d.ts": "./dist/services/issues.d.ts",
+    "./dist/services/issues.d.ts.map": "./dist/services/issues.d.ts.map",
+    "./dist/services/issues.js": {
+      "types": "./dist/services/issues.d.ts",
+      "import": "./dist/services/issues.js",
+      "require": "./dist/services/issues.js",
+      "default": "./dist/services/issues.js"
+    },
+    "./dist/services/issues": {
+      "types": "./dist/services/issues.d.ts",
+      "import": "./dist/services/issues.js",
+      "require": "./dist/services/issues.js",
+      "default": "./dist/services/issues.js"
+    },
+    "./dist/services/issues.js.map": "./dist/services/issues.js.map",
+    "./dist/services/models.d.ts": "./dist/services/models.d.ts",
+    "./dist/services/models.d.ts.map": "./dist/services/models.d.ts.map",
+    "./dist/services/models.js": {
+      "types": "./dist/services/models.d.ts",
+      "import": "./dist/services/models.js",
+      "require": "./dist/services/models.js",
+      "default": "./dist/services/models.js"
+    },
+    "./dist/services/models": {
+      "types": "./dist/services/models.d.ts",
+      "import": "./dist/services/models.js",
+      "require": "./dist/services/models.js",
+      "default": "./dist/services/models.js"
+    },
+    "./dist/services/models.js.map": "./dist/services/models.js.map",
+    "./dist/services/observed-models.d.ts": "./dist/services/observed-models.d.ts",
+    "./dist/services/observed-models.d.ts.map": "./dist/services/observed-models.d.ts.map",
+    "./dist/services/observed-models.js": {
+      "types": "./dist/services/observed-models.d.ts",
+      "import": "./dist/services/observed-models.js",
+      "require": "./dist/services/observed-models.js",
+      "default": "./dist/services/observed-models.js"
+    },
+    "./dist/services/observed-models": {
+      "types": "./dist/services/observed-models.d.ts",
+      "import": "./dist/services/observed-models.js",
+      "require": "./dist/services/observed-models.js",
+      "default": "./dist/services/observed-models.js"
+    },
+    "./dist/services/observed-models.js.map": "./dist/services/observed-models.js.map",
+    "./dist/services/public_inspection.d.ts": "./dist/services/public_inspection.d.ts",
+    "./dist/services/public_inspection.d.ts.map": "./dist/services/public_inspection.d.ts.map",
+    "./dist/services/public_inspection.js": {
+      "types": "./dist/services/public_inspection.d.ts",
+      "import": "./dist/services/public_inspection.js",
+      "require": "./dist/services/public_inspection.js",
+      "default": "./dist/services/public_inspection.js"
+    },
+    "./dist/services/public_inspection": {
+      "types": "./dist/services/public_inspection.d.ts",
+      "import": "./dist/services/public_inspection.js",
+      "require": "./dist/services/public_inspection.js",
+      "default": "./dist/services/public_inspection.js"
+    },
+    "./dist/services/public_inspection.js.map": "./dist/services/public_inspection.js.map",
+    "./dist/services/sections.d.ts": "./dist/services/sections.d.ts",
+    "./dist/services/sections.d.ts.map": "./dist/services/sections.d.ts.map",
+    "./dist/services/sections.js": {
+      "types": "./dist/services/sections.d.ts",
+      "import": "./dist/services/sections.js",
+      "require": "./dist/services/sections.js",
+      "default": "./dist/services/sections.js"
+    },
+    "./dist/services/sections": {
+      "types": "./dist/services/sections.d.ts",
+      "import": "./dist/services/sections.js",
+      "require": "./dist/services/sections.js",
+      "default": "./dist/services/sections.js"
+    },
+    "./dist/services/sections.js.map": "./dist/services/sections.js.map",
+    "./dist/services/site_notifications.d.ts": "./dist/services/site_notifications.d.ts",
+    "./dist/services/site_notifications.d.ts.map": "./dist/services/site_notifications.d.ts.map",
+    "./dist/services/site_notifications.js": {
+      "types": "./dist/services/site_notifications.d.ts",
+      "import": "./dist/services/site_notifications.js",
+      "require": "./dist/services/site_notifications.js",
+      "default": "./dist/services/site_notifications.js"
+    },
+    "./dist/services/site_notifications": {
+      "types": "./dist/services/site_notifications.d.ts",
+      "import": "./dist/services/site_notifications.js",
+      "require": "./dist/services/site_notifications.js",
+      "default": "./dist/services/site_notifications.js"
+    },
+    "./dist/services/site_notifications.js.map": "./dist/services/site_notifications.js.map",
+    "./dist/services/suggested_searches.d.ts": "./dist/services/suggested_searches.d.ts",
+    "./dist/services/suggested_searches.d.ts.map": "./dist/services/suggested_searches.d.ts.map",
+    "./dist/services/suggested_searches.js": {
+      "types": "./dist/services/suggested_searches.d.ts",
+      "import": "./dist/services/suggested_searches.js",
+      "require": "./dist/services/suggested_searches.js",
+      "default": "./dist/services/suggested_searches.js"
+    },
+    "./dist/services/suggested_searches": {
+      "types": "./dist/services/suggested_searches.d.ts",
+      "import": "./dist/services/suggested_searches.js",
+      "require": "./dist/services/suggested_searches.js",
+      "default": "./dist/services/suggested_searches.js"
+    },
+    "./dist/services/suggested_searches.js.map": "./dist/services/suggested_searches.js.map",
+    "./dist/services/topics.d.ts": "./dist/services/topics.d.ts",
+    "./dist/services/topics.d.ts.map": "./dist/services/topics.d.ts.map",
+    "./dist/services/topics.js": {
+      "types": "./dist/services/topics.d.ts",
+      "import": "./dist/services/topics.js",
+      "require": "./dist/services/topics.js",
+      "default": "./dist/services/topics.js"
+    },
+    "./dist/services/topics": {
+      "types": "./dist/services/topics.d.ts",
+      "import": "./dist/services/topics.js",
+      "require": "./dist/services/topics.js",
+      "default": "./dist/services/topics.js"
+    },
+    "./dist/services/topics.js.map": "./dist/services/topics.js.map",
+    "./dist/suggested_search.d.ts": "./dist/suggested_search.d.ts",
+    "./dist/suggested_search.d.ts.map": "./dist/suggested_search.d.ts.map",
+    "./dist/suggested_search.js": {
+      "types": "./dist/suggested_search.d.ts",
+      "import": "./dist/suggested_search.js",
+      "require": "./dist/suggested_search.js",
+      "default": "./dist/suggested_search.js"
+    },
+    "./dist/suggested_search": {
+      "types": "./dist/suggested_search.d.ts",
+      "import": "./dist/suggested_search.js",
+      "require": "./dist/suggested_search.js",
+      "default": "./dist/suggested_search.js"
+    },
+    "./dist/suggested_search.js.map": "./dist/suggested_search.js.map",
+    "./dist/topic.d.ts": "./dist/topic.d.ts",
+    "./dist/topic.d.ts.map": "./dist/topic.d.ts.map",
+    "./dist/topic.js": {
+      "types": "./dist/topic.d.ts",
+      "import": "./dist/topic.js",
+      "require": "./dist/topic.js",
+      "default": "./dist/topic.js"
+    },
+    "./dist/topic": {
+      "types": "./dist/topic.d.ts",
+      "import": "./dist/topic.js",
+      "require": "./dist/topic.js",
+      "default": "./dist/topic.js"
+    },
+    "./dist/topic.js.map": "./dist/topic.js.map",
+    "./dist/utilities.d.ts": "./dist/utilities.d.ts",
+    "./dist/utilities.d.ts.map": "./dist/utilities.d.ts.map",
+    "./dist/utilities.js": {
+      "types": "./dist/utilities.d.ts",
+      "import": "./dist/utilities.js",
+      "require": "./dist/utilities.js",
+      "default": "./dist/utilities.js"
+    },
+    "./dist/utilities": {
+      "types": "./dist/utilities.d.ts",
+      "import": "./dist/utilities.js",
+      "require": "./dist/utilities.js",
+      "default": "./dist/utilities.js"
+    },
+    "./dist/utilities.js.map": "./dist/utilities.js.map",
+    "./dist/validation.d.ts": "./dist/validation.d.ts",
+    "./dist/validation.d.ts.map": "./dist/validation.d.ts.map",
+    "./dist/validation.js": {
+      "types": "./dist/validation.d.ts",
+      "import": "./dist/validation.js",
+      "require": "./dist/validation.js",
+      "default": "./dist/validation.js"
+    },
+    "./dist/validation": {
+      "types": "./dist/validation.d.ts",
+      "import": "./dist/validation.js",
+      "require": "./dist/validation.js",
+      "default": "./dist/validation.js"
+    },
+    "./dist/validation.js.map": "./dist/validation.js.map",
+    "./docs/API_REFERENCE.md": "./docs/API_REFERENCE.md",
+    "./docs/CAPABILITIES.md": "./docs/CAPABILITIES.md",
+    "./docs/COMPATIBILITY.md": "./docs/COMPATIBILITY.md",
+    "./docs/EVIDENCE_RESEARCH.md": "./docs/EVIDENCE_RESEARCH.md",
+    "./docs/OBSERVED_PROJECTIONS.md": "./docs/OBSERVED_PROJECTIONS.md",
+    "./docs/RESPONSE_VALIDATION.md": "./docs/RESPONSE_VALIDATION.md",
+    "./docs/SEARCH.md": "./docs/SEARCH.md",
+    "./docs/TRANSPORT_RELIABILITY.md": "./docs/TRANSPORT_RELIABILITY.md",
+    "./docs/USAGE.md": "./docs/USAGE.md",
+    "./docs/USAGE.zh-TW.md": "./docs/USAGE.zh-TW.md",
+    "./LICENSE": "./LICENSE",
+    "./package.json": "./package.json",
+    "./README.md": "./README.md",
+    "./docs/MIGRATION_2_0.md": "./docs/MIGRATION_2_0.md",
+    "./docs/V2_CONTRACT.md": "./docs/V2_CONTRACT.md"
   }
 }

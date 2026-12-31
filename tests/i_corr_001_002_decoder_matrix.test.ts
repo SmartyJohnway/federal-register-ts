@@ -49,12 +49,12 @@ describe("I-CORR-001 — Effective Dates calculate() 2xx Decoder Integrity", () 
 
   test("1. valid structured body -> SUCCESS", async () => {
     const payload = JSON.stringify({
-      "2026-01-01": { current: "2026-01-01", delayed: "2026-01-05" },
+      "2026-01-01": { "30": {date:"2026-01-05",delay_reasons:[]} },
     });
     const { client } = createMockClient(payload);
     const result = await client.effectiveDates.calculate(validParams);
     expect(result).toEqual({
-      "2026-01-01": { current: "2026-01-01", delayed: "2026-01-05" },
+      "2026-01-01": { "30": {date:"2026-01-05",delay_reasons:[]} },
     });
   });
 

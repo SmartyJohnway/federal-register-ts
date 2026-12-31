@@ -1,4 +1,6 @@
-import {FederalRegisterClient,FederalRegisterEmptyBodyError} from '../src';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {FederalRegisterClient,FederalRegisterEmptyBodyError,rawResponses} from '../src';
 import {FederalRegisterResponseShapeError} from '../src/core/internal/validate-response-shape';
 import {responseContracts} from '../src/core/internal/response-contracts';
 const inputs: {operation:string;input:object;expected_path:string;expected_query:Record<string,string>}[]=require('./fixtures/structural-operation-inputs.json');
@@ -12,7 +14,7 @@ const facet={term:{count:2,name:'Term'}};
 const suggested={description:'Example',slug:'slug',search_conditions:{},section:'x',title:'Example'};
 const pairs:Record<string,Pair>={
  'agencies.find':[agency,{id:'bad'}], 'agencies.findMany':[[agency],[42]],'agencies.list':[[agency],{}],'agencies.suggestions':[[agency],{}],
- 'categoryCounts.documentTypeCsv':['year,count\n2025,2','<html>error</html>'],'categoryCounts.pageCountCsv':['year,count\n2025,2','year,count\n2025,"unterminated'],
+ 'categoryCounts.documentTypeCsv':[readFileSync(join(__dirname,'fixtures/v2-category/document-type.csv'),'utf8'),'<html>error</html>'],'categoryCounts.pageCountCsv':[readFileSync(join(__dirname,'fixtures/v2-category/page-count.csv'),'utf8'),'year,count\n2025,"unterminated'],
  'clippings.current':[{clippings:[],folders:[]},{clippings:[],folders:{}}], 'documentation.fetchOpenApi':[{openapi:'3.0.0',info:{title:'FR',version:'1'},paths:{},servers:[],components:{schemas:{}}},{openapi:'3.0.0',paths:[]}],
  'documents.autocomplete':[[{document_number:'2025-12407',search_term_completion:'steel',entry_type:'doc'}],[{}]],
  'documents.find':[doc,{cfr_references:[{part:true}]}], 'documents.findByCitation':[batch(doc),{count:'1',results:[]}], 'documents.findMany':[batch(doc),{errors:{not_found:42}}], 'documents.findManyByCitation':[batch(doc),{results:{}}],
@@ -34,7 +36,7 @@ function invoke(c:FederalRegisterClient,op:string,input:object){const parts=op.s
 function format(op:string,body:unknown){const cb=op.endsWith('Jsonp');const raw=cb?`cb(${JSON.stringify(body)});`:typeof body==='string'?body:JSON.stringify(body);return new Response(raw,{status:200,headers:{'content-type':cb?'application/javascript':typeof body==='string'?'text/plain':'application/json'}});}
 describe('Phase 3A all 98 operation structural contracts',()=>{
   it('exact inventory coverage (independent archived input matrix)',()=>{expect(Object.keys(pairs)).toHaveLength(54);expect(inputs).toHaveLength(98);expect(Object.keys(responseContracts).sort()).toEqual(inputs.map(x=>x.operation).sort());});
-  it.each(inputs.map(i=>[i.operation,i] as const))('%s positive/negative and legacy parity',async(_name,row)=>{
+  it.each(inputs.map(i=>[i.operation,i] as const))('%s positive/negative and explicit raw escape',async(_name,row)=>{
     const op=row.operation,isJsonp=op.endsWith('Jsonp'),base=isJsonp?op.slice(0,-5):op;const [good,bad]=pairs[base];
     const calls:unknown[][]=[];const mock=(body:unknown)=>async(...args:Parameters<typeof fetch>)=>{calls.push(args);return format(op,body);};
     const opts={baseUrl:'https://audit.invalid/api/v1'};
@@ -47,7 +49,9 @@ describe('Phase 3A all 98 operation structural contracts',()=>{
     const badClient=new FederalRegisterClient({...opts,fetch:mock(bad),responseValidation:'structural'});
     await expect(invoke(badClient,op,row.input)).rejects.toMatchObject({name:'FederalRegisterResponseShapeError',operation:op,status:200});
     const oldBad=new FederalRegisterClient({...opts,fetch:mock(bad)});
-    await expect(invoke(oldBad,op,row.input)).resolves.toBeDefined();
+    const noParams=new Set(["categoryCounts.documentTypeCsv","categoryCounts.pageCountCsv","clippings.current","documentation.fetchOpenApi","holidays.list","issues.current","sections.list","suggestedSearches.list","topics.list"]);const args=noParams.has(op)?[]:[row.input];
+    const raw=await (rawResponses(oldBad).request as (...args:any[])=>Promise<unknown>)(op,...args);
+    expect(raw).toEqual(isJsonp?`cb(${JSON.stringify(bad)});`:bad);
   });
   it('preserves empty-body 404 and inactive bare JSONP',async()=>{
     const bad=new FederalRegisterClient({responseValidation:'structural',fetch:async()=>new Response('',{status:404})});await expect(bad.documents.find({documentNumber:'x'})).rejects.toBeInstanceOf(FederalRegisterEmptyBodyError);
@@ -57,9 +61,7 @@ describe('Phase 3A all 98 operation structural contracts',()=>{
 });
 
 // Original public HTTP samples retained byte-for-byte, not synthetic production claims.
-import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {join} from 'node:path';
 import {decodeResponse} from '../src/core/transport';
 import {validateResponseShape} from '../src/core/internal/validate-response-shape';
 import {observedProjections} from '../src/projections';

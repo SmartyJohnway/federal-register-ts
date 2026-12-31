@@ -7,44 +7,27 @@ import { ResultSet } from "./result_set";
 import { Client } from "./client";
 import { Document } from "./document"; // Re-use DocumentUtilities.find_all logic
 
-export interface IPublicInspectionDocumentAttributes {
-  agencies?: any[];
-  docket_numbers?: string[];
-  document_number: string;
-  editorial_note?: string;
-  excerpts?: string;
-  html_url?: string;
-  filing_type?: string;
-  pdf_url?: string;
-  pdf_file_size?: number;
-  num_pages?: number;
-  title: string;
-  toc_doc?: string;
-  toc_subject?: string;
-  type: string;
-  publication_date?: string | Date;
-  filed_at?: string | Date;
-  pdf_update_at?: string | Date;
-}
+/** @deprecated Unvalidated legacy attributes; use the canonical wire model. */
+export type IPublicInspectionDocumentAttributes = Record<string,unknown>;
 
 export class PublicInspectionDocument extends Base {
-  public get agencies(): any[] | undefined { return this.getAttribute("agencies"); }
-  public get docket_numbers(): string[] | undefined { return this.getAttribute("docket_numbers"); }
-  public get document_number(): string { return this.getAttribute("document_number"); }
-  public get editorial_note(): string | undefined { return this.getAttribute("editorial_note"); }
-  public get excerpts(): string | undefined { return this.getAttribute("excerpts"); }
-  public get html_url(): string | undefined { return this.getAttribute("html_url"); }
-  public get filing_type(): string | undefined { return this.getAttribute("filing_type"); }
-  public get pdf_url(): string | undefined { return this.getAttribute("pdf_url"); }
-  public get pdf_file_size(): number | undefined { return this.getAttribute("pdf_file_size", { type: "integer" }); }
-  public get num_pages(): number | undefined { return this.getAttribute("num_pages", { type: "integer" }); }
-  public get title(): string { return this.getAttribute("title"); }
-  public get toc_doc(): string | undefined { return this.getAttribute("toc_doc"); }
-  public get toc_subject(): string | undefined { return this.getAttribute("toc_subject"); }
-  public get type(): string { return this.getAttribute("type"); }
-  public get publication_date(): Date | undefined { return this.getAttribute("publication_date", { type: "date" }); }
-  public get filed_at(): Date | undefined { return this.getAttribute("filed_at", { type: "datetime" }); }
-  public get pdf_update_at(): Date | undefined { return this.getAttribute("pdf_update_at", { type: "datetime" }); }
+  public get agencies(): unknown { return this.getAttribute("agencies"); }
+  public get docket_numbers(): unknown { return this.getAttribute("docket_numbers"); }
+  public get document_number(): unknown { return this.getAttribute("document_number"); }
+  public get editorial_note(): unknown { return this.getAttribute("editorial_note"); }
+  public get excerpts(): unknown { return this.getAttribute("excerpts"); }
+  public get html_url(): unknown { return this.getAttribute("html_url"); }
+  public get filing_type(): unknown { return this.getAttribute("filing_type"); }
+  public get pdf_url(): unknown { return this.getAttribute("pdf_url"); }
+  public get pdf_file_size(): number | null | undefined { return this.getAttribute("pdf_file_size", { type: "integer" }); }
+  public get num_pages(): number | null | undefined { return this.getAttribute("num_pages", { type: "integer" }); }
+  public get title(): unknown { return this.getAttribute("title"); }
+  public get toc_doc(): unknown { return this.getAttribute("toc_doc"); }
+  public get toc_subject(): unknown { return this.getAttribute("toc_subject"); }
+  public get type(): unknown { return this.getAttribute("type"); }
+  public get publication_date(): Date | null | undefined { return this.getAttribute("publication_date", { type: "date" }); }
+  public get filed_at(): Date | null | undefined { return this.getAttribute("filed_at", { type: "datetime" }); }
+  public get pdf_update_at(): Date | null | undefined { return this.getAttribute("pdf_update_at", { type: "datetime" }); }
 
   // Corresponds to FederalRegister::PublicInspectionDocument.search
   public static async search(args: Record<string, any>): Promise<ResultSet<PublicInspectionDocument>> {

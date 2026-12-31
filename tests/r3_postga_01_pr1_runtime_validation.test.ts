@@ -224,6 +224,7 @@ describe("R3-POSTGA-01 PR-1 — Runtime Validation Safety & JSONP Parity", () =>
       expect(mockFetch).toHaveBeenCalledTimes(1);
       mockFetch.mockClear();
 
+      mockFetch.mockResolvedValueOnce(new Response("[]",{status:200}));
       await expect(client.agencies.list()).resolves.toBeDefined();
       expect(mockFetch).toHaveBeenCalledTimes(1);
     });

@@ -127,48 +127,48 @@ describe("CAP-001 Topic Catalog (client.topics.list)", () => {
     const client = createMockClient(deterministicCatalogFixture);
     const result = await client.topics.list();
 
-    expect(result.meta.count.total).toBe(4);
-    expect(result.meta.count.thesaurus).toBe(2);
-    expect(result.meta.count.ad_hoc).toBe(2);
+    expect(result.meta?.count?.total).toBe(4);
+    expect(result.meta?.count?.thesaurus).toBe(2);
+    expect(result.meta?.count?.ad_hoc).toBe(2);
 
-    expect(result.results.thesaurus.length).toBe(2);
-    expect(result.results.ad_hoc.length).toBe(2);
+    expect(result.results?.thesaurus?.length).toBe(2);
+    expect(result.results?.ad_hoc?.length).toBe(2);
   });
 
   test("5. see_also preserves { name, slug } items", async () => {
     const client = createMockClient(deterministicCatalogFixture);
     const result = await client.topics.list();
 
-    const accountants = result.results.thesaurus[0];
-    expect(accountants.see_also.length).toBe(1);
-    expect(accountants.see_also[0].name).toBe("Business and industry");
-    expect(accountants.see_also[0].slug).toBe("business-industry");
+    const accountants = result.results?.thesaurus?.[0];
+    expect(accountants?.see_also?.length).toBe(1);
+    expect(accountants?.see_also?.[0]?.name).toBe("Business and industry");
+    expect(accountants?.see_also?.[0]?.slug).toBe("business-industry");
   });
 
   test("6. Empty slug is accepted as valid string value", async () => {
     const client = createMockClient(deterministicCatalogFixture);
     const result = await client.topics.list();
 
-    const promotion = result.results.ad_hoc[1];
-    expect(promotion.name).toBe("Promotion");
-    expect(promotion.slug).toBe("");
-    expect(typeof promotion.slug).toBe("string");
+    const promotion = result.results?.ad_hoc?.[1];
+    expect(promotion?.name).toBe("Promotion");
+    expect(promotion?.slug).toBe("");
+    expect(typeof promotion?.slug).toBe("string");
   });
 
   test("7. cfr_references and see arrays are preserved without guessed transformation", async () => {
     const client = createMockClient(deterministicCatalogFixture);
     const result = await client.topics.list();
 
-    const promotion = result.results.ad_hoc[1];
-    expect(promotion.cfr_references).toEqual([{ some_arbitrary_key: 123 }]);
-    expect(promotion.see).toEqual(["text_ref"]);
+    const promotion = result.results?.ad_hoc?.[1];
+    expect(promotion?.cfr_references).toEqual([{ some_arbitrary_key: 123 }]);
+    expect(promotion?.see).toEqual(["text_ref"]);
   });
 
   test("8. Catalog items do not acquire a synthetic url", async () => {
     const client = createMockClient(deterministicCatalogFixture);
     const result = await client.topics.list();
 
-    for (const item of [...result.results.thesaurus, ...result.results.ad_hoc]) {
+    for (const item of [...(result.results?.thesaurus??[]), ...(result.results?.ad_hoc??[])]) {
       expect((item as any).url).toBeUndefined();
     }
   });
@@ -245,7 +245,7 @@ describe("CAP-001 Topic Catalog (client.topics.list)", () => {
       results: testResults,
     };
 
-    expect(testResponse.meta.count.total).toBe(1);
-    expect(testResponse.results.thesaurus[0].name).toBe("Solar Energy");
+    expect(testResponse.meta?.count?.total).toBe(1);
+    expect(testResponse.results?.thesaurus?.[0]?.name).toBe("Solar Energy");
   });
 });

@@ -5,36 +5,23 @@ import { encodePathIdentifier } from "./request/path";
 import { Base } from "./base";
 import { Client } from "./client";
 
-export interface IAgencyAttributes {
-  agency_url?: string;
-  child_ids?: number[];
-  description?: string;
-  json_url?: string;
-  logo?: any;
-  name: string;
-  raw_name?: string;
-  recent_articles_url?: string;
-  short_name?: string;
-  slug?: string;
-  url?: string;
-  id?: number;
-  parent_id?: number;
-}
+/** @deprecated Unvalidated legacy attributes; use the canonical wire model. */
+export type IAgencyAttributes = Record<string,unknown>;
 
 export class Agency extends Base {
-  public get agency_url(): string | undefined { return this.getAttribute("agency_url"); }
-  public get child_ids(): number[] | undefined { return this.getAttribute("child_ids"); }
-  public get description(): string | undefined { return this.getAttribute("description"); }
-  public get json_url(): string | undefined { return this.getAttribute("json_url"); }
-  public get logo(): any | undefined { return this.getAttribute("logo"); }
-  public get name(): string { return this.getAttribute("name"); }
-  public get raw_name(): string | undefined { return this.getAttribute("raw_name"); }
-  public get recent_articles_url(): string | undefined { return this.getAttribute("recent_articles_url"); }
-  public get short_name(): string | undefined { return this.getAttribute("short_name"); }
-  public get slug(): string | undefined { return this.getAttribute("slug"); }
-  public get url(): string | undefined { return this.getAttribute("url"); }
-  public get id(): number | undefined { return this.getAttribute("id", { type: "integer" }); }
-  public get parent_id(): number | undefined { return this.getAttribute("parent_id", { type: "integer" }); }
+  public get agency_url(): unknown { return this.getAttribute("agency_url"); }
+  public get child_ids(): unknown { return this.getAttribute("child_ids"); }
+  public get description(): unknown { return this.getAttribute("description"); }
+  public get json_url(): unknown { return this.getAttribute("json_url"); }
+  public get logo(): unknown { return this.getAttribute("logo"); }
+  public get name(): unknown { return this.getAttribute("name"); }
+  public get raw_name(): unknown { return this.getAttribute("raw_name"); }
+  public get recent_articles_url(): unknown { return this.getAttribute("recent_articles_url"); }
+  public get short_name(): unknown { return this.getAttribute("short_name"); }
+  public get slug(): unknown { return this.getAttribute("slug"); }
+  public get url(): unknown { return this.getAttribute("url"); }
+  public get id(): number | null | undefined { return this.getAttribute("id", { type: "integer" }); }
+  public get parent_id(): number | null | undefined { return this.getAttribute("parent_id", { type: "integer" }); }
 
   // Corresponds to FederalRegister::Agency.all
   public static async all(options: { fields?: string[] } = {}): Promise<Agency[]> {
@@ -70,7 +57,7 @@ export class Agency extends Base {
   }
 
   // Corresponds to FederalRegister::Agency#logo_url
-  public logoUrl(size: string): string | undefined {
+  public logoUrl(size: string): unknown {
     if (this.attributes.logo) {
       return this.attributes.logo[`${size}_url`];
     }

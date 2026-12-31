@@ -197,3 +197,10 @@ export type {
 
 
 
+
+// 2.0 public error identities and explicit wire escape.
+export { FederalRegisterResponseShapeError } from "./validation";
+export { FederalRegisterTransportError,FederalRegisterResponseLimitError } from "./reliability";
+export { rawResponses } from "./raw";
+export type {RawCall,RawOperationId,RawResult,RawResponses} from "./raw";
+export type {DocumentRecord,PublicInspectionRecord,AgencyRecord,TopicRecord,SiteNotificationWire,AmendatoryInstructions,CfrTopic,RelatedDocument} from "./services/models";

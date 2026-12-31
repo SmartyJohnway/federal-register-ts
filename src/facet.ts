@@ -12,9 +12,9 @@ export interface IFacetAttributes {
 }
 
 export class Facet extends Base {
-  public get count(): number { return this.getAttribute("count", { type: "integer" }); }
-  public get name(): string { return this.getAttribute("name"); }
-  public get slug(): string { return this.getAttribute("slug"); }
+  public get count(): number | null | undefined { return this.getAttribute("count", { type: "integer" }); }
+  public get name(): unknown { return this.getAttribute("name"); }
+  public get slug(): unknown { return this.getAttribute("slug"); }
 
   // This will be overridden by subclasses to provide specific URLs
   public static getUrl(): string {
@@ -46,9 +46,9 @@ export class Facet extends Base {
   // Corresponds to federal_register/facet/public_inspection_issue.rb
 
   export abstract class PublicInspectionIssueFacet extends Base {
-    public get slug(): string { return this.getAttribute("slug"); }
+    public get slug(): unknown { return this.getAttribute("slug"); }
 
-    public get name(): string { return this.getAttribute("name"); }
+    public get name(): unknown { return this.getAttribute("name"); }
 
     public conditions: Record<string, any>;
 

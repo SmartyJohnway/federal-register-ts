@@ -63,11 +63,12 @@ describe("base URL markers and internal path normalization",()=>{
     expect(()=>validateClientOptions({baseUrl:value,fetch:fetchMock})).toThrow(RequestValidationError);
     expect(fetchMock).not.toHaveBeenCalled();
   });
-  test.each(["https://audit.invalid","https://audit.invalid/api/v1///","https://audit.invalid/api%3Fv1","http://localhost:8080/","https://audit.invalid/a/../api/v1"])("valid base %p",async base=>{
+  test.each(["https://audit.invalid","https://audit.invalid/api/v1///","https://audit.invalid/api%3Fv1","http://localhost:8080/"])("valid base %p",async base=>{
     const {client,fetchMock}=clientFor(false,false,base);
     await client.documents.find({documentNumber:"2025-12345"});
     expect(fetchMock).toHaveBeenCalledWith(base.trim().replace(/\/+$/,"")+"/documents/2025-12345");
   });
+  test("default rejects noncanonical base",()=>{expect(()=>clientFor(false,false,"https://audit.invalid/a/../api/v1")).toThrow(RequestValidationError);});
   test.each(["/documents/..","/documents/.","/documents/%2e%2E","/documents/x/../foo","/documents/\\foo","/documents/abc?bad=1","/documents/abc#frag"])("reject non-canonical internal path %p",async path=>{
     const {client,fetchMock}=clientFor();
     await expect(getInternalClientRuntime(client).execute(path)).rejects.toBeInstanceOf(RequestValidationError);

@@ -1,3 +1,4 @@
+import type {ProjectionParameters, ProjectionResult, FieldUniverse, Exact} from "./projection-contract";
 /**
  * R0-07B / R2-06 Topics Service
  *
@@ -37,13 +38,13 @@ export class TopicsService {
    * Topic suggestions (FR-TOPIC-001).
    * Path: /topics/suggestions
    */
-  async suggestions<K extends TopicField = TopicField>(
-    params: TopicSuggestionsParams
-  ): Promise<readonly TopicProjection<K>[]> {
+  suggestions<const F extends readonly [FieldUniverse["topics.suggestions"],...FieldUniverse["topics.suggestions"][]]>(params: Omit<ProjectionParameters["topics.suggestions"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"topics.suggestions",{readonly fields:F}>>;
+  suggestions<const A extends ProjectionParameters["topics.suggestions"]>(params: Exact<A,ProjectionParameters["topics.suggestions"]>): Promise<ProjectionResult<"topics.suggestions",A>>;
+  async suggestions(params: ProjectionParameters["topics.suggestions"]): Promise<unknown> {
     const entries = QuerySerializer.serializeTopicSuggestionsParams(params);
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<readonly TopicProjection<K>[]>(
+    return runtime.execute<unknown>(
       "/topics/suggestions",
       qs,
       decodeJsonResponse, "topics.suggestions"

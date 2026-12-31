@@ -127,7 +127,7 @@ describe('Agency', () => {
   describe('logoUrl', () => {
     it('should return the correct logo URL for a given size', () => {
       const agency = new Agency(mockAgencyAttributes);
-      expect(agency.logoUrl('small')).toBe(mockAgencyAttributes.logo.small_url);
+      expect(agency.logoUrl('small')).toBe('http://example.com/logo_small.png'); // exact fixture value
     });
 
     it('should return undefined if logo or size is not present', () => {

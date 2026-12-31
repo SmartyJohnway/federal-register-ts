@@ -29,5 +29,5 @@ export async function decodeResponseCaptured(res:Response,maxResponseBytes?:numb
   const status=res.status;const contentType=res.headers?res.headers.get('content-type'):null;const rawText=maxResponseBytes===undefined?await res.text():await limitedText(res,maxResponseBytes,signal);
   let bodyKind:BodyKind;let parsedJson:any=null;
   if(!rawText||rawText.trim().length===0)bodyKind='empty';else{try{parsedJson=JSON.parse(rawText);bodyKind='json';}catch{bodyKind='text';}}
-  return {text:rawText,decoded:{status,contentType,bodyKind,parsedJson,rawText:bodyKind==='empty'?null:rawText}};
+  return {text:rawText,decoded:{status,contentType,bodyKind,parsedJson,rawText:bodyKind==='empty'?null:rawText,decodedText:rawText}};
 }

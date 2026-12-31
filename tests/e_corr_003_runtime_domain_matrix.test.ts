@@ -103,9 +103,11 @@ describe("E-CORR-003 — Runtime Domain Matrix", () => {
     test("omitted and explicit true are accepted on all true-only branches", async () => {
       mockFetch.mockImplementation(() => Promise.resolve(new Response('{"count":0,"results":[]}')));
       await client.documents.search({});
+      mockFetch.mockResolvedValueOnce(new Response('{"count":0}'));
       await client.documents.search({ metadataOnly: true, includePre1994Docs: true });
       await client.documents.searchCsv({ includePre1994Docs: true });
       await client.documents.searchRss({ includePre1994Docs: true });
+      mockFetch.mockResolvedValueOnce(new Response('{"count":0}'));
       await client.publicInspection.search({ metadataOnly: true });
       expect(mockFetch).toHaveBeenCalledTimes(5);
     });

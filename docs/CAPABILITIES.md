@@ -257,21 +257,21 @@ The following 16 capabilities have specific frozen uncertainty dispositions esta
 
 ## Future Capabilities Disposition (Post-v1.1.0 Roadmap)
 
-The following capability gaps have been identified and formally documented as future coverage requirements. They are **not part of v1.1.0**, are **not implemented in rc.3**, and complete current upstream parity is not claimed while these remain open:
+The following historical capability gaps were recorded in 1.x. Current candidate dispositions are listed below; complete upstream parity is not claimed.
 
 ### E-CAP-001: Document projection fields
 - **Scope:** Additional document projection fields supported upstream:
   - `amendatory_instructions`
   - `cfr_topics`
   - `related_documents`
-- **Disposition:** `FUTURE_COVERAGE` (deferred to a future capability release).
-- **Status:** Open. Not implemented in `1.1.0-rc.3`.
+- **Disposition:** `CANDIDATE_FIELD_ADMISSION` (56 Document selectors).
+- **Status:** Implemented in the 2.0 candidate; direct raw upstream proof for documents.find, other routes source-derived and bounded.
 
 ### E-CAP-002: search_after_cursor deep-pagination request support
 - **Scope:** Support for Elasticsearch `search_after_cursor` parameter on document search to bypass the 10,000-result window limit.
 - **Disposition:** `FUTURE_COVERAGE` (deferred to a future capability release).
-- **Status:** Open. Not implemented in `1.1.0-rc.3`.
+- **Status:** Open; no Core search_after_cursor request support in 2.0 candidate.
 
 
-## 1.2 Candidate compatibility extension boundary
-54 canonical operations, 44 JSONP companions and 10 exclusions remain. The optional projection/structural/reliability/evidence/research interfaces wrap existing operations and response records, not new upstream endpoint inventory. E-CAP-001 additional provider fields and E-CAP-002 explicit deep-pagination request support remain deferred. Bounded Research traversal uses returned links only and does not claim arbitrary deep-page Core capability.
+## 2.0 Candidate compatibility boundary
+54 canonical operations, 44 JSONP companions and 10 exclusions remain. The three E-CAP-001 Document field names are candidate-selected (direct raw proof for documents.find only); E-CAP-002 remains deferred. No new endpoint or assumption of provider full parity. Refer to [2.0 contract](V2_CONTRACT.md).

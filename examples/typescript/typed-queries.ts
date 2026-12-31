@@ -2,7 +2,7 @@
  * TypeScript Consumer Example: Strongly Typed Queries and Envelopes
  * Demonstrates:
  * - End-to-end type safety for request filters and field projections
- * - Generic response narrowing (DocumentShow<K> and DocumentSearchItem<K>)
+ * - Inferred projections and optional wire fields
  * - Type-safe search envelope consumption (SearchResultEnvelope<T>)
  */
 
@@ -63,9 +63,9 @@ async function runTypedQueries(): Promise<void> {
     });
 
   console.log(`[TypeScript] Search count: ${searchResponse.count}`);
-  if ('results' in searchResponse) {
+  if (searchResponse.results) {
     for (const item of searchResponse.results) {
-      // Type-safe access: title, document_number, and publication_date are statically known
+      // Selected keys are known, presence is not guaranteed
       console.log(`- [${item.document_number}] ${item.title}`);
     }
   }

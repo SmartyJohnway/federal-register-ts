@@ -323,7 +323,7 @@ jobs:
           npm ci
           npm run build
 
-      - name: Verify exact 12 runtime value exports
+      - name: Verify exact 16 approved v2 runtime value exports
         run: |
           node -e '
             const index = require("./dist/index.js");
@@ -340,7 +340,7 @@ jobs:
               "FederalRegisterSearchValidationError",
               "FederalRegisterStatusMessageError",
               "PublicInspectionIssueConditionError",
-              "RequestValidationError"
+              "RequestValidationError","FederalRegisterResponseLimitError","FederalRegisterResponseShapeError","FederalRegisterTransportError","rawResponses"
             ].sort();
 
             console.log("Actual exports count:", actualExports.length);
@@ -357,7 +357,7 @@ jobs:
                 process.exit(1);
               }
             }
-            console.log("Root runtime surface check: PASS (exactly 12 values).");
+            console.log("Root runtime surface check: PASS (exactly 16 values).");
           '
 
       - name: Verify canonical services & lack of agencies.search

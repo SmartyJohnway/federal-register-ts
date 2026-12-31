@@ -1,3 +1,4 @@
+import type {ProjectionParameters, ProjectionResult, FieldUniverse, Exact} from "./projection-contract";
 import { encodePathIdentifier, encodePathList } from "../request/path";
 /**
  * R0-07B / R2-04 Documents Service
@@ -101,13 +102,16 @@ export class DocumentsService {
    * 1. Search documents with structured conditions and full-text search.
    * Path: /documents
    */
-  async search<K extends DocumentField = DocumentSearchDefaultField>(
-    params?: DocumentSearchParams
-  ): Promise<SearchResultEnvelope<DocumentSearchItem<K>>> {
+  search<const F extends readonly [FieldUniverse["documents.search"],...FieldUniverse["documents.search"][]]>(params: Omit<ProjectionParameters["documents.search"], "fields" | "metadataOnly"> & { readonly fields:F; readonly metadataOnly:true }): Promise<ProjectionResult<"documents.search",{readonly fields:F; readonly metadataOnly:true}>>;
+  search<const F extends readonly [FieldUniverse["documents.search"],...FieldUniverse["documents.search"][]]>(params: Omit<ProjectionParameters["documents.search"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"documents.search",{readonly fields:F}>>;
+  search<const A extends ProjectionParameters["documents.search"]>(params: Exact<A,ProjectionParameters["documents.search"]>): Promise<ProjectionResult<"documents.search",A>>;
+  search(params?: undefined): Promise<ProjectionResult<"documents.search",undefined>>;
+  search(params: ProjectionParameters["documents.search"] | undefined): Promise<ProjectionResult<"documents.search",ProjectionParameters["documents.search"] | undefined>>;
+  async search(params?: ProjectionParameters["documents.search"]): Promise<unknown> {
     const entries = params ? QuerySerializer.serializeDocumentSearchParams(params) : [];
     const qs = QuerySerializer.toQueryString(entries);
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<SearchResultEnvelope<DocumentSearchItem<K>>>(
+    return runtime.execute<unknown>(
       "/documents",
       qs,
       searchDecoder, "documents.search"
@@ -118,14 +122,14 @@ export class DocumentsService {
    * 2. Single document lookup by document number.
    * Path: /documents/{documentNumber}
    */
-  async find<K extends DocumentField = DocumentShowDefaultField>(
-    params: DocumentFindParams
-  ): Promise<DocumentShow<K>> {
+  find<const F extends readonly [FieldUniverse["documents.find"],...FieldUniverse["documents.find"][]]>(params: Omit<ProjectionParameters["documents.find"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"documents.find",{readonly fields:F}>>;
+  find<const A extends ProjectionParameters["documents.find"]>(params: Exact<A,ProjectionParameters["documents.find"]>): Promise<ProjectionResult<"documents.find",A>>;
+  async find(params: ProjectionParameters["documents.find"]): Promise<unknown> {
     const entries = QuerySerializer.serializeDocumentFindQuery(params);
     const qs = QuerySerializer.toQueryString(entries);
     const encodedDocNumber = encodePathIdentifier(params.documentNumber, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<DocumentShow<K>>(
+    return runtime.execute<unknown>(
       `/documents/${encodedDocNumber}`,
       qs,
       decodeJsonResponse, "documents.find"
@@ -137,15 +141,15 @@ export class DocumentsService {
    * Path: /documents/{documentNumbers}
    * Returns MultiLookupEnvelope. Partial success with not_found errors is resolved, NOT thrown.
    */
-  async findMany<K extends DocumentField = DocumentShowDefaultField>(
-    params: DocumentFindManyParams
-  ): Promise<MultiLookupEnvelope<DocumentShow<K>>> {
+  findMany<const F extends readonly [FieldUniverse["documents.findMany"],...FieldUniverse["documents.findMany"][]]>(params: Omit<ProjectionParameters["documents.findMany"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"documents.findMany",{readonly fields:F}>>;
+  findMany<const A extends ProjectionParameters["documents.findMany"]>(params: Exact<A,ProjectionParameters["documents.findMany"]>): Promise<ProjectionResult<"documents.findMany",A>>;
+  async findMany(params: ProjectionParameters["documents.findMany"]): Promise<unknown> {
     const { entries } = QuerySerializer.serializeDocumentFindMany(params);
     const qs = QuerySerializer.toQueryString(entries);
     // Encode identifiers individually before joining with the SDK delimiter.
     const encodedPathSegment = encodePathList(params.documentNumbers, "documentNumber");
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<MultiLookupEnvelope<DocumentShow<K>>>(
+    return runtime.execute<unknown>(
       `/documents/${encodedPathSegment}`,
       qs,
       decodeDocumentMultiLookupResponse, "documents.findMany"
@@ -157,15 +161,15 @@ export class DocumentsService {
    * Path: /documents/{volume}%20FR%20{page}
    * Upstream returns MultiLookupEnvelope for citation lookups.
    */
-  async findByCitation<K extends DocumentField = DocumentShowDefaultField>(
-    params: DocumentCitationFindParams
-  ): Promise<MultiLookupEnvelope<DocumentShow<K | "citation">>> {
+  findByCitation<const F extends readonly [FieldUniverse["documents.findByCitation"],...FieldUniverse["documents.findByCitation"][]]>(params: Omit<ProjectionParameters["documents.findByCitation"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"documents.findByCitation",{readonly fields:F}>>;
+  findByCitation<const A extends ProjectionParameters["documents.findByCitation"]>(params: Exact<A,ProjectionParameters["documents.findByCitation"]>): Promise<ProjectionResult<"documents.findByCitation",A>>;
+  async findByCitation(params: ProjectionParameters["documents.findByCitation"]): Promise<unknown> {
     const { volume, page, entries } = QuerySerializer.serializeDocumentCitationFind(params);
     const qs = QuerySerializer.toQueryString(entries);
     // Wire format: /documents/{volume}%20FR%20{page}
     const path = `/documents/${encodePathIdentifier(`${volume} FR ${page}`, "citation")}`;
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<MultiLookupEnvelope<DocumentShow<K | "citation">>>(
+    return runtime.execute<unknown>(
       path,
       qs,
       decodeJsonResponse, "documents.findByCitation"
@@ -177,16 +181,16 @@ export class DocumentsService {
    * Path: /documents/{citations}
    * Wire format: comma-separated {volume}%20FR%20{page} citations
    */
-  async findManyByCitation<K extends DocumentField = DocumentShowDefaultField>(
-    params: DocumentCitationFindManyParams
-  ): Promise<MultiLookupEnvelope<DocumentShow<K | "citation">>> {
+  findManyByCitation<const F extends readonly [FieldUniverse["documents.findManyByCitation"],...FieldUniverse["documents.findManyByCitation"][]]>(params: Omit<ProjectionParameters["documents.findManyByCitation"], "fields"> & {readonly fields:F}): Promise<ProjectionResult<"documents.findManyByCitation",{readonly fields:F}>>;
+  findManyByCitation<const A extends ProjectionParameters["documents.findManyByCitation"]>(params: Exact<A,ProjectionParameters["documents.findManyByCitation"]>): Promise<ProjectionResult<"documents.findManyByCitation",A>>;
+  async findManyByCitation(params: ProjectionParameters["documents.findManyByCitation"]): Promise<unknown> {
     const { entries } = QuerySerializer.serializeDocumentCitationFindMany(params);
     const qs = QuerySerializer.toQueryString(entries);
     const pathSegment = params.citations
       .map((c) => encodePathIdentifier(`${c.volume} FR ${c.page}`, "citation"))
       .join(",");
     const runtime = getInternalClientRuntime(this.#client);
-    return runtime.execute<MultiLookupEnvelope<DocumentShow<K | "citation">>>(
+    return runtime.execute<unknown>(
       `/documents/${pathSegment}`,
       qs,
       decodeJsonResponse, "documents.findManyByCitation"

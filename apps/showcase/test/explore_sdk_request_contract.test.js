@@ -63,19 +63,19 @@ test('Explore Exact-SDK Request Contract Verification Suite', async (t) => {
     }
     if (url.pathname.includes('/agencies')) {
       if (url.pathname.includes('/suggestions')) {
-        return new Response(JSON.stringify({ results: [] }), {
+        return new Response(JSON.stringify([]), {
           status: 200,
           headers: { 'Content-Type': 'application/json' },
         });
       }
-      return new Response(JSON.stringify([]), {
+      return new Response(JSON.stringify(url.pathname === '/api/v1/agencies' ? [] : {id:112,name:'Synthetic Agency'}), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       });
     }
     if (url.pathname.includes('/topics')) {
       if (url.pathname.includes('/suggestions')) {
-        return new Response(JSON.stringify({ results: [] }), {
+        return new Response(JSON.stringify([]), {
           status: 200,
           headers: { 'Content-Type': 'application/json' },
         });

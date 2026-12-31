@@ -4,16 +4,13 @@
 import { Base } from "./base";
 import { Client } from "./client";
 
-export interface ITopicAttributes {
-  name: string;
-  slug: string;
-  url?: string;
-}
+/** @deprecated Unvalidated legacy attributes; use the canonical wire model. */
+export type ITopicAttributes = Record<string,unknown>;
 
 export class Topic extends Base {
-  public get name(): string { return this.getAttribute("name"); }
-  public get slug(): string { return this.getAttribute("slug"); }
-  public get url(): string | undefined { return this.getAttribute("url"); }
+  public get name(): unknown { return this.getAttribute("name"); }
+  public get slug(): unknown { return this.getAttribute("slug"); }
+  public get url(): unknown { return this.getAttribute("url"); }
 
   // Corresponds to FederalRegister::Topic.suggestions
   public static async suggestions(args: Record<string, any> = {}): Promise<Topic[]> {

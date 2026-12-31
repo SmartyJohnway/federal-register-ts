@@ -1,7 +1,8 @@
+import {wireOperations} from "./wire-registry";
 import { assertCanonicalOperationPath } from "../../request/path";
 import {RequestValidationError} from "../../request/validation";
 import type { OperationId } from "./response-contracts";
-import { validateResponseShape } from "./validate-response-shape";
+import { validateResponseShape, validateTypedResponse } from "./validate-response-shape";
 import {executeWithPolicy} from "./policy-execution";
 import type {ValidatedTransportPolicy} from "../policy";
 /**
@@ -63,6 +64,7 @@ export interface InternalClientRuntime {
  * its runtime is automatically released.
  */
 const runtimes = new WeakMap<FederalRegisterClient, InternalClientRuntime>();
+const rawRuntimes = new WeakMap<FederalRegisterClient, InternalClientRuntime>();
 
 /**
  * Configuration snapshot captured at client construction time.
@@ -70,7 +72,7 @@ const runtimes = new WeakMap<FederalRegisterClient, InternalClientRuntime>();
 interface ClientRuntimeConfig {
   readonly baseUrl: string;
   readonly fetch: typeof globalThis.fetch;
-  readonly responseValidation?: "structural";
+  readonly responseValidation?: "typed"|"structural";
   readonly transport?: ValidatedTransportPolicy;
   readonly jsonpCallbackValidation?: "safe";
   readonly strictUrl?: boolean;
@@ -107,7 +109,7 @@ export function initializeClientRuntime(
     return response;
   }:rawFetch;
 
-  const runtime: InternalClientRuntime = {
+  const makeRuntime=(rawMode:boolean):InternalClientRuntime=>({
     jsonpCallbackValidation,
     async execute<T = any>(
       path: string,
@@ -124,8 +126,12 @@ export function initializeClientRuntime(
         finalUrl = finalUrl + sep + queryString;
       }
       const finish=(decoded: Awaited<ReturnType<typeof decodeResponse>>):T=>{
-        const result=decoder?decoder(decoded):decodeJsonResponse(decoded);
-        if(responseValidation==="structural"&&operation)validateResponseShape(operation,decoded,queryString);
+        const spec=operation?wireOperations[operation]:undefined;
+        if(rawMode&&operation&&spec&&decoded.status>=200&&decoded.status<300&&spec.format==="json"&&decoded.bodyKind==="json")return decoded.parsedJson as T;
+        const result=spec&&spec.format!=="json"&&decoded.status>=200&&decoded.status<300?(decoded.decodedText??decoded.rawText??""):(decoder?decoder(decoded):decodeJsonResponse(decoded));
+        if(operation){
+          if(!rawMode){validateTypedResponse(operation,decoded,result,queryString);if(responseValidation==="structural")validateResponseShape(operation,decoded,queryString);}
+        }
         return result;
       };
       return transport?executeWithPolicy(fetchFn,finalUrl,transport,finish):finish(await decodeResponse(await fetchFn(finalUrl)));
@@ -139,9 +145,10 @@ export function initializeClientRuntime(
       const finish=(decoded:Awaited<ReturnType<typeof decodeResponse>>):T=>decoder?decoder(decoded):decodeJsonResponse(decoded);
       return transport?executeWithPolicy(fetchFn,absoluteUrl,transport,finish):finish(await decodeResponse(await fetchFn(absoluteUrl)));
     },
-  };
+  });
 
-  runtimes.set(client, runtime);
+  runtimes.set(client, makeRuntime(false));
+  rawRuntimes.set(client, makeRuntime(true));
 }
 
 /**
@@ -161,4 +168,9 @@ export function getInternalClientRuntime(
     );
   }
   return runtime;
+}
+
+/** Internal only: bind an isolated service view to the original runtime's explicit raw mode. */
+export function bindRawRuntime(source:FederalRegisterClient,target:FederalRegisterClient):void{
+ const raw=rawRuntimes.get(source);if(!raw||!runtimes.has(target))throw Error("Client runtime not initialized");runtimes.set(target,raw);
 }
