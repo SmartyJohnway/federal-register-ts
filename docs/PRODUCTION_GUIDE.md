@@ -1,9 +1,9 @@
-# Production usage guide — federal-register-ts 2.1.0-rc.1
+# Production usage guide — federal-register-ts 2.1.0
 
-Practical, opt-in guidance bundled with the 2.1 additive candidate. It does not change the 2.0.0 runtime defaults, types, or supported runtime matrix. Confirm registry availability before installation. See the [migration guide](MIGRATION_2_0.md) for 1.x upgrades and the [Traditional Chinese guide](PRODUCTION_GUIDE.zh-TW.md).
+Practical, opt-in guidance bundled with the 2.1 additive version. It does not change the 2.0.0 runtime defaults, types, or supported runtime matrix. Confirm registry availability before installation. See the [migration guide](MIGRATION_2_0.md) for 1.x upgrades and the [Traditional Chinese guide](PRODUCTION_GUIDE.zh-TW.md).
 
 ```bash
-npm install federal-register-ts@2.1.0-rc.1
+npm install federal-register-ts@2.1.0
 ```
 
 **Start slowly.** FederalRegister.gov is a public service, not an unrestricted bulk-download or stress-test target. There is no verified universal safe requests-per-second limit. Use one in-flight operation by default in your application, small pages, explicit budgets, and caching where appropriate. Do not use unrestricted `Promise.all` for arbitrary retrievals. Do load/adversarial testing with an offline mock, not the public service. If you see throttling, an IP deactivation notice, 403 or persistent service unavailability, stop; do not retry via a different address or route.

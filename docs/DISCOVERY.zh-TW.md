@@ -1,6 +1,6 @@
-# Discovery 與實務採用 — 2.1.0-rc.1
+# Discovery 與實務採用 — 2.1.0
 
-**候選版本文件。** 安裝前須獨立確認 registry 是否提供此候選，不表示已上架。可選的 discovery 子模組為增量功能。現有 Core 方法、投影、Raw Responses、Evidence V1、Research、錯誤語意與傳輸預設均不變。
+**版本專屬文件。** 安裝前請獨立確認 registry 是否提供精確版本；文件本身不代表已發布。可選的 discovery 子模組為增量功能，現有 Core 方法、投影、Raw Responses、Evidence V1、Research、錯誤語意及傳輸預設保持不變。
 
 - [English](DISCOVERY.md) · [生產指引](PRODUCTION_GUIDE.zh-TW.md) · [API Reference](API_REFERENCE.md)
 - TypeScript 使用 NodeNext、Node16 或 Bundler 解析時採用 `federal-register-ts/discovery`。舊 node 解析可使用 `federal-register-ts/dist/discovery` 相容路徑，指向同一實作。其他新增的內部路徑並非公開入口。

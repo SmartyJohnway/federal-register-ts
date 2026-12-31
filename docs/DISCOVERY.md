@@ -1,6 +1,6 @@
-# Discovery and adoption — 2.1.0-rc.1
+# Discovery and adoption — 2.1.0
 
-**Candidate documentation.** Verify registry availability independently; this guide does not assert that the candidate has been published. The optional discovery subpath is additive. Existing Core methods, projections, Raw Responses, Evidence V1, Research, error semantics and transport defaults remain unchanged.
+**Version-specific documentation.** Verify registry availability independently; this guide does not by itself establish publication. The optional discovery subpath is additive. Existing Core methods, projections, Raw Responses, Evidence V1, Research, error semantics and transport defaults remain unchanged.
 
 - [繁體中文](DISCOVERY.zh-TW.md) · [Production guide](PRODUCTION_GUIDE.md) · [API reference](API_REFERENCE.md)
 - Use `federal-register-ts/discovery` with NodeNext, Node16 or Bundler TypeScript resolution. For legacy node resolution, `federal-register-ts/dist/discovery` is the documented alias; both point to the same implementation. No other new deep path is public.

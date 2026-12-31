@@ -1,9 +1,9 @@
-# 生產環境使用指引：federal-register-ts 2.1.0-rc.1
+# 生產環境使用指引：federal-register-ts 2.1.0
 
-本指南隨 2.1 增量候選版一同封裝，提供可選用的實務運作方式；不改變 2.0.0 的執行期預設、型別或正式支援矩陣。安裝前請確認 registry 已提供此精確版本。從 1.x 升級請閱讀[遷移指南](MIGRATION_2_0.md)。[English guide](PRODUCTION_GUIDE.md)。
+本指引隨 2.1 增量版本封裝，提供可選的實務使用建議；不改變 2.0.0 的執行期預設、型別或支援矩陣。安裝前請確認 registry 已提供此精確版本。從 1.x 升級請閱讀[遷移指南](MIGRATION_2_0.md)與[English guide](PRODUCTION_GUIDE.md)。
 
 ```bash
-npm install federal-register-ts@2.1.0-rc.1
+npm install federal-register-ts@2.1.0
 ```
 
 **從低頻、少量開始。** FederalRegister.gov 是公共服務，不是無限制大量下載或壓力測試的對象。沒有已驗證的通用安全每秒請求數。應用程式預設建議一次僅執行一項請求，使用小頁數、明確預算，並視需要快取。不要對任意資料套用無限制的 `Promise.all`。負載與對抗測試請使用離線 mock，不要打公共 API。若發現限流、IP 停權通知、403 或持續無法使用，立即停止，不要換 IP 或路徑繞過。
