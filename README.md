@@ -17,7 +17,11 @@ Interactive browser showcase and API developer workbench (separate deployment, n
 
 ## Installation
 
-This package documentation targets exact version `2.0.0`.
+This package documentation targets exact version `2.0.0`. The [published stable release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.0) is available from npm as of 2026-12-31. If upgrading from 1.x, read the [migration guide](docs/MIGRATION_2_0.md) first.
+
+```bash
+npm install federal-register-ts@2.0.0
+```
 
 For independent qualification, obtain the exact reviewed tarball and verify its SHA-256 against the qualification receipt before installing:
 
@@ -26,7 +30,7 @@ npm install --ignore-scripts ./federal-register-ts-2.0.0.tgz
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-Registry availability is checked independently of the source tree or package documentation. For registry installation, pin `npm install federal-register-ts@2.0.0` after confirming availability. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
+Registry availability is checked independently of the source tree or package documentation. The verified public 2.0.0 tarball is 221,216 bytes, SHA256 `8f3546ec08a33b04e105e4e9490a43933e7575d586bb3729b422cbe07b2fc2fc`. Use the exact version above, not an unpinned dist-tag, for reproducibility. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
 
 ---
 
