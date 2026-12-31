@@ -1,9 +1,9 @@
-# 生產環境使用指引：federal-register-ts 2.0.1
+# 生產環境使用指引：federal-register-ts 2.1.0-rc.1
 
-本指南隨 2.0.1 文件修補版一同封裝，提供可選用的實務運作方式；不改變 2.0.0 的執行期預設、型別或正式支援矩陣。安裝前請確認 registry 已提供此精確版本。從 1.x 升級請閱讀[遷移指南](MIGRATION_2_0.md)。[English guide](PRODUCTION_GUIDE.md)。
+本指南隨 2.1 增量候選版一同封裝，提供可選用的實務運作方式；不改變 2.0.0 的執行期預設、型別或正式支援矩陣。安裝前請確認 registry 已提供此精確版本。從 1.x 升級請閱讀[遷移指南](MIGRATION_2_0.md)。[English guide](PRODUCTION_GUIDE.md)。
 
 ```bash
-npm install federal-register-ts@2.0.1
+npm install federal-register-ts@2.1.0-rc.1
 ```
 
 **從低頻、少量開始。** FederalRegister.gov 是公共服務，不是無限制大量下載或壓力測試的對象。沒有已驗證的通用安全每秒請求數。應用程式預設建議一次僅執行一項請求，使用小頁數、明確預算，並視需要快取。不要對任意資料套用無限制的 `Promise.all`。負載與對抗測試請使用離線 mock，不要打公共 API。若發現限流、IP 停權通知、403 或持續無法使用，立即停止，不要換 IP 或路徑繞過。
@@ -158,3 +158,6 @@ export async function countExample(client: FederalRegisterClient, pace = () => n
 上游契約可能漂移。2026-12-31 的有限觀測中 topics.suggestions 回 HTTP 500，2026-09-22 也曾觀測到；不宣稱永久故障。已知圖片識別 TRUMP 的 .json 路由成功，最新樣本有新增時間欄位；不代表所有識別都成功或新增了 SDK 型別欄位。Site notification 尚未確認有效部署識別。OpenAPI enum、邊界與實際回應可能不一致，不能把單一上游樣本當成完整 schema。請鎖定版本並保存來源與上下文證據。
 
 以上屬運作建議，不變更 SDK 公開契約。不保證特定低頻安全值、法律資料完整性或上游 SLA。
+
+
+[Discovery 與實務採用](DISCOVERY.zh-TW.md).

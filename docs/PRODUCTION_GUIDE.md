@@ -1,9 +1,9 @@
-# Production usage guide — federal-register-ts 2.0.1
+# Production usage guide — federal-register-ts 2.1.0-rc.1
 
-Practical, opt-in guidance bundled with the 2.0.1 documentation-only patch. It does not change the 2.0.0 runtime defaults, types, or supported runtime matrix. Confirm registry availability before installation. See the [migration guide](MIGRATION_2_0.md) for 1.x upgrades and the [Traditional Chinese guide](PRODUCTION_GUIDE.zh-TW.md).
+Practical, opt-in guidance bundled with the 2.1 additive candidate. It does not change the 2.0.0 runtime defaults, types, or supported runtime matrix. Confirm registry availability before installation. See the [migration guide](MIGRATION_2_0.md) for 1.x upgrades and the [Traditional Chinese guide](PRODUCTION_GUIDE.zh-TW.md).
 
 ```bash
-npm install federal-register-ts@2.0.1
+npm install federal-register-ts@2.1.0-rc.1
 ```
 
 **Start slowly.** FederalRegister.gov is a public service, not an unrestricted bulk-download or stress-test target. There is no verified universal safe requests-per-second limit. Use one in-flight operation by default in your application, small pages, explicit budgets, and caching where appropriate. Do not use unrestricted `Promise.all` for arbitrary retrievals. Do load/adversarial testing with an offline mock, not the public service. If you see throttling, an IP deactivation notice, 403 or persistent service unavailability, stop; do not retry via a different address or route.
@@ -158,3 +158,6 @@ Known present fields are type-checked in the default JSON mode. An object contai
 Upstream contracts can drift. A bounded 2026-12-31 observation confirmed `topics.suggestions` HTTP 500 (also observed 2026-09-22); no claim of permanent outage. An archived known image identifier `TRUMP` succeeded with the `.json` route and added timestamp fields in the latest sample; this does not establish every image identifier or a new SDK typed field. Site notification successful deployed identifier remained unconfirmed. OpenAPI enums, bounds and live responses may differ; do not treat a provider sample as an exhaustive schema. Use pinned versions and retain source/context provenance.
 
 These examples are operational recommendations, not changes to the SDK public contract. No empirical low-rate guarantee, legal completeness, or upstream SLA is claimed.
+
+
+[Discovery and adoption](DISCOVERY.md).

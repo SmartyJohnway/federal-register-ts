@@ -1,6 +1,6 @@
 {
   "name": "federal-register-ts",
-  "version": "2.0.1",
+  "version": "2.1.0-rc.1",
   "description": "Independent, type-safe TypeScript SDK for the FederalRegister.gov API.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -19,7 +19,9 @@
     "docs/MIGRATION_2_0.md",
     "docs/V2_CONTRACT.md",
     "docs/PRODUCTION_GUIDE.md",
-    "docs/PRODUCTION_GUIDE.zh-TW.md"
+    "docs/PRODUCTION_GUIDE.zh-TW.md",
+    "docs/DISCOVERY.md",
+    "docs/DISCOVERY.zh-TW.md"
   ],
   "scripts": {
     "build": "npm run generate:wire && tsc",
@@ -56,6 +58,18 @@
     "typescript": "^5.0.0"
   },
   "exports": {
+    "./discovery": {
+      "types": "./dist/discovery.d.ts",
+      "import": "./dist/discovery.js",
+      "require": "./dist/discovery.js",
+      "default": "./dist/discovery.js"
+    },
+    "./dist/discovery": {
+      "types": "./dist/discovery.d.ts",
+      "import": "./dist/discovery.js",
+      "require": "./dist/discovery.js",
+      "default": "./dist/discovery.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",

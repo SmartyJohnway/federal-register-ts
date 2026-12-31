@@ -7,10 +7,10 @@
 ## 安裝
 
 ```bash
-npm install federal-register-ts@2.0.1
+npm install federal-register-ts@2.1.0-rc.1
 ```
 
-正式使用請參閱 [Production Guide](PRODUCTION_GUIDE.zh-TW.md)，包含有限重試、呼叫端序列控制、429／503 診斷、機構批次對帳與搜尋覆蓋率。精確驗收時，可另以 SHA 核對 tarball 並使用 `npm install --ignore-scripts ./federal-register-ts-2.0.1.tgz`。
+正式使用請參閱 [Production Guide](PRODUCTION_GUIDE.zh-TW.md)，包含有限重試、呼叫端序列控制、429／503 診斷、機構批次對帳與搜尋覆蓋率。精確驗收時，可另以 SHA 核對 tarball 並使用 `npm install --ignore-scripts ./federal-register-ts-2.1.0-rc.1.tgz`。
 
 ---
 
@@ -198,3 +198,6 @@ async function safeSearch() {
 請使用不含帳密或秘密的 baseUrl。自訂 legacy fetch 可能接收到原始 URL userinfo；標準 Fetch/Request 會拒絕，Evidence 遮蔽並不代表呼叫端記錄及歷史 raw error 已遮蔽。JSONP 預設回傳未驗證原始字串，不執行；structural 模式驗證 wrapper 與 JSON 仍回傳字串，safe 模式另驗證 callback 名稱。禁止執行上游 JSONP。分頁准入與界線見 [Evidence/Research](EVIDENCE_RESEARCH.md)。
 
 RC.3 的 byte 限制、嚴格 URL、診斷與錯誤類別請參考 [傳輸韌性](TRANSPORT_RELIABILITY.md)。舊版 CFR part 型別保留既有相容契約，不能推論政府實際資料必為數字；新程式應使用 [觀察型別投影](OBSERVED_PROJECTIONS.md)。
+
+
+[Discovery 與實務採用](DISCOVERY.zh-TW.md).

@@ -17,26 +17,30 @@ Interactive browser showcase and API developer workbench (separate deployment, n
 
 ## Installation
 
-This package documentation targets exact version `2.0.1`. The [2.0.1 release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.1) was published on 2026-12-31. This documentation-only patch retains the 2.0.0 runtime and type contracts. The [2.0.0 release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.0) is the prior baseline. If upgrading from 1.x, read the [migration guide](docs/MIGRATION_2_0.md) first.
+This package documentation targets exact version `2.1.0-rc.1`. This is an isolated additive candidate, not a claim of registry publication. The [2.0.1 release](https://github.com/SmartyJohnway/federal-register-ts/releases/tag/v2.0.1) is the stable baseline. If upgrading from 1.x, read the [migration guide](docs/MIGRATION_2_0.md) first.
 
 ```bash
-npm install federal-register-ts@2.0.1
+npm install federal-register-ts@2.1.0-rc.1
 ```
 
 For independent qualification, obtain the exact reviewed tarball and verify its SHA-256 against the qualification receipt before installing:
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-2.0.1.tgz
+npm install --ignore-scripts ./federal-register-ts-2.1.0-rc.1.tgz
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-Registry availability is checked independently of the source tree or package documentation. The verified public 2.0.1 tarball is 229,817 bytes, SHA256 `9cf25338154f6dbf7420be37ee4d7de400160b334b69d3416c823ecd74e1e7b1`; 332 dist files are byte-identical to 2.0.0. This repository status update does not alter the published tarball. Use the exact version above, not an unpinned dist-tag, for reproducibility. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
+Registry availability is checked independently of the source tree or package documentation. The verified public 2.0.1 tarball is 229,817 bytes, SHA256 `9cf25338154f6dbf7420be37ee4d7de400160b334b69d3416c823ecd74e1e7b1`; 332 dist files are byte-identical to 2.0.0. This candidate does not alter the published baseline tarball. Confirm registry availability before installing the candidate by version. Use the exact version above, not an unpinned dist-tag, for reproducibility. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
 
 ---
 
 ## Production guidance
 
 For production use, see the [Production Guide](docs/PRODUCTION_GUIDE.md) for an explicit bounded client, paced serial retrieval, 429/503 diagnostics, agency ID reconciliation, and honest search coverage. These are application-level patterns, not SDK default behavior. Both language guides are included in this exact package. See [繁體中文生產指引](docs/PRODUCTION_GUIDE.zh-TW.md).
+
+## Discovery and adoption (2.1 candidate)
+
+The optional `federal-register-ts/discovery` subpath provides four synchronous pure helpers for PI response analysis, citation parsing and page-range grouping, and caller-provided agency catalog search. It makes no network requests or implicit fallback and keeps the existing Core APIs unchanged. See [Discovery](docs/DISCOVERY.md) and [繁體中文](docs/DISCOVERY.zh-TW.md).
 
 ## Key Features
 
