@@ -17,34 +17,34 @@ Interactive browser showcase and API developer workbench (separate deployment, n
 
 ## Installation
 
-This package documentation targets exact version `2.0.0-rc.1`.
+This package documentation targets exact version `2.0.0`.
 
 For independent qualification, obtain the exact reviewed tarball and verify its SHA-256 against the qualification receipt before installing:
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-2.0.0-rc.1.tgz
+npm install --ignore-scripts ./federal-register-ts-2.0.0.tgz
 node -p "require('federal-register-ts/package.json').version"
 ```
 
-This candidate is not presumed published. For registry installation, pin `npm install federal-register-ts@2.0.0-rc.1` after confirming availability. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
+Registry availability is checked independently of the source tree or package documentation. For registry installation, pin `npm install federal-register-ts@2.0.0` after confirming availability. Verify the installed version and artifact digest against its release receipt; a mutable dist-tag is not reproducible qualification. To inspect public tags without installing, use `npm view federal-register-ts dist-tags --json`. For another version, consult its own package-bundled documentation.
 
 ---
 
 ## Key Features
 
-- **Governed Capability Parity:** Coverage across the historical frozen 120-capability baseline (`r2_07_oracle_120.json`, 120/120 records immutable) and validated post-release capability extensions (CAP-001 Topic Catalog `client.topics.list()`, totaling 54 canonical operations across 14 namespaces). Note: E-CAP-001 three Document field names are admitted in this candidate (direct raw proof for documents.find; other routes retain provider-dependent bounds); E-CAP-002 search_after_cursor remains deferred. Complete upstream parity is not claimed.
+- **Governed Capability Parity:** Coverage across the historical frozen 120-capability baseline (`r2_07_oracle_120.json`, 120/120 records immutable) and validated post-release capability extensions (CAP-001 Topic Catalog `client.topics.list()`, totaling 54 canonical operations across 14 namespaces). Note: E-CAP-001 three Document field names are admitted in 2.0 (direct raw proof for documents.find; other routes retain provider-dependent bounds); E-CAP-002 search_after_cursor remains deferred. Complete upstream parity is not claimed.
 - **Typed Request & Response Contracts:** Root methods infer selected fields, distinguish absent/null/unknown and validate known present JSON domains by default. Use rawResponses explicitly for unvalidated JSON content (unknown).
 - **Correct Search Semantics:** Strict adherence to upstream OpenSearch query semantics, preserving canonical `conditions[term]` search, same-field OR, and cross-field AND filtering.
 - **Multi-Lookup Partial Success:** Tolerant multi-document lookup handling where existing items resolve cleanly and missing IDs are safely returned in `errors.not_found`.
 - **Structured Error Hierarchy:** Client validation throws `RequestValidationError` (extending `Error` directly). HTTP errors preserve status and response-body evidence in the `FederalRegisterError` family. An upstream HTML 404 may be a `FederalRegisterRawResponseError`; specialized classes require their matching response shapes. HTTP 404 alone does not establish a resource's legal or semantic absence. See the API Reference for error and native fetch behavior.
 - **JSONP Companion Methods:** 44 of 54 canonical operations support JSONP companion methods (`*Jsonp`); the 10 excluded operations are CSV, RSS, `clippings.current`, and `topics.list`. JSONP methods return raw strings, never execute them; opt-in structural validation checks the matching wrapper and JSON before returning the string.
-- **Reliability and evidence:** Explicit transport policies retain opt-in timeouts, retries and byte limits; Evidence V1 and Research remain separate. The 2.0 default rejects unknown options, noncanonical/credentialed base URLs and unsafe JSONP callbacks. See [usage](docs/USAGE.md) and [migration](docs/MIGRATION_2_0.md).
+- **Reliability and evidence:** Explicit transport policies retain opt-in timeouts, retries and byte limits (configure limits for untrusted sources); Evidence V1 and Research remain separate. The 2.0 default rejects unknown options, noncanonical/credentialed base URLs and unsafe JSONP callbacks. See [usage](docs/USAGE.md) and [migration](docs/MIGRATION_2_0.md).
 - **Modern Runtime Support:** Node.js 22 LTS and 24 LTS are the supported CI matrix. TypeScript compatibility is tested at exact compiler points `5.0.4` through `7.0.2`.
 
 ---
 
-## 2.0 candidate compatibility notes
-This major candidate corrects the legacy false type guarantees without converting government values. Known and unknown fields are distinct, JSON return contracts are checked by default, and raw text remains text. 1.2.0 remains the published compatibility line until an approved release.
+## 2.0 compatibility notes
+This major version corrects the legacy false type guarantees without converting government values. Known and unknown fields are distinct, JSON return contracts are checked by default, and raw text remains text. The 1.2.0 line is the migration baseline; check the registry for current release availability.
 See [migration guide](docs/MIGRATION_2_0.md), [contract](docs/V2_CONTRACT.md) and [response validation](docs/RESPONSE_VALIDATION.md). The optional HTTP classifier is isHttpNotFound in federal-register-ts/reliability; it does not prove semantic absence.
 
 ## Quick Start

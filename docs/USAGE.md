@@ -9,7 +9,7 @@ This guide illustrates real-world usage patterns for `federal-register-ts`, an i
 ### Installation
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-2.0.0-rc.1.tgz
+npm install --ignore-scripts ./federal-register-ts-2.0.0.tgz
 ```
 
 ### Creating a Client
@@ -226,5 +226,5 @@ async function safeSearch() {
 ```
 
 
-## 2.0 candidate
+## 2.0 contract
 Root field inference and default typed JSON validation are now mandatory. Explicit rawResponses returns unknown JSON or decoded text. Canonical credential-free base URL and safe JSONP callback inputs are mandatory. Transport policy, Evidence V1, Research and structural checks remain opt-in. See [migration](MIGRATION_2_0.md), [contract](V2_CONTRACT.md) and [transport](TRANSPORT_RELIABILITY.md).

@@ -7,7 +7,7 @@
 ## 安裝
 
 ```bash
-npm install --ignore-scripts ./federal-register-ts-2.0.0-rc.1.tgz
+npm install --ignore-scripts ./federal-register-ts-2.0.0.tgz
 ```
 
 ---
@@ -189,7 +189,7 @@ async function safeSearch() {
 
 
 ## 1.2 候選版選用能力
-2.0 candidate root uses inferred fields and default typed JSON validation; optional transport, Evidence V1 and Research stay opt-in. 2.0 候選版請參照 [遷移指引](MIGRATION_2_0.md)；缺席、null 與 unknown 保持不同，不自動轉換。
+2.0 root uses inferred fields and default typed JSON validation; optional transport, Evidence V1 and Research stay opt-in. 2.0 候選版請參照 [遷移指引](MIGRATION_2_0.md)；缺席、null 與 unknown 保持不同，不自動轉換。
 
 ### URL 憑證與 JSONP
 

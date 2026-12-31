@@ -2,7 +2,7 @@
 
 This document defines the normative compatibility profile for `federal-register-ts`.
 
-Historical compatibility evidence comes from R3-01/R3-02 and the qualified 1.1.1 source. The 2.0 candidate requires separate local and remote qualification; historical CI does not qualify this candidate.
+Historical compatibility evidence comes from R3-01/R3-02 and the qualified 1.1.1 source. The 2.0 artifact requires separate local and remote qualification; historical CI does not qualify a new artifact.
 
 ---
 
@@ -57,7 +57,7 @@ The SDK has been verified against exact TypeScript compiler versions to ensure s
 
 ## 4. Platform Matrix
 
-- **Blocking CI Verification:** Ubuntu Linux (`ubuntu-latest`) Node 22 and 24 is the configured blocking matrix. Actual 1.1.1 qualification completed in GitHub Actions; 2.0 candidate remote qualification remains separate.
+- **Blocking CI Verification:** Ubuntu Linux (`ubuntu-latest`) Node 22 and 24 is the configured blocking matrix. Actual 1.1.1 qualification completed in GitHub Actions; 2.0 remote qualification is recorded separately for its exact artifact.
 - **Local Development Environments:** Local development and testing have occurred in developer environments (including Windows), but formal blocking CI evidence is currently established on `ubuntu-latest`. Windows and macOS are not part of the formal blocking automated CI matrix.
 
 
