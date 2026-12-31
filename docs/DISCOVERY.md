@@ -30,6 +30,8 @@ export async function inspectDate(client: FederalRegisterClient, requestedDate: 
 }
 ```
 
+**Raw wire example (ordinary search).** The recognized unavailability field is `meta.pil_unavailability_message`, not `meta.message`. The archived 2026-12-31 response had HTTP 200, `count: 0`, a nonblank string at that field, and no `results` key. A minimal illustrative envelope is `{"count":0,"meta":{"pil_unavailability_message":"Provider reports the public inspection list unavailable."}}`. With `{ mode: "search" }` this yields `UPSTREAM_REPORTED_UNAVAILABLE`, a present `unavailabilityMessage`, and absent `retrievedRows`. Do not synthesize this marker from a 404, clock, generic message, or zero count. A positive count/nonempty rows with the recognized message is a conflict; a malformed recognized field is unknown/invalid. This is observed provider evidence, not a guaranteed service schedule or permanent wire schema.
+
 Use the explicit context matching the request, including metadataOnly: true for a metadata-only ordinary search. States:
 - UPSTREAM_REPORTED_UNAVAILABLE: actual nonblank provider message, no matching positive count or nonempty rows. Do not hard-code a clock schedule or automatically query a different mode. If the message conflicts with data, state is CONFLICT.
 - OBSERVED_ISSUE_SNAPSHOT: dated/current envelope with count reconciled to observed rows and at least one valid zoned issue timestamp. No claim of actual requested issue date or legal completeness.

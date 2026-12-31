@@ -30,6 +30,8 @@ export async function inspectDate(client: FederalRegisterClient, requestedDate: 
 }
 ```
 
+**原始 wire 範例（一般搜尋）。** 受辨識的不可用訊息欄位為 `meta.pil_unavailability_message`，不是 `meta.message`。2026-12-31 封存回應為 HTTP 200、`count: 0`、該欄位含非空白字串，且沒有 `results` 欄位。最小示意 envelope 為 `{"count":0,"meta":{"pil_unavailability_message":"Provider reports the public inspection list unavailable."}}`。搭配 `{ mode: "search" }`，會得到 `UPSTREAM_REPORTED_UNAVAILABLE`、present 的 `unavailabilityMessage` 與 absent 的 `retrievedRows`。不得從 404、時鐘、一般訊息或零筆 count 自行捏造此標記。辨識到的訊息與正數 count／非空結果並存為衝突；受辨識欄位格式錯誤則為 unknown/invalid。此為已觀測之上游證據，不是服務時窗或永久 wire 契約的保證。
+
 context 必須明示與實際呼叫相符的模式；普通 metadata-only 搜尋明示 metadataOnly: true。狀態：
 - UPSTREAM_REPORTED_UNAVAILABLE：上游明確非空訊息、沒有正 count 或非空列。不可自行固定時窗或偷偷查其他模式；訊息與資料矛盾則 CONFLICT。
 - OBSERVED_ISSUE_SNAPSHOT：指定日期／current 的回應 count 與觀測列數一致，至少一個有效含時區時間戳。不能保證實際期別等於請求日期，更不是法律資料全集。
