@@ -36,7 +36,7 @@ Registry availability is checked independently of the source tree or package doc
 
 ## Production guidance
 
-For production use, see the [repository Production Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/main/docs/PRODUCTION_GUIDE.md) for an explicit bounded client, paced serial retrieval, 429/503 diagnostics, agency ID reconciliation, and honest search coverage. These are application-level patterns, not SDK default behavior or changes to the published artifact.
+For production use, see the [repository Production Guide](https://github.com/SmartyJohnway/federal-register-ts/blob/0c1e6c256ee172a4d22be5f9681ffd6f5c75f25e/docs/PRODUCTION_GUIDE.md) for an explicit bounded client, paced serial retrieval, 429/503 diagnostics, agency ID reconciliation, and honest search coverage. These are application-level patterns, not SDK default behavior or changes to the published artifact.
 
 ## Key Features
 
